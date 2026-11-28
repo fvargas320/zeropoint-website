@@ -21,7 +21,7 @@ export function IdpaHero() {
             <h1 id="hero-title">{idpa.h1}</h1>
             <p className={`lede ${styles.lede}`}>{idpa.lede}</p>
             <div id="idpa-stores">
-              <StoreButtons placement="idpa-hero" campaign={idpa.campaign} className={styles.stores} />
+              <StoreButtons placement="idpa-hero" campaign={idpa.campaign} className={styles.stores} ownStore />
             </div>
             <OpenInApp href={idpa.deepLink} />
           </div>

@@ -10,7 +10,7 @@ export function AppIdentity({ className }: { className?: string }) {
       <Image src={appIcon} alt="" width={64} height={64} className={styles.icon} />
       <p>
         <b>ZeroPoint</b>
-        <span><i aria-hidden="true">★★★★★</i> {rating.value} on the {rating.source} · Free on iPhone and Android</span>
+        <span><i aria-hidden="true">★★★★★</i> {rating.value}<span className={styles.long}> on the {rating.source} · Free on iPhone and Android</span><span className={styles.short}> · Free</span></span>
       </p>
     </div>
   );

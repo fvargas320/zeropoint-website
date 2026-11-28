@@ -37,3 +37,12 @@
   .fan li[data-at="3"] { translate: 0 34px; rotate: 3deg; }
   .fan li[data-at="4"] { translate: 0 90px; rotate: 6deg; }
 }
+
+/* Phones: the opening above already showed the app's name and the stores. */
+@media (max-width: 899px) {
+  .section { padding: 56px 0 64px; }
+  .head > div:last-child { display: none; }
+  .fan { margin-top: 32px; }
+  /* The opening just showed the match page: the swipe starts on the stage. */
+  .fan li[data-at="2"] { order: 0; }
+}

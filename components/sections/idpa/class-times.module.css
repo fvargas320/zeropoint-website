@@ -26,3 +26,4 @@
   .table td { font-size: clamp(17px, 1.5vw, 22px); }
   .note { padding: clamp(16px, 1.6vw, 24px) clamp(14px, 1.8vw, 30px); }
 }
+@media (max-width: 899px) { .section { padding: 56px 0; } }

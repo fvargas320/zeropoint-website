@@ -21,3 +21,4 @@
   .cards { grid-template-columns: 1fr 1fr; }
   .btn { align-self: flex-start; }
 }
+@media (max-width: 899px) { .section { padding: 56px 0; } .amount b { display: block; margin-bottom: 4px; } }

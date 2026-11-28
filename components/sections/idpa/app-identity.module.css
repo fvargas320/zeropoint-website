@@ -3,4 +3,11 @@
 .id b { display: block; color: var(--on-dark); font-size: 20px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; }
 .id span { color: var(--on-dark-2); font-size: 14px; line-height: 1.35; }
 .id i { color: var(--orange); font-style: normal; letter-spacing: 0.06em; }
-@media (max-width: 480px) { .icon { width: 56px; height: 56px; } }
+.short { display: none; }
+/* On a phone the meta stays on one line: stars, rating, free. */
+@media (max-width: 480px) {
+  .icon { width: 52px; height: 52px; border-radius: 13px; }
+  .long { display: none; }
+  .short { display: inline; }
+  .id span { white-space: nowrap; }
+}

@@ -33,3 +33,12 @@
   .c1 { right: 29%; bottom: 9%; rotate: 4deg; }
   .c2 { left: 34%; bottom: 4%; rotate: -2deg; }
 }
+
+/* Phones: one piece and the figures, not a pile of crops. The other screens
+   get their own space in the next section. */
+@media (max-width: 899px) {
+  .sheet { padding: 48px 0 40px; }
+  .p1, .p2, .p3 { display: none; }
+  .c0 { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 10px; }
+  .chip b { font-size: 26px; }
+}

@@ -22,3 +22,15 @@
   .note { grid-column: 1; grid-row: 3; align-self: end; }
   .note[data-side="right"] { grid-column: 3; justify-self: end; text-align: right; }
 }
+
+/* Phones: claim, screen, notes. The big number is already on the screen. */
+@media (max-width: 899px) {
+  .section { padding: 56px 0; }
+  .feature { gap: 16px; padding: 32px 0; }
+  .feature:first-of-type { margin-top: 20px; }
+  .stat { display: none; }
+  .claim { order: -1; font-size: 30px; }
+  .meta { order: -2; }
+  .phone { width: 56%; margin: 4px 0 8px; }
+  .note b { font-size: 13px; letter-spacing: 0.1em; }
+}

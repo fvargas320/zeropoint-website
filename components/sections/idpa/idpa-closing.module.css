@@ -28,3 +28,8 @@
   .side { width: clamp(190px, 19vw, 270px); margin-top: 70px; }
   .mid { width: clamp(220px, 22vw, 310px); }
 }
+/* Beat the shared rating style, which is written for paper. */
+.rating.rating { color: var(--on-dark-2); }
+.rating.rating b { color: var(--on-dark); }
+.rating span:first-child { color: var(--orange); }
+@media (max-width: 899px) { .sheet { padding-top: 56px; } .sheet h2 { font-size: clamp(44px, 12vw, 64px); } }
