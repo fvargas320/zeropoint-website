@@ -21,7 +21,7 @@ export const idpa = {
     "ZeroPoint is an IDPA app for iPhone and Android. Import your match from PractiScore and see time, points down and penalties for every stage, and how you compare with the winner. Free to start.",
   eyebrow: "IDPA app for iPhone and Android",
   h1: "Your IDPA match, explained.",
-  lede: "Import your results from PractiScore. ZeroPoint shows where every second went and how you compare with the winner.",
+  lede: "Import IDPA results from PractiScore. See where every second went and how you compare.",
   closing: "Your next match, in seconds.",
 };
 
@@ -32,18 +32,18 @@ type Crop = [number, number, number, number];
 export const idpaHero = {
   timer: { label: "Match time", match: "Tri-County · CO", value: "106.91" },
   /** What the app does, one row each, with the demo match's figure as the example. */
-  boardTitle: "What ZeroPoint does with your IDPA results.",
+  boardTitle: "What ZeroPoint does with IDPA results.",
   board: [
-    { label: "Imports your match from PractiScore", note: "Share the results to ZeroPoint or paste the table, and you land on your place in your division.", value: "13/30" },
-    { label: "Shows where your time went", note: "Every stage split into shooting time, points down and penalties, with the costliest stage on top.", value: "STG 2", accent: true },
-    { label: "Compares you with anyone", note: "Pick the winner or any shooter and see, stage by stage, who was faster and by how much.", value: "23.20" },
+    { label: "Imports your match from PractiScore", note: "Share or paste the results. Your place shows first.", value: "13/30" },
+    { label: "Shows where your time went", note: "Shooting time, points down and penalties for every stage.", value: "STG 2", accent: true },
+    { label: "Compares you with anyone", note: "You against the winner or any shooter, stage by stage.", value: "23.20" },
   ],
 };
 
 /** 01: five real screens, like a store listing. The middle one leads. */
 export const idpaApp: { label: string; title: string; screens: { screen: ScreenName; caption: string }[] } = {
   label: "The app",
-  title: "The IDPA app built for match day.",
+  title: "IDPA scores, stages and class in one app.",
   screens: [
     { screen: "idpaFullResults", caption: "Full results" },
     { screen: "idpaStage", caption: "Stage detail" },
@@ -63,7 +63,7 @@ export const idpaMetrics: {
   chips: { value: string; label: string; accent?: boolean }[];
 } = {
   label: "What you track",
-  title: "Every IDPA metric from your match.",
+  title: "Your IDPA stats at a glance.",
   total: { value: "106.91", unit: "s", label: "Your match time" },
   pieces: [
     { screen: "idpaMatch", crop: [40, 560, 710, 1100], label: "Where the time went: 13th, 3rd with no points down, and the time each stage cost" },
@@ -90,22 +90,22 @@ export const idpaChapters: {
     {
       tag: "Your time", stat: "106.91", unit: "s", title: "Your score is your time.", screen: "idpaMatch",
       notes: [
-        { title: "Stage by stage", body: "Each stage is the time on the timer, plus 1 second for every point down, plus any penalties." },
-        { title: "Your costliest stage", body: "ZeroPoint adds it up and shows which stage cost you the most." },
+        { title: "Stage by stage", body: "Time on the timer, plus 1 s per point down, plus penalties." },
+        { title: "Costliest stage", body: "The stage that cost you most, on top." },
       ],
     },
     {
-      tag: "Your place", stat: "13th", unit: "of 30", title: "Your place, in your division.", screen: "idpaFullResults",
+      tag: "Your place", stat: "13th", unit: "of 30", title: "Your place in your division.", screen: "idpaFullResults",
       notes: [
-        { title: "Full results", body: "Import from PractiScore and your row sits on top." },
-        { title: "Division or overall", body: "Switch between your division and the whole match." },
+        { title: "Full results", body: "Your row on top of the PractiScore results." },
+        { title: "Division or overall", body: "Switch with one tap." },
       ],
     },
     {
       tag: "Head to head", stat: "23.2", unit: "s", title: "The gap to the winner.", screen: "idpaCompare",
       notes: [
-        { title: "Anyone in the results", body: "Pick the winner or anyone else. ZeroPoint lines up every stage and shows who was faster, and by how much." },
-        { title: "What if", body: "Replay a stage and see your new place, and each stage against its winner. In Pro." },
+        { title: "Anyone in the results", body: "Every stage lined up: who was faster, and by how much." },
+        { title: "What if (Pro)", body: "Replay a stage and see your new place." },
       ],
     },
   ],
@@ -114,9 +114,9 @@ export const idpaChapters: {
 /** 04: from posted results to the match page. */
 export const idpaStepsHead = { label: "How it works", title: "Import IDPA results in three steps." };
 export const idpaSteps: Step[] = [
-  { title: "Open your results", body: "Find your match in PractiScore once the scores are posted." },
-  { title: "Share to ZeroPoint", body: "Tap Share and choose ZeroPoint. No file? Paste the results table or type in your place and times." },
-  { title: "See where the time went", body: "Every stage split into shooting time, points down and penalties, with the costliest stage on top." },
+  { title: "Open your results", body: "Find your match in PractiScore once scores post." },
+  { title: "Share to ZeroPoint", body: "Tap Share, then ZeroPoint. Or paste the results table." },
+  { title: "See where the time went", body: "Every stage split into time, points down and penalties." },
 ];
 
 /** How a stage score adds up. The sum is the app's own example
@@ -124,7 +124,7 @@ export const idpaSteps: Step[] = [
 export const idpaScoring = {
   label: "IDPA scoring",
   title: "How IDPA scoring works.",
-  lede: "Your score is your time, and the lowest time wins. Each stage is the time on the timer, plus one second for every point down, plus any penalties.",
+  lede: "Lowest time wins. Each stage is your time, plus 1 second per point down, plus penalties.",
   sum: [
     { value: "14.21 s", label: "on the timer" },
     { value: "4 s", label: "4 points down" },
@@ -132,10 +132,10 @@ export const idpaScoring = {
   ],
   total: { value: "21.21 s", label: "stage score" },
   costs: [
-    { name: "Point down", cost: "1 s", note: "A hit in the -1 zone is 1 point down, the -3 zone is 3, a miss is 5." },
-    { name: "Procedural error (PE)", cost: "3 s", note: "Breaking a stage procedure or a cover rule." },
-    { name: "Hit on a non-threat (HNT)", cost: "5 s", note: "A hit on a target you shouldn’t shoot." },
-    { name: "Flagrant penalty (FP)", cost: "10 s", note: "An infraction that gained you more than 3 seconds." },
+    { name: "Point down", cost: "1 s", note: "The -1 zone is 1, the -3 zone is 3, a miss is 5." },
+    { name: "Procedural error (PE)", cost: "3 s", note: "Breaking a stage procedure or cover rule." },
+    { name: "Hit on a non-threat (HNT)", cost: "5 s", note: "Hitting a target you shouldn’t shoot." },
+    { name: "Flagrant penalty (FP)", cost: "10 s", note: "An infraction that gained over 3 seconds." },
     { name: "Failure to do right (FTDR)", cost: "20 s", note: "Gross unsportsmanlike conduct." },
   ],
 };
@@ -146,7 +146,7 @@ export const idpaScoring = {
 export const idpaClassTimes = {
   label: "IDPA classifier",
   title: "IDPA 5x5 classifier times by division.",
-  lede: "The 5x5 is 25 rounds at 10 yards in four strings. Your time, with points down added, sets your class. Shoot at or under the time shown to make that class; slower than Marksman is Novice.",
+  lede: "25 rounds at 10 yards in four strings. Shoot at or under a time, points down included, to make that class.",
   classes: [
     { code: "MA", name: "Master" },
     { code: "EX", name: "Expert" },
@@ -163,7 +163,7 @@ export const idpaClassTimes = {
     { code: "BUG", name: "Back-Up Gun", times: [23.25, 28.12, 35.43, 44.65] },
     { code: "PCC", name: "Pistol Caliber Carbine", times: [10.63, 12.98, 15.82, 18.33] },
   ],
-  note: "Times in seconds, in effect since January 1, 2020. Log a 5x5 in ZeroPoint and it shows your class and the time you need for the next one.",
+  note: "Seconds, in effect since January 1, 2020. Slower than Marksman is Novice. ZeroPoint shows your class and the time for the next one.",
 };
 
 /** Free against Pro for an IDPA shooter. Free and Pro lines follow
@@ -172,14 +172,14 @@ export const idpaPlans = {
   label: "Pricing",
   title: "Free to start. Pro when you want more.",
   free: [
-    "Import your match from PractiScore",
-    "Your match split into shooting time, points down and penalties",
+    "Import from PractiScore",
+    "Every stage: time, points down, penalties",
     "Head to head with any shooter",
   ],
   pro: [
     "What if: replay a stage, see your new place",
-    "Each stage against the stage winner",
-    "Backup, sync to your computer and no ads",
+    "Each stage against its winner",
+    "Backup, computer sync, no ads",
   ],
 };
 
@@ -196,11 +196,11 @@ export function idpaFaq(matchesLive: boolean): Faq[] {
     },
     {
       q: "What do PE, HNT, FP and FTDR mean?",
-      a: "They are penalties, each a fixed number of seconds. A procedural error (PE) adds 3 seconds, a hit on a non-threat (HNT) adds 5, a flagrant penalty (FP) adds 10 and a failure to do right (FTDR) adds 20.",
+      a: "Penalties in seconds: procedural error (PE) 3, hit on a non-threat (HNT) 5, flagrant penalty (FP) 10, failure to do right (FTDR) 20.",
     },
     {
       q: "What are the IDPA classes?",
-      a: "Novice, Marksman, Sharpshooter, Expert, Master and Distinguished Master. You hold a class in each division you shoot, and you move up with a faster classifier or a match promotion.",
+      a: "Novice, Marksman, Sharpshooter, Expert, Master and Distinguished Master. You hold a class in each division and move up with a faster classifier or a match promotion.",
     },
     {
       q: "What are the IDPA divisions?",
@@ -208,7 +208,7 @@ export function idpaFaq(matchesLive: boolean): Faq[] {
     },
     {
       q: "How does the 5x5 classifier work?",
-      a: "It is 25 rounds at 10 yards, shot in four strings. Your time with points down added sets your class, from Novice to Distinguished Master. Log a run in ZeroPoint and it shows the class that time puts you in.",
+      a: "25 rounds at 10 yards in four strings. Your time with points down added sets your class. Log a run in ZeroPoint to see yours.",
     },
     {
       q: "Can I import from PractiScore?",
