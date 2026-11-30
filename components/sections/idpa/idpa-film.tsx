@@ -20,6 +20,7 @@ export function IdpaFilm() {
         endPoster={endWide}
         label={label}
         sizes="(min-width: 1280px) 1180px, 92vw"
+        controls
       />
       <LazyVideo
         className={styles.square}
@@ -28,6 +29,7 @@ export function IdpaFilm() {
         endPoster={endSquare}
         label={label}
         sizes="92vw"
+        controls
       />
     </div>
   );
