@@ -2,6 +2,7 @@ import Image from "next/image";
 import appIcon from "@/assets/images/app-icon.webp";
 import { SectionIndex } from "@/components/ui/section-index";
 import { idpaSteps, idpaStepsHead } from "@/content/idpa";
+import { IdpaFilm } from "./idpa-film";
 import { ScreenPiece } from "./screen-piece";
 import styles from "./idpa-steps.module.css";
 
@@ -23,6 +24,7 @@ export function IdpaSteps() {
       <div className="wrap">
         <SectionIndex index="04" label={idpaStepsHead.label} />
         <h2 id="how-title">{idpaStepsHead.title}</h2>
+        <IdpaFilm />
         <ol className={styles.steps}>
           {idpaSteps.map((s, i) => (
             <li key={s.title} className={styles.step}>

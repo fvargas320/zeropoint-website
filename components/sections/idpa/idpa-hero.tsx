@@ -10,7 +10,7 @@ import styles from "./idpa-hero.module.css";
 /** The dark opening: the app (icon, rating, a big phone with the shot timer
     over its screen), then the match's numbers on a flip board. */
 export function IdpaHero() {
-  const { timer, chip, board } = idpaHero;
+  const { timer, chip, boardTitle, board } = idpaHero;
   return (
     <section className={styles.hero} aria-labelledby="hero-title">
       <div className="wrap">
@@ -35,7 +35,8 @@ export function IdpaHero() {
             <p className={styles.chip}><b>{chip.value}</b>{chip.label}</p>
           </div>
         </div>
-        <ul className={styles.board} aria-label="This match in numbers">
+        <p className={styles.boardTitle}>{boardTitle}</p>
+        <ul className={styles.board} aria-label={boardTitle}>
           {board.map((r) => (
             <li key={r.label}>
               <p className={styles.k}>{r.label}<small>{r.note}</small></p>

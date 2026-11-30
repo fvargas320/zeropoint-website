@@ -24,8 +24,9 @@
 .chip { display: none; position: absolute; z-index: 2; right: -2%; top: 12%; rotate: 4deg; padding: 12px 18px; border-radius: 18px; background: var(--surface); box-shadow: 0 1px 0 var(--line), 0 18px 36px -16px #000; color: var(--muted); font-size: 14px; font-weight: 700; line-height: 1.2; white-space: nowrap; }
 .chip b { display: block; color: var(--ink); font-size: clamp(24px, 2.4vw, 38px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; }
 
-/* The flip board: one row per figure. */
-.board { margin: clamp(40px, 4.4vw, 72px) 0 0; padding: 0; border-top: 1px solid #ffffff1f; list-style: none; }
+/* The flip board: one row per figure, under a line that says why it matters. */
+.boardTitle { margin-top: clamp(40px, 4.4vw, 72px); color: var(--on-dark); font-size: clamp(24px, 2.6vw, 40px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; }
+.board { margin: clamp(16px, 1.8vw, 28px) 0 0; padding: 0; border-top: 1px solid #ffffff1f; list-style: none; }
 .board li { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: clamp(12px, 1.3vw, 18px) 0; border-bottom: 1px solid #ffffff1f; --tile-w: 42px; --tile-h: 56px; --tile-fs: 28px; }
 .k { color: var(--on-dark-2); font-size: clamp(15px, 1.4vw, 22px); font-weight: 800; letter-spacing: 0.32em; text-transform: uppercase; }
 .k small { display: block; margin-top: 4px; color: #8d8a80; font-size: 13px; font-weight: 500; letter-spacing: 0.04em; text-transform: none; }
@@ -55,7 +56,8 @@
   .timer { width: 78%; padding: 10px 14px; border-radius: 22px; }
   .bar { font-size: 11px; }
   .lcd { font-size: min(15vw, 64px); }
-  .board { margin-top: 28px; }
+  .boardTitle { margin-top: 32px; }
+  .board { margin-top: 12px; }
   .board li { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; padding: 10px 0; --tile-w: 26px; --tile-h: 36px; --tile-fs: 19px; --tile-gap: 4px; }
   .board li i[data-off] { display: none; }
   .k { font-size: 12px; letter-spacing: 0.14em; }

@@ -32,12 +32,13 @@ type Crop = [number, number, number, number];
 export const idpaHero = {
   timer: { label: "Match time", match: "Tri-County · CO", value: "106.91" },
   chip: { value: "13th of 30", label: "in Carry Optics" },
+  /** What the board says about the sample match: where the time can come back from. */
+  boardTitle: "Your results, read for you.",
   board: [
-    { label: "Points down", note: "One second each", value: "19", accent: true },
-    { label: "Penalties", note: "PE, HNT, FP and FTDR, in seconds", value: "3.00" },
-    { label: "Place", note: "In Carry Optics", value: "13/30" },
-    { label: "Behind the winner", note: "Stage by stage", value: "23.20" },
-    { label: "Costliest stage", note: "9 points down there", value: "STG 2" },
+    { label: "Seconds to win back", note: "19 points down and 3 s of penalties", value: "22.00", accent: true },
+    { label: "Fix this first", note: "Stage 2 cost you 9 points down", value: "STG 2" },
+    { label: "Gap to the winner", note: "Split stage by stage, so you see where", value: "23.20" },
+    { label: "Where you finished", note: "13th of 30 in Carry Optics", value: "13/30" },
   ],
 };
 
