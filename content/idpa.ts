@@ -31,7 +31,6 @@ type Crop = [number, number, number, number];
     under it. Every figure is the demo match's. */
 export const idpaHero = {
   timer: { label: "Match time", match: "Tri-County · CO", value: "106.91" },
-  chip: { value: "13th of 30", label: "in Carry Optics" },
   /** What the board says about the sample match: where the time can come back from. */
   boardTitle: "Your results, read for you.",
   board: [

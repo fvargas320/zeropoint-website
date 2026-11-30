@@ -8,9 +8,11 @@ import { AppIdentity } from "./app-identity";
 import styles from "./idpa-hero.module.css";
 
 /** The dark opening: the app (icon, rating, a big phone with the shot timer
-    over its screen), then the match's numbers on a flip board. */
+    over its screen), then what the match tells you, on a flip board. */
 export function IdpaHero() {
-  const { timer, chip, boardTitle, board } = idpaHero;
+  const { timer, boardTitle, board } = idpaHero;
+  // Every row gets as many tiles as the longest figure, so none starts on a blank.
+  const slots = Math.max(...board.map((r) => r.value.length));
   return (
     <section className={styles.hero} aria-labelledby="hero-title">
       <div className="wrap">
@@ -32,7 +34,6 @@ export function IdpaHero() {
               <p className={styles.bar}><span>{timer.label}</span><b>{timer.match}</b></p>
               <p className={styles.lcd}>{timer.value}</p>
             </div>
-            <p className={styles.chip}><b>{chip.value}</b>{chip.label}</p>
           </div>
         </div>
         <p className={styles.boardTitle}>{boardTitle}</p>
@@ -41,7 +42,7 @@ export function IdpaHero() {
             <li key={r.label}>
               <p className={styles.k}>{r.label}<small>{r.note}</small></p>
               <span className="sr-only">{r.value}</span>
-              <FlipTiles value={r.value} slots={6} accent={r.accent} />
+              <FlipTiles value={r.value} slots={slots} accent={r.accent} />
             </li>
           ))}
         </ul>
