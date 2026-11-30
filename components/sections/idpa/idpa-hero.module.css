@@ -28,7 +28,7 @@
 .board li { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: clamp(14px, 1.5vw, 22px) 0; border-bottom: 1px solid #ffffff1f; --tile-w: 42px; --tile-h: 56px; --tile-fs: 28px; }
 /* The label is the claim, so it reads as a sentence; the note is the proof. */
 .k { color: var(--on-dark); font-size: clamp(19px, 1.7vw, 26px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; }
-.k small { display: block; margin-top: 6px; color: var(--on-dark-2); font-size: clamp(14px, 1.1vw, 16px); font-weight: 500; letter-spacing: 0; line-height: 1.4; }
+.k small { display: block; max-width: 52ch; margin-top: 6px; color: var(--on-dark-2); font-size: clamp(14px, 1.1vw, 16px); font-weight: 500; letter-spacing: 0; line-height: 1.45; }
 
 @media (min-width: 380px) { .board li { --tile-w: 44px; } }
 @media (min-width: 900px) {
@@ -58,8 +58,9 @@
   .board { margin-top: 12px; }
   .board li { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; padding: 10px 0; --tile-w: 26px; --tile-h: 36px; --tile-fs: 19px; --tile-gap: 4px; }
   .board li i[data-off] { display: none; }
-  .board li { flex-wrap: nowrap; }
-  .k { min-width: 0; font-size: 16px; }
-  .k small { margin-top: 3px; font-size: 13px; }
+  /* The sentences need the width: tiles go under them. */
+  .board li { flex-direction: column; align-items: flex-start; gap: 12px; padding: 16px 0; }
+  .k { min-width: 0; font-size: 18px; }
+  .k small { margin-top: 4px; font-size: 14px; }
 }
 @media (max-width: 359px) { .board li { --tile-w: 23px; --tile-h: 32px; --tile-fs: 17px; --tile-gap: 3px; } .k { font-size: 15px; } }

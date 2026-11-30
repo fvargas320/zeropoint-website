@@ -8,7 +8,7 @@ import { AppIdentity } from "./app-identity";
 import styles from "./idpa-hero.module.css";
 
 /** The dark opening: the app (icon, rating, a big phone with the shot timer
-    over its screen), then what the match tells you, on a flip board. */
+    over its screen), then what the app does, a row per feature with the demo match's figure on flip tiles. */
 export function IdpaHero() {
   const { timer, boardTitle, board } = idpaHero;
   // Every row gets as many tiles as the longest figure, so none starts on a blank.
@@ -36,8 +36,8 @@ export function IdpaHero() {
             </div>
           </div>
         </div>
-        <p className={styles.boardTitle}>{boardTitle}</p>
-        <ul className={styles.board} aria-label={boardTitle}>
+        <h2 id="does-title" className={styles.boardTitle}>{boardTitle}</h2>
+        <ul className={styles.board} aria-labelledby="does-title">
           {board.map((r) => (
             <li key={r.label}>
               <p className={styles.k}>{r.label}<small>{r.note}</small></p>

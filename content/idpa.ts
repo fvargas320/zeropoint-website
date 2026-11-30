@@ -18,10 +18,10 @@ export const idpa = {
   deepLink: "zeropoint://sport/idpa",
   title: "IDPA match tracker app: scores, points down and class",
   description:
-    "Track your IDPA metrics in ZeroPoint: import a match from PractiScore and see time, points down and penalties for every stage. Free on iPhone and Android.",
-  eyebrow: "The IDPA match log app",
-  h1: "Track your IDPA metrics.",
-  lede: "Import a match from PractiScore and see every stage as shooting time, points down and penalties.",
+    "ZeroPoint is an IDPA app for iPhone and Android. Import your match from PractiScore and see time, points down and penalties for every stage, and how you compare with the winner. Free to start.",
+  eyebrow: "IDPA app for iPhone and Android",
+  h1: "Your IDPA match, explained.",
+  lede: "Import your results from PractiScore. ZeroPoint shows where every second went and how you compare with the winner.",
   closing: "Your next match, in seconds.",
 };
 
@@ -31,13 +31,12 @@ type Crop = [number, number, number, number];
     under it. Every figure is the demo match's. */
 export const idpaHero = {
   timer: { label: "Match time", match: "Tri-County · CO", value: "106.91" },
-  /** What the board says about the sample match: where the time can come back from. */
-  boardTitle: "Your results, read for you.",
+  /** What the app does, one row each, with the demo match's figure as the example. */
+  boardTitle: "What ZeroPoint does with your IDPA results.",
   board: [
-    { label: "Seconds to win back", note: "19 points down and 3 s of penalties", value: "22.00", accent: true },
-    { label: "Fix this first", note: "Stage 2 cost you 9 points down", value: "STG 2" },
-    { label: "Gap to the winner", note: "Split stage by stage, so you see where", value: "23.20" },
-    { label: "Where you finished", note: "13th of 30 in Carry Optics", value: "13/30" },
+    { label: "Imports your match from PractiScore", note: "Share the results to ZeroPoint or paste the table, and you land on your place in your division.", value: "13/30" },
+    { label: "Shows where your time went", note: "Every stage split into shooting time, points down and penalties, with the costliest stage on top.", value: "STG 2", accent: true },
+    { label: "Compares you with anyone", note: "Pick the winner or any shooter and see, stage by stage, who was faster and by how much.", value: "23.20" },
   ],
 };
 
