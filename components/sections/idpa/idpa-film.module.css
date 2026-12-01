@@ -1,0 +1,9 @@
+/* A dark card on the sheet, like the scoring board further down. Only one of
+   the two cuts is ever displayed, so only that one loads. */
+.film { margin-top: clamp(32px, 3.4vw, 56px); overflow: hidden; border-radius: var(--radius-lg); background: var(--night); box-shadow: 0 40px 80px -40px #3b2a1499; }
+.wide { display: none; aspect-ratio: 16 / 9; }
+.square { aspect-ratio: 1; }
+@media (min-width: 700px) {
+  .wide { display: block; }
+  .square { display: none; }
+}

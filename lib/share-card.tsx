@@ -60,7 +60,7 @@ export async function shareCard({ eyebrow, lines, titleSize = 90, screens, tape 
 
   return new ImageResponse(
     (
-      <div style={{ display: "flex", position: "relative", width: "100%", height: "100%", background: "#ece3d1", fontFamily: "Jakarta", overflow: "hidden" }}>
+      <div style={{ display: "flex", position: "relative", width: "100%", height: "100%", background: "#f5f4f1", fontFamily: "Jakarta", overflow: "hidden" }}>
         <div style={{ display: "flex", position: "absolute", left: 0, right: 0, top: SEAM, bottom: 0, background: "#ff5a1f" }} />
 
         <div style={{ display: "flex", flexDirection: "column", justifyContent: "center", position: "absolute", left: LEFT, top: 0, width: 620, height: SEAM }}>
