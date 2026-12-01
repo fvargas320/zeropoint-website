@@ -1,26 +1,28 @@
 /* ZeroPoint marketing site. Tokens and base type only; every component keeps
    its own styles in a CSS module next to it and uses these variables. */
 :root {
-  --paper: #ece3d1;
-  --surface: #f7f1e6;
+  --paper: #f5f4f1;
+  --surface: #ffffff;
   --ink: #161614;
   --ink-2: #2b2a26;
   --night: #0f0f0e;
   --muted: #55564d;
-  --line: #d3c7b0;
+  --line: #dcdad4;
   --orange: #ff5a1f;
   --orange-text: #ad3a00;
+  /* Orange for large type (24px+) on light stock: 3.6:1 on paper, 3.9:1 on surface. */
+  --orange-large: #e64a14;
   --orange-on-dark: #ff8a57;
   --on-orange: #161614;
-  --on-dark: #f4ecdc;
+  --on-dark: #f5f4f1;
   --on-dark-2: #b5b2a6;
-  --skeleton: #ddd2bc;
-  --skeleton-shine: #ebe2d0;
+  --skeleton: #e6e4df;
+  --skeleton-shine: #f1f0ec;
   --radius: 18px;
   --radius-lg: 28px;
   --radius-pill: 999px;
-  --shadow-card: 0 1px 0 var(--line), 0 14px 30px -24px #3b2a1466;
-  --shadow-prop: drop-shadow(0 14px 18px #3b2a1430);
+  --shadow-card: 0 1px 0 var(--line), 0 14px 30px -24px #1a1a1859;
+  --shadow-prop: drop-shadow(0 14px 18px #1a1a1829);
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 
   /* Layout scale. Everything grows with the screen up to a 1440px column,

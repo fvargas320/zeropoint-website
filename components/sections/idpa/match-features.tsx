@@ -1,5 +1,4 @@
 import { Phone } from "@/components/media/phone";
-import { SectionIndex } from "@/components/ui/section-index";
 import { idpaChapters } from "@/content/idpa";
 import styles from "./match-features.module.css";
 
@@ -9,7 +8,6 @@ export function MatchFeatures() {
   return (
     <section className={styles.section} id="features" aria-labelledby="features-title">
       <div className="wrap">
-        <SectionIndex index="03" label={idpaChapters.label} />
         <h2 id="features-title">{idpaChapters.title}</h2>
         {idpaChapters.items.map((f, i) => (
           <article key={f.tag} className={styles.feature} data-flip={i % 2 === 1 || undefined}>

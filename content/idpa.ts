@@ -19,9 +19,10 @@ export const idpa = {
   title: "IDPA match tracker app: scores, points down and class",
   description:
     "ZeroPoint is an IDPA app for iPhone and Android. Import your match from PractiScore and see time, points down and penalties for every stage, and how you compare with the winner. Free to start.",
+  /** Kept for the /get/idpa ad page; /idpa itself opens on the h1. */
   eyebrow: "IDPA app for iPhone and Android",
   h1: "Your IDPA match, explained.",
-  lede: "Import IDPA results from PractiScore. See where every second went and how you compare.",
+  lede: "An IDPA app for iPhone and Android. Import your PractiScore results and see where every second went.",
   closing: "Your next match, in seconds.",
 };
 
@@ -41,8 +42,7 @@ export const idpaHero = {
 };
 
 /** 01: five real screens, like a store listing. The middle one leads. */
-export const idpaApp: { label: string; title: string; screens: { screen: ScreenName; caption: string }[] } = {
-  label: "The app",
+export const idpaApp: { title: string; screens: { screen: ScreenName; caption: string }[] } = {
   title: "IDPA scores, stages and class in one app.",
   screens: [
     { screen: "idpaFullResults", caption: "Full results" },
@@ -56,13 +56,11 @@ export const idpaApp: { label: string; title: string; screens: { screen: ScreenN
 /** 02: the match page in pieces around one number. A crop is x0, y0, x1, y1
     on the 750-wide capture. */
 export const idpaMetrics: {
-  label: string;
   title: string;
   total: { value: string; unit: string; label: string };
   pieces: { screen: ScreenName; crop: Crop; label: string }[];
   chips: { value: string; label: string; accent?: boolean }[];
 } = {
-  label: "What you track",
   title: "Your IDPA stats at a glance.",
   total: { value: "106.91", unit: "s", label: "Your match time" },
   pieces: [
@@ -80,11 +78,9 @@ export const idpaMetrics: {
 
 /** 03: three features, each a number, a phone and a claim. */
 export const idpaChapters: {
-  label: string;
   title: string;
   items: { tag: string; stat: string; unit: string; title: string; screen: ScreenName; notes: { title: string; body: string }[] }[];
 } = {
-  label: "Your match",
   title: "Your IDPA score, place and gap.",
   items: [
     {
@@ -112,7 +108,7 @@ export const idpaChapters: {
 };
 
 /** 04: from posted results to the match page. */
-export const idpaStepsHead = { label: "How it works", title: "Import IDPA results in three steps." };
+export const idpaStepsHead = { title: "Import IDPA results in three steps." };
 export const idpaSteps: Step[] = [
   { title: "Open your results", body: "Find your match in PractiScore once scores post." },
   { title: "Share to ZeroPoint", body: "Tap Share, then ZeroPoint. Or paste the results table." },
@@ -122,7 +118,6 @@ export const idpaSteps: Step[] = [
 /** How a stage score adds up. The sum is the app's own example
     (term_examples.dart, idpaFinal): 14.21 + 4 + 3 = 21.21. */
 export const idpaScoring = {
-  label: "IDPA scoring",
   title: "How IDPA scoring works.",
   lede: "Lowest time wins. Each stage is your time, plus 1 second per point down, plus penalties.",
   sum: [
@@ -144,7 +139,6 @@ export const idpaScoring = {
     under which you make each class. From the app's rules data (in effect
     since Jan 1, 2020). */
 export const idpaClassTimes = {
-  label: "IDPA classifier",
   title: "IDPA 5x5 classifier times by division.",
   lede: "25 rounds at 10 yards in four strings. Shoot at or under a time, points down included, to make that class.",
   classes: [
@@ -169,7 +163,6 @@ export const idpaClassTimes = {
 /** Free against Pro for an IDPA shooter. Free and Pro lines follow
     uspsaFaq's "Is it free?" and pro.ts; keep the three in step. */
 export const idpaPlans = {
-  label: "Pricing",
   title: "Free to start. Pro when you want more.",
   free: [
     "Import from PractiScore",

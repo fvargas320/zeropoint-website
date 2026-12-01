@@ -19,7 +19,6 @@ export function IdpaHero() {
         <div className={styles.top}>
           <div>
             <AppIdentity className={styles.id} />
-            <p className={`eyebrow ${styles.eyebrow}`}>{idpa.eyebrow}</p>
             <h1 id="hero-title">{idpa.h1}</h1>
             <p className={`lede ${styles.lede}`}>{idpa.lede}</p>
             <div id="idpa-stores">

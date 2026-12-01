@@ -1,5 +1,4 @@
 import { Phone } from "@/components/media/phone";
-import { SectionIndex } from "@/components/ui/section-index";
 import { StoreButtons } from "@/components/ui/store-buttons";
 import { idpa, idpaApp } from "@/content/idpa";
 import { AppIdentity } from "./app-identity";
@@ -13,7 +12,6 @@ export function AppScreens() {
       <div className="wrap">
         <div className={styles.head}>
           <div>
-            <SectionIndex index="01" label={idpaApp.label} />
             <h2 id="app-title">{idpaApp.title}</h2>
           </div>
           <div>

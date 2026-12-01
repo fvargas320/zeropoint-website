@@ -1,21 +1,19 @@
 import type { Faq } from "@/content/faq";
-import { SectionIndex } from "@/components/ui/section-index";
 import styles from "./faq-list.module.css";
 
 type Props = {
   items: Faq[];
   title?: string;
+  /** A small label above the title; pass "" to open on the title alone. */
   eyebrow?: string;
-  /** On a numbered landing page: the section number, shown with the eyebrow as its label. */
-  index?: string;
 };
 
-export function FaqList({ items, title = "Before you download.", eyebrow = "Questions", index }: Props) {
+export function FaqList({ items, title = "Before you download.", eyebrow = "Questions" }: Props) {
   return (
     <section className={styles.section} id="faq" aria-labelledby="faq-title">
       <div className={`wrap ${styles.grid}`}>
         <div>
-          {index ? <SectionIndex index={index} label={eyebrow} /> : <p className="eyebrow">{eyebrow}</p>}
+          {eyebrow && <p className="eyebrow">{eyebrow}</p>}
           <h2 id="faq-title">{title}</h2>
         </div>
         <div className={styles.list}>

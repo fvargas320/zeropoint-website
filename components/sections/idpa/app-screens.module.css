@@ -4,12 +4,7 @@
   padding: clamp(80px, 8vw, 136px) 0;
   background: var(--grid-on-dark), var(--night);
   color: var(--on-dark);
-  --index-line: #ffffff24;
-  --index-number: var(--orange-on-dark);
-  --index-label: var(--on-dark-2);
 }
-/* A warm glow behind the phones that has faded out by the section's edge. */
-.section::before { content: ""; position: absolute; left: 50%; bottom: 0; width: 120%; height: 70%; translate: -50% 0; background: radial-gradient(closest-side, #ff5a1f38, transparent); pointer-events: none; }
 .head { position: relative; display: grid; gap: 32px; align-items: end; }
 .stores { margin-top: 20px; }
 .stores a[data-store] { border-color: var(--on-dark); background: transparent; color: var(--on-dark); }

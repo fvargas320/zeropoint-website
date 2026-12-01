@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
 };
 
-export const viewport: Viewport = { themeColor: "#ece3d1", viewportFit: "cover" };
+export const viewport: Viewport = { themeColor: "#f5f4f1", viewportFit: "cover" };
 
 // Before first paint: mark that JS runs (media fades in only then) and tag the
 // platform so the visitor's own store button leads without a jump.

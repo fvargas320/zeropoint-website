@@ -14,5 +14,4 @@
   font-weight: 800;
   font-variant-numeric: tabular-nums;
 }
-.tiles[data-accent] i, .tiles[data-glow] i { color: var(--orange); }
-.tiles[data-glow] i { text-shadow: 0 0 14px #ff5a1f88; }
+.tiles[data-accent] i { color: var(--orange); }

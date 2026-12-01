@@ -1,7 +1,7 @@
 .section { scroll-margin-top: 72px; }
 /* The dark sheet: rounded top corners over the paper above. */
 .sheet { overflow: hidden; padding-top: clamp(72px, 9vw, 150px); border-radius: 28px 28px 0 0; background: var(--grid-on-dark), var(--night); color: var(--on-dark); text-align: center; }
-.icon { display: block; width: 80px; height: 80px; margin: 0 auto 32px; border-radius: 20px; box-shadow: 0 0 0 1px #ffffff1f, 0 24px 50px -16px #ff5a1f66; }
+.icon { display: block; width: 80px; height: 80px; margin: 0 auto 32px; border-radius: 20px; box-shadow: 0 0 0 1px #ffffff1f, 0 24px 50px -20px #000000b3; }
 /* The brand orange on black: 6:1, and far past the size where 3:1 is enough. */
 .sheet h2 { max-width: 13ch; margin-inline: auto; color: var(--orange); font-size: clamp(50px, 9vw, 156px); letter-spacing: -0.05em; line-height: 0.94; }
 .row { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 14px; margin-top: clamp(32px, 3.4vw, 56px); }

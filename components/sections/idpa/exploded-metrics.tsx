@@ -1,4 +1,3 @@
-import { SectionIndex } from "@/components/ui/section-index";
 import { idpaMetrics } from "@/content/idpa";
 import { ScreenPiece } from "./screen-piece";
 import styles from "./exploded-metrics.module.css";
@@ -11,7 +10,6 @@ export function ExplodedMetrics() {
     <section className={styles.act} id="metrics" aria-labelledby="metrics-title">
       <div className={styles.sheet}>
         <div className="wrap">
-          <SectionIndex index="02" label={idpaMetrics.label} />
           <h2 id="metrics-title">{idpaMetrics.title}</h2>
           <div className={styles.stage}>
             <svg className={styles.ring} viewBox="0 0 100 100" fill="none" stroke="currentColor" strokeWidth="0.25" aria-hidden="true">

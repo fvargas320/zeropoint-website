@@ -10,7 +10,7 @@
 .total small { margin-left: 0.06em; font-size: 0.38em; letter-spacing: -0.02em; }
 .total span { display: inline-block; margin-top: 14px; padding: 8px 16px; border-radius: var(--radius-pill); background: var(--ink); color: var(--paper); font-size: var(--fs-small); font-weight: 800; }
 .p0, .p2 { grid-column: 1 / -1; }
-.chip { align-self: start; padding: 12px 18px; border-radius: 18px; background: var(--surface); box-shadow: 0 1px 0 var(--line), 0 18px 36px -16px #3b2a1480; color: var(--muted); font-size: 14px; font-weight: 700; line-height: 1.2; }
+.chip { align-self: start; padding: 12px 18px; border-radius: 18px; background: var(--surface); box-shadow: 0 1px 0 var(--line), 0 18px 36px -16px #1a1a1866; color: var(--muted); font-size: 14px; font-weight: 700; line-height: 1.2; }
 .chip b { display: block; color: var(--ink); font-size: clamp(24px, 2.4vw, 38px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; }
 .chip[data-accent] { background: var(--orange); color: var(--on-orange); }
 .chip[data-accent] b { color: inherit; }
@@ -40,5 +40,8 @@
   .sheet { padding: 48px 0 40px; }
   .p1, .p2, .p3 { display: none; }
   .c0 { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 10px; }
+  /* On phones the stats read as plain figures on the sheet, not cards on a card. */
+  .chip, .chip[data-accent] { padding: 12px 0 0; border-top: 1px solid var(--line); border-radius: 0; background: none; box-shadow: none; color: var(--muted); }
   .chip b { font-size: 26px; }
+  .chip[data-accent] b { color: var(--orange-large); }
 }

@@ -4,7 +4,6 @@
 .hero :global(.wrap) { position: relative; z-index: 1; }
 .top { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; align-items: center; }
 .id { margin-bottom: 28px; }
-.eyebrow { color: var(--orange-on-dark); }
 .hero h1 { font-size: clamp(46px, 5.6vw, 96px); }
 .lede { color: var(--on-dark-2); }
 /* Paper on black: the visitor's own store is filled, the other outlined. */
@@ -20,7 +19,7 @@
 .timer { position: absolute; z-index: 2; left: 0; bottom: 0; width: 84%; padding: 14px 18px; border-radius: 28px; background: linear-gradient(180deg, #1b1a17, #0b0b0a); box-shadow: inset 0 0 0 1px #ffffff14, inset 0 2px 0 #ffffff0d, 0 40px 80px -30px #000; }
 .bar { display: flex; justify-content: space-between; gap: 12px; color: var(--on-dark-2); font-size: 13px; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase; }
 .bar b { display: none; color: var(--orange-on-dark); }
-.lcd { margin-top: 6px; padding: 4px 14px 8px; border-radius: 14px; background: #0a0503; box-shadow: inset 0 0 0 1px #ff5a1f1f, inset 0 0 40px #ff5a1f12; color: var(--orange); font-size: 17vw; font-weight: 800; letter-spacing: -0.02em; line-height: 1; text-align: right; font-variant-numeric: tabular-nums; text-shadow: 0 0 18px #ff5a1f99, 0 0 46px #ff5a1f55; }
+.lcd { margin-top: 6px; padding: 4px 14px 8px; border-radius: 14px; background: #0a0503; box-shadow: inset 0 0 0 1px #ffffff14; color: var(--orange); font-size: 17vw; font-weight: 800; letter-spacing: -0.02em; line-height: 1; text-align: right; font-variant-numeric: tabular-nums; }
 
 /* The flip board: one row per figure, under a line that says why it matters. */
 .boardTitle { margin-top: clamp(40px, 4.4vw, 72px); color: var(--on-dark); font-size: clamp(24px, 2.6vw, 40px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; }

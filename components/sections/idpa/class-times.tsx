@@ -1,4 +1,3 @@
-import { SectionIndex } from "@/components/ui/section-index";
 import { idpaClassTimes } from "@/content/idpa";
 import styles from "./class-times.module.css";
 
@@ -10,7 +9,6 @@ export function ClassTimes() {
   return (
     <section className={styles.section} id="classifier" aria-labelledby="classifier-title">
       <div className="wrap">
-        <SectionIndex index="06" label={idpaClassTimes.label} />
         <h2 id="classifier-title">{idpaClassTimes.title}</h2>
         <p className={styles.lede}>{idpaClassTimes.lede}</p>
         <div className={styles.card}>

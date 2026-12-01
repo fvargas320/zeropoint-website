@@ -1,5 +1,4 @@
 import { FlipTiles } from "@/components/ui/flip-tiles";
-import { SectionIndex } from "@/components/ui/section-index";
 import { idpaScoring } from "@/content/idpa";
 import styles from "./scoring.module.css";
 
@@ -13,7 +12,6 @@ export function Scoring() {
       <div className="wrap">
         <div className={styles.head}>
           <div>
-            <SectionIndex index="05" label={idpaScoring.label} />
             <h2 id="scoring-title">{idpaScoring.title}</h2>
           </div>
           <p className={styles.lede}>{idpaScoring.lede}</p>
@@ -28,7 +26,7 @@ export function Scoring() {
             ))}
             <span className={styles.part}>
               <span className={styles.op}>=</span>
-              <span className={`${styles.fig} ${styles.total}`}><FlipTiles value={digits(total.value)} glow /><span className={styles.cap}>{total.label}</span></span>
+              <span className={`${styles.fig} ${styles.total}`}><FlipTiles value={digits(total.value)} accent /><span className={styles.cap}>{total.label}</span></span>
             </span>
           </div>
           <table className={styles.costs}>

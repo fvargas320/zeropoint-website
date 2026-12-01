@@ -30,7 +30,7 @@ export const revalidate = 3600;
 // (the app, the shot timer, the flip board, five real screens), then a paper
 // sheet rising over it (02 metrics, 03 score/place/gap, 04 steps, 05 scoring,
 // 06 class times, 07 pricing, 08 questions), and a dark sheet for the close.
-// Every section opens with the same numbered label. The App Store link
+// Each section opens on its heading alone. The App Store link
 // carries ct=idpa; phones also get "Open in the app" (zeropoint://sport/idpa).
 export default async function IdpaPage() {
   const faq = idpaFaq(await matchesLive());
@@ -46,7 +46,7 @@ export default async function IdpaPage() {
         <Scoring />
         <ClassTimes />
         <FreePro />
-        <FaqList items={faq} title="IDPA questions, answered." index="08" />
+        <FaqList items={faq} title="IDPA questions, answered." eyebrow="" />
         <IdpaClosing />
       </main>
       <SiteFooter dark />

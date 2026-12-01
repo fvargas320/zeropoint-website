@@ -1,4 +1,3 @@
-import { SectionIndex } from "@/components/ui/section-index";
 import { idpaPlans } from "@/content/idpa";
 import { money, pricing } from "@/content/site";
 import styles from "./free-pro.module.css";
@@ -8,7 +7,6 @@ export function FreePro() {
   return (
     <section className={styles.section} id="pricing" aria-labelledby="pricing-title">
       <div className="wrap">
-        <SectionIndex index="07" label={idpaPlans.label} />
         <h2 id="pricing-title">{idpaPlans.title}</h2>
         <div className={styles.cards}>
           <div className={styles.card}>
