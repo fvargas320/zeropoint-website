@@ -15,3 +15,18 @@
   font-variant-numeric: tabular-nums;
 }
 .tiles[data-accent] i { color: var(--orange); }
+
+/* Inside a FlipIn: tiles wait blank, then flip down one after another
+   (180 ms each, 60 ms apart, from the row's --flip-at). The first keyframe
+   is a blank tile, held through the delay. */
+@media (prefers-reduced-motion: no-preference) {
+  :global(.js [data-flip]:not([data-shown])) .tiles i { color: transparent; }
+  :global([data-flip][data-shown]) .tiles i {
+    animation: flip 0.18s ease-out both;
+    animation-delay: calc(var(--flip-at, 0ms) + var(--i, 0) * 60ms);
+  }
+}
+@keyframes flip {
+  0% { color: transparent; }
+  1% { color: transparent; transform: perspective(160px) rotateX(-90deg); filter: brightness(1.6); }
+}

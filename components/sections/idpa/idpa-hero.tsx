@@ -1,4 +1,6 @@
 import { Phone } from "@/components/media/phone";
+import { CountUp } from "@/components/motion/count-up";
+import { FlipIn } from "@/components/motion/flip-in";
 import { FlipTiles } from "@/components/ui/flip-tiles";
 import { OpenInApp } from "@/components/ui/open-in-app";
 import { StoreButtons } from "@/components/ui/store-buttons";
@@ -31,20 +33,22 @@ export function IdpaHero() {
             <Phone screen="idpaMatch" sizes="(min-width: 900px) 340px, 64vw" priority decorative className={styles.phone} />
             <div className={styles.timer}>
               <p className={styles.bar}><span>{timer.label}</span><b>{timer.match}</b></p>
-              <p className={styles.lcd}>{timer.value}</p>
+              <p className={styles.lcd}><CountUp value={Number(timer.value)} decimals={2} durationMs={900} delayMs={300} /></p>
             </div>
           </div>
         </div>
         <h2 id="does-title" className={styles.boardTitle}>{boardTitle}</h2>
-        <ul className={styles.board} aria-labelledby="does-title">
-          {board.map((r) => (
-            <li key={r.label}>
-              <p className={styles.k}>{r.label}<small>{r.note}</small></p>
-              <span className="sr-only">{r.value}</span>
-              <FlipTiles value={r.value} slots={slots} accent={r.accent} />
-            </li>
-          ))}
-        </ul>
+        <FlipIn>
+          <ul className={styles.board} aria-labelledby="does-title">
+            {board.map((r, i) => (
+              <li key={r.label}>
+                <p className={styles.k}>{r.label}<small>{r.note}</small></p>
+                <span className="sr-only">{r.value}</span>
+                <FlipTiles value={r.value} slots={slots} accent={r.accent} at={200 + i * 250} />
+              </li>
+            ))}
+          </ul>
+        </FlipIn>
       </div>
     </section>
   );

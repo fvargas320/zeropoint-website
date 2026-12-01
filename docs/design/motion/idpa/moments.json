@@ -1,0 +1,189 @@
+{
+ "title": "ZeroPoint IDPA page motion pass",
+ "heading": "A motion pass for zeropointlog.com/idpa",
+ "lede": "Today /idpa barely moves: the promo film plays, buttons lift on hover, the store bar slides in. The home page already has a family of moves (phones rise, target holes punch in, numbers count up), so these reuse its timings. Every tile shows the real copy and numbers from the page; each plays once when its section is mostly on screen.",
+ "palette": {
+  "light": {
+   "bg": "#F5F4F1",
+   "card": "#FFFFFF",
+   "ink": "#161614",
+   "muted": "#55564D",
+   "line": "#DCDAD4",
+   "accent": "#FF5A1F",
+   "soft": "#FBE9E1",
+   "f-display": "\"Plus Jakarta Sans\",system-ui,sans-serif",
+   "f-body": "\"Plus Jakarta Sans\",system-ui,sans-serif"
+  },
+  "dark": {
+   "bg": "#0F0F0E",
+   "card": "#1B1A17",
+   "ink": "#F5F4F1",
+   "muted": "#B5B2A6",
+   "line": "#2E2D29",
+   "accent": "#FF8A57",
+   "soft": "#2A1D16"
+  }
+ },
+ "fonts_url": "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap",
+ "cost_labels": {
+  "flutter": "CSS + small React",
+  "art": "Needs new art",
+  "clip": "Needs a clip",
+  "built": "Reuses a site helper"
+ },
+ "shared_css": "\n@property --a{syntax:'<integer>';inherits:false;initial-value:0}\n@property --b{syntax:'<integer>';inherits:false;initial-value:0}\n.dk{position:absolute;inset:0;background:#0f0f0e;color:#f5f4f1;font-family:var(--f-body)}\n.pp{position:absolute;inset:0;background:#f5f4f1;color:#161614;font-family:var(--f-body)}\n.tl{display:inline-flex;gap:3px;vertical-align:middle}\n.tl i{display:block;width:22px;height:30px;border-radius:5px;background:linear-gradient(180deg,#22211e 0 49.5%,#0c0c0b 49.5% 50.5%,#1b1a17 50.5%);box-shadow:inset 0 0 0 1px #ffffff14;color:#f5f4f1;font:800 16px/30px var(--f-body);font-style:normal;text-align:center;font-variant-numeric:tabular-nums}\n.tl.o i{color:#ff5a1f}\n.cap{display:block;margin-top:3px;font:700 9px/1.2 var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:#b5b2a6}\n.cap.o{color:#ff8a57}\n.h{font:800 17px/1.1 var(--f-body);letter-spacing:-.03em}\n.ph{position:absolute;width:92px;height:186px;border-radius:18px;background:#fff;box-shadow:0 0 0 3px #1b1a17,0 18px 30px -14px #000a;overflow:hidden}\n.ph::before{content:\"\";position:absolute;left:8px;right:8px;top:14px;height:40px;border-radius:8px;background:linear-gradient(135deg,#59442e,#2c2a25)}\n.ph::after{content:\"106.91 s\";position:absolute;left:12px;top:30px;color:#fff;font:800 13px var(--f-body)}\n.ph b{position:absolute;left:8px;right:8px;height:10px;border-radius:3px;background:#ecebe7}\n.lcd{--a:106;--b:91;display:block;padding:2px 10px 4px;border-radius:9px;background:#0a0503;box-shadow:inset 0 0 0 1px #ffffff14;color:#ff5a1f;font:800 44px/1 var(--f-body);letter-spacing:-.02em;text-align:right;font-variant-numeric:tabular-nums;counter-reset:a var(--a) b var(--b)}\n.lcd::after{content:counter(a) \".\" counter(b,decimal-leading-zero)}\n.tc{position:absolute;padding:8px;border-radius:14px;background:#1b1a17;box-shadow:0 14px 26px -12px #000}\n.tc p{margin:0 0 4px;display:flex;justify-content:space-between;gap:10px;font:800 8px/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:#b5b2a6}\n.tc p b{color:#ff8a57}\n.disc{position:absolute;border-radius:50%;background:repeating-radial-gradient(circle,#ff5a1f 0 9px,#e04d16 9px 11px)}\n@keyframes rise{from{opacity:0;transform:translateY(18px)}}\n@keyframes risebig{from{opacity:0;transform:translateY(40px)}}\n@keyframes discin{from{opacity:0;transform:scale(.9)}}\n@keyframes slidein{from{opacity:0;transform:translateX(14px)}}\n@keyframes flip{0%{transform:perspective(160px) rotateX(-90deg);filter:brightness(1.6)}100%{transform:none}}\n@keyframes count{from{--a:0;--b:0}}\n@keyframes pop{0%{opacity:0;transform:scale(.7)}70%{opacity:1;transform:scale(1.05)}100%{transform:none}}\n@keyframes fade{from{opacity:0}}\n",
+ "sections": [
+  {
+   "id": "H",
+   "title": "Hero and the flip board",
+   "intro": "The dark opening: the phone, the shot timer and the three-row board under it.",
+   "moments": [
+    {
+     "id": "H1",
+     "name": "Hero settles in: disc, phone, timer",
+     "moves": "On load the target disc scales .9 to 1 (600 ms), the phone rises 40 px and fades in (800 ms, 100 ms later), the shot timer slides in 14 px from the right at 500 ms. Once.",
+     "why": "The page arrives as one composed picture instead of popping in piece by piece as images load.",
+     "cost": "built",
+     "cost_note": "Same rise and timing as the home page hero.",
+     "reduce": "The finished hero, everything in place.",
+     "stage": "<div class=\"dk\"><div class=\"disc\"></div><div class=\"ph\"><b style=\"top:66px\"></b><b style=\"top:82px\"></b><b style=\"top:98px;right:40px\"></b><b style=\"top:122px\"></b><b style=\"top:138px\"></b></div><div class=\"tc\"><p><span>Match time</span><b>Tri-County \u00b7 CO</b></p><span class=\"lcd\"></span></div><p class=\"h hl\">Your IDPA match, explained.</p></div>",
+     "css": "#H1 .disc{width:150px;height:150px;right:-20px;top:30px}#H1 .ph{right:20px;top:26px;transform:scale(.85);transform-origin:top right}#H1 .tc{left:14px;bottom:16px;width:128px;z-index:2}#H1 .lcd{font-size:28px}#H1 .hl{position:absolute;left:14px;top:16px;width:104px;font-size:18px}#H1.play .disc{animation:discin .6s cubic-bezier(.22,1,.36,1) both}#H1.play .ph{animation:risebigs .8s cubic-bezier(.22,1,.36,1) .1s both}#H1.play .tc{animation:slidein .6s cubic-bezier(.22,1,.36,1) .5s both}@keyframes risebigs{from{opacity:0;transform:translateY(40px) scale(.85)}}"
+    },
+    {
+     "id": "H2",
+     "name": "Shot timer counts up to 106.91",
+     "recommended": true,
+     "moves": "After the timer lands, its display rolls 0.00 to 106.91 in 900 ms, easing out so the last hundredths tick slowly. Once per visit.",
+     "why": "Like the real shot timer at the end of a string: the first thing a shooter sees is their match time arriving.",
+     "cost": "flutter",
+     "cost_note": "About 20 lines; the site's CountUp helper does the rolling.",
+     "reduce": "106.91 printed, no roll.",
+     "stage": "<div class=\"dk\"><p class=\"h hl\">Your IDPA match, explained.</p><div class=\"tc\"><p><span>Match time</span><b>Tri-County \u00b7 CO</b></p><span class=\"lcd\"></span></div></div>",
+     "css": "#H2 .hl{position:absolute;left:16px;top:18px;font-size:22px;width:200px}#H2 .tc{left:16px;right:16px;bottom:22px}#H2 .lcd{font-size:58px}#H2.play .lcd{animation:count .9s cubic-bezier(.1,.6,.2,1) .3s both}"
+    },
+    {
+     "id": "H3",
+     "name": "Flip board: tiles flip to their values",
+     "recommended": true,
+     "moves": "When the board is 60% on screen, each tile flips down from blank like a range scoreboard: 180 ms per tile, 60 ms between tiles, rows 250 ms apart. Whole board done in about 1.1 s. Once.",
+     "why": "Reads as results arriving, and pulls the eye down the three things the app does in order.",
+     "cost": "flutter",
+     "cost_note": "CSS keyframes on the existing FlipTiles plus one in-view trigger.",
+     "reduce": "The tiles show their values.",
+     "stage": "<div class=\"dk\"><div class=\"bd\"><p class=\"h\">What ZeroPoint does with IDPA results.</p><div class=\"row\" style=\"--r:0\"><b>Imports your match from PractiScore</b><span class=\"tl \"><i style=\"--i:0;--r:0\">1</i><i style=\"--i:1;--r:0\">3</i><i style=\"--i:2;--r:0\">/</i><i style=\"--i:3;--r:0\">3</i><i style=\"--i:4;--r:0\">0</i></span></div><div class=\"row\" style=\"--r:1\"><b>Shows where your time went</b><span class=\"tl o \"><i style=\"--i:0;--r:1\">S</i><i style=\"--i:1;--r:1\">T</i><i style=\"--i:2;--r:1\">G</i><i style=\"--i:3;--r:1\"> </i><i style=\"--i:4;--r:1\">2</i></span></div><div class=\"row\" style=\"--r:2\"><b>Compares you with anyone</b><span class=\"tl \"><i style=\"--i:0;--r:2\">2</i><i style=\"--i:1;--r:2\">3</i><i style=\"--i:2;--r:2\">.</i><i style=\"--i:3;--r:2\">2</i><i style=\"--i:4;--r:2\">0</i></span></div></div></div>",
+     "css": "#H3 .bd{position:absolute;inset:14px 16px}#H3 .bd .h{margin:0 0 8px}#H3 .row{padding:7px 0;border-top:1px solid #ffffff1f}#H3 .row b{display:block;margin-bottom:5px;font:800 12px/1.2 var(--f-body)}#H3.play .tl i{animation:flip .18s ease-out both;animation-delay:calc(.2s + var(--r)*250ms + var(--i)*60ms);transform-origin:50% 50%}"
+    },
+    {
+     "id": "H4",
+     "name": "Flip board: rows fade up (lighter option)",
+     "moves": "Each row fades up 10 px, 80 ms apart, 500 ms each. Tiles stay still.",
+     "why": "A quieter way in if H3 feels like too much next to the timer.",
+     "cost": "built",
+     "cost_note": "The site's Reveal helper.",
+     "reduce": "Rows in place.",
+     "stage": "<div class=\"dk\"><div class=\"bd\"><p class=\"h\">What ZeroPoint does with IDPA results.</p><div class=\"row\" style=\"--r:0\"><b>Imports your match from PractiScore</b><span class=\"tl \"><i style=\"--i:0;--r:0\">1</i><i style=\"--i:1;--r:0\">3</i><i style=\"--i:2;--r:0\">/</i><i style=\"--i:3;--r:0\">3</i><i style=\"--i:4;--r:0\">0</i></span></div><div class=\"row\" style=\"--r:1\"><b>Shows where your time went</b><span class=\"tl o \"><i style=\"--i:0;--r:1\">S</i><i style=\"--i:1;--r:1\">T</i><i style=\"--i:2;--r:1\">G</i><i style=\"--i:3;--r:1\"> </i><i style=\"--i:4;--r:1\">2</i></span></div><div class=\"row\" style=\"--r:2\"><b>Compares you with anyone</b><span class=\"tl \"><i style=\"--i:0;--r:2\">2</i><i style=\"--i:1;--r:2\">3</i><i style=\"--i:2;--r:2\">.</i><i style=\"--i:3;--r:2\">2</i><i style=\"--i:4;--r:2\">0</i></span></div></div></div>",
+     "css": "#H4 .bd{position:absolute;inset:14px 16px}#H4 .bd .h{margin:0 0 8px}#H4 .row{padding:7px 0;border-top:1px solid #ffffff1f}#H4 .row b{display:block;margin-bottom:5px;font:800 12px/1.2 var(--f-body)}#H4.play .row{animation:rise .5s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(.15s + var(--r)*80ms)}"
+    }
+   ]
+  },
+  {
+   "id": "M",
+   "title": "The middle of the page",
+   "intro": "Stats, the three steps, scoring and the classifier table, on the light sheet and the dark scoring card.",
+   "moments": [
+    {
+     "id": "M1",
+     "name": "Big numbers count up: 106.91 s, 13th, 23.2 s",
+     "moves": "The large figure in 'Your IDPA stats at a glance' and the stat in each of the three chapters roll up from zero in 900 ms when 60% on screen; the small stat chips then pop in, 80 ms apart. Once each.",
+     "why": "Each section's one number lands as the reader gets there, so the number is the thing they read first.",
+     "cost": "built",
+     "cost_note": "The site's CountUp helper, already used on other pages.",
+     "reduce": "Numbers printed; chips in place.",
+     "stage": "<div class=\"pp\"><p class=\"h hl\">Your IDPA stats at a glance.</p><p class=\"big\"><span class=\"lcd2\"></span><small>s</small></p><span class=\"pill\">Your match time</span><div class=\"chips\"><span style=\"--c:0\"><b>13th of 30</b>in your division</span><span style=\"--c:1\" class=\"o\"><b>+11.0 s</b>on Stage 2</span></div></div>",
+     "css": "#M1 .hl{position:absolute;left:16px;top:14px;font-size:18px}#M1 .big{position:absolute;left:16px;top:44px;margin:0;font:800 64px/1 var(--f-body);letter-spacing:-.05em}#M1 .lcd2{--a:106;--b:91;counter-reset:a var(--a) b var(--b);font-variant-numeric:tabular-nums}#M1 .lcd2::after{content:counter(a) \".\" counter(b,decimal-leading-zero)}#M1 .big small{font-size:22px}#M1 .pill{position:absolute;left:16px;top:118px;padding:4px 10px;border-radius:99px;background:#161614;color:#f5f4f1;font:700 11px var(--f-body)}#M1 .chips{position:absolute;left:16px;right:96px;bottom:14px;display:grid;grid-template-columns:repeat(2,1fr);gap:8px}#M1 .chips span{padding-top:6px;border-top:1px solid #dcdad4;font:700 10px/1.2 var(--f-body);color:#55564d}#M1 .chips b{display:block;color:#161614;font-size:15px}#M1 .chips .o b{color:#e64a14}#M1.play .lcd2{animation:count .9s cubic-bezier(.1,.6,.2,1) .2s both}#M1.play .chips span{animation:pop .45s cubic-bezier(.34,1.56,.64,1) both;animation-delay:calc(1.1s + var(--c)*80ms)}"
+    },
+    {
+     "id": "M2",
+     "name": "Screen pieces settle onto the sheet",
+     "moves": "On desktop, the cut-out app screens around the big number rise 24 px and fade in, 90 ms apart, 600 ms each. Phones show one piece, so it is a single rise there.",
+     "why": "The pieces look placed rather than printed, which makes the exploded layout read as parts of one app.",
+     "cost": "flutter",
+     "cost_note": "CSS on the existing ScreenPiece plus the in-view trigger.",
+     "reduce": "Pieces in place.",
+     "stage": "<div class=\"pp\"><div class=\"pc\" style=\"--c:0;left:14px;top:20px;width:130px;height:84px\"><b>Where the time went</b><i></i><i></i></div><div class=\"pc\" style=\"--c:1;right:14px;top:34px;width:120px;height:70px\"><b>You vs winner</b><i></i></div><div class=\"pc\" style=\"--c:2;left:40px;bottom:22px;width:140px;height:76px\"><b>Full results</b><i></i><i></i></div><div class=\"pc\" style=\"--c:3;right:24px;bottom:30px;width:104px;height:60px\"><b>Dana was 23.2 s faster</b></div></div>",
+     "css": "#M2 .pc{position:absolute;padding:8px;border-radius:12px;background:#fff;box-shadow:0 1px 0 #0000000d,0 16px 26px -16px #1a1a1866}#M2 .pc b{display:block;font:800 10px var(--f-body);margin-bottom:6px}#M2 .pc i{display:block;height:8px;margin-top:6px;border-radius:3px;background:#ecebe7}#M2.play .pc{animation:rise .6s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(.15s + var(--c)*90ms)}"
+    },
+    {
+     "id": "M3",
+     "name": "Three steps rise in order",
+     "moves": "The three step cards rise 18 px and fade in, 100 ms apart, 600 ms each; the big numeral on each pops (450 ms) as its card lands.",
+     "why": "Shows the order 1, 2, 3 before anyone reads a word.",
+     "cost": "built",
+     "cost_note": "Reveal with a delay per card.",
+     "reduce": "All three cards in place.",
+     "stage": "<div class=\"pp\"><div class=\"st\"><div style=\"--c:0\"><span>1</span><b>Open your results</b><small>Find your match in PractiScore.</small></div><div style=\"--c:1\"><span>2</span><b>Share to ZeroPoint</b><small>Tap Share, then ZeroPoint.</small></div><div style=\"--c:2\"><span>3</span><b>See where the time went</b><small>Every stage split up.</small></div></div></div>",
+     "css": "#M3 .st{position:absolute;inset:16px;display:grid;gap:8px}#M3 .st div{display:grid;grid-template-columns:36px 1fr;align-items:center;column-gap:8px;padding:8px 12px;border-radius:14px;background:#fff;box-shadow:0 1px 0 #dcdad4,0 14px 30px -24px #1a1a1859}#M3 .st span{grid-row:span 2;font:800 36px/1 var(--f-body);color:#e64a14;letter-spacing:-.06em}#M3 .st b{font:800 13px var(--f-body)}#M3 .st small{font-size:11px;color:#55564d}#M3.play .st div{animation:rise .6s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(.15s + var(--c)*100ms)}#M3.play .st span{animation:pop .45s cubic-bezier(.34,1.56,.64,1) both;animation-delay:calc(.45s + var(--c)*100ms)}"
+    },
+    {
+     "id": "M4",
+     "name": "Scoring: the sum builds left to right",
+     "recommended": true,
+     "moves": "14.21 flips in first, then '+ 4', '+ 3', then '= 21.21' in orange, each part 350 ms after the last (tiles flip 180 ms, 60 ms apart). About 1.6 s, once.",
+     "why": "Teaches IDPA scoring by doing it: time, plus a second per point down, plus penalties, equals the stage score. Each part keeps its caption.",
+     "cost": "flutter",
+     "cost_note": "Same flip as H3, ordered by part.",
+     "reduce": "The whole sum, all four parts.",
+     "stage": "<div class=\"dk\"><div class=\"sm\"><div class=\"pt\" style=\"--p:0\"><span class=\"op\"></span><span><span class=\"tl \"><i style=\"--i:0;--r:0\">1</i><i style=\"--i:1;--r:0\">4</i><i style=\"--i:2;--r:0\">.</i><i style=\"--i:3;--r:0\">2</i><i style=\"--i:4;--r:0\">1</i></span><span class=\"cap\">On the timer</span></span></div><div class=\"pt\" style=\"--p:1\"><span class=\"op\">+</span><span><span class=\"tl \"><i style=\"--i:0;--r:1\">4</i></span><span class=\"cap\">4 points down</span></span></div><div class=\"pt\" style=\"--p:2\"><span class=\"op\">+</span><span><span class=\"tl \"><i style=\"--i:0;--r:2\">3</i></span><span class=\"cap\">1 procedural</span></span></div><div class=\"pt\" style=\"--p:3\"><span class=\"op\">=</span><span><span class=\"tl o \"><i style=\"--i:0;--r:3\">2</i><i style=\"--i:1;--r:3\">1</i><i style=\"--i:2;--r:3\">.</i><i style=\"--i:3;--r:3\">2</i><i style=\"--i:4;--r:3\">1</i></span><span class=\"cap o\">Stage score</span></span></div></div></div>",
+     "css": "#M4 .sm{position:absolute;inset:14px 16px;display:grid;gap:6px}#M4 .pt{display:flex;align-items:flex-start;gap:8px}#M4 .op{width:14px;font:800 20px/30px var(--f-body);color:#b5b2a6}#M4.play .tl i{animation:flip .18s ease-out both;animation-delay:calc(.2s + var(--r)*350ms + var(--i)*60ms)}#M4.play .op,#M4.play .cap{animation:fade .25s ease-out both;animation-delay:calc(.15s + var(--p)*350ms)}"
+    },
+    {
+     "id": "M5",
+     "name": "Penalty costs flip down the table",
+     "moves": "After the sum, the seconds column flips row by row, 90 ms apart. Once.",
+     "why": "Ties each penalty to its cost in seconds; 20 s for a failure to do right lands last.",
+     "cost": "flutter",
+     "reduce": "The table with every cost shown.",
+     "stage": "<div class=\"dk\"><div class=\"ct\"><div class=\"cr\"><b>Point down</b><span class=\"tl o \"><i style=\"--i:0;--r:0\"> </i><i style=\"--i:1;--r:0\">1</i></span><em>s</em></div><div class=\"cr\"><b>Procedural error (PE)</b><span class=\"tl \"><i style=\"--i:0;--r:1\"> </i><i style=\"--i:1;--r:1\">3</i></span><em>s</em></div><div class=\"cr\"><b>Hit on a non-threat</b><span class=\"tl \"><i style=\"--i:0;--r:2\"> </i><i style=\"--i:1;--r:2\">5</i></span><em>s</em></div><div class=\"cr\"><b>Flagrant penalty (FP)</b><span class=\"tl \"><i style=\"--i:0;--r:3\">1</i><i style=\"--i:1;--r:3\">0</i></span><em>s</em></div><div class=\"cr\"><b>Failure to do right</b><span class=\"tl \"><i style=\"--i:0;--r:4\">2</i><i style=\"--i:1;--r:4\">0</i></span><em>s</em></div></div></div>",
+     "css": "#M5 .ct{position:absolute;inset:8px 16px 44px;display:grid}#M5 .cr{display:flex;align-items:center;gap:6px;padding:4px 0;border-bottom:1px solid #ffffff1f}#M5 .cr b{flex:1;font:800 12px var(--f-body)}#M5 .cr em{font:700 11px var(--f-body);color:#b5b2a6;font-style:normal}#M5 .tl i{width:20px;height:26px;line-height:26px;font-size:14px}#M5.play .tl i{animation:flip .18s ease-out both;animation-delay:calc(.2s + var(--r)*90ms + var(--i)*40ms)}"
+    },
+    {
+     "id": "M6",
+     "name": "Classifier table: the CO row lights up",
+     "moves": "When the table is on screen, the dark highlight slides from the header down to the Carry Optics row (400 ms), then CO's Sharpshooter time turns orange.",
+     "why": "Points at how to read the table: find your division, read across to your class.",
+     "cost": "flutter",
+     "reduce": "CO row highlighted, as today.",
+     "stage": "<div class=\"pp\"><div class=\"tb\"><div class=\"hl2\"></div><p class=\"hd\"><span>Division</span><span>MA</span><span>EX</span><span>SS</span><span>MM</span></p><p><span>SSP</span><span>19.07</span><span>23.49</span><span>29.36</span><span>36.97</span></p><p><span>ESP</span><span>18.75</span><span>23.28</span><span>28.80</span><span>36.27</span></p><p class=\"co\"><span>CO</span><span>18.47</span><span>22.93</span><span class=\"ss\">28.39</span><span>36.18</span></p><p><span>CDP</span><span>19.18</span><span>24.09</span><span>29.92</span><span>37.63</span></p><p><span>CCP</span><span>19.60</span><span>24.98</span><span>31.07</span><span>39.26</span></p></div></div>",
+     "css": "#M6 .tb{position:absolute;inset:14px;border-radius:14px;background:#fff;padding:4px 10px;overflow:hidden}#M6 .tb p{position:relative;z-index:1;display:grid;grid-template-columns:1.2fr repeat(4,1fr);margin:0;padding:7px 0;border-bottom:1px solid #ecebe7;font:700 12px var(--f-body);font-variant-numeric:tabular-nums}#M6 .tb .hd{font-size:10px;color:#55564d}#M6 .co{color:#f5f4f1}#M6 .co .ss{color:#ff8a57}#M6 .hl2{position:absolute;left:0;right:0;top:calc(4px + 3*31px);height:31px;background:#161614}#M6.play .hl2{animation:slide .4s cubic-bezier(.22,1,.36,1) .3s both}#M6.play .co,#M6.play .co .ss{animation:fade .2s ease-out .65s both}@keyframes slide{from{top:4px;opacity:0}}"
+    }
+   ]
+  },
+  {
+   "id": "C",
+   "title": "The close",
+   "intro": "The dark closing sheet with the app icon, the headline and three phones.",
+   "moments": [
+    {
+     "id": "C1",
+     "name": "Close: icon pops, phones fan up",
+     "moves": "When the closing sheet is half on screen, the app icon pops (450 ms, a little overshoot), then the three phones rise 40 px in a fan, centre first, sides 100 ms later (800 ms).",
+     "why": "A last beat that puts the product in hand right next to the store buttons.",
+     "cost": "built",
+     "cost_note": "The rise and pop the home page already uses.",
+     "reduce": "Icon and phones in place.",
+     "stage": "<div class=\"dk\"><div class=\"ic\">ZERO<br>POINT</div><p class=\"h hd2\">Your next match, in seconds.</p><div class=\"ph l\"></div><div class=\"ph c\"></div><div class=\"ph r\"></div></div>",
+     "css": "#C1 .ic{position:absolute;left:50%;top:14px;margin-left:-22px;width:44px;height:44px;border-radius:11px;background:#1b1a17;box-shadow:0 0 0 1px #ffffff1f;color:#f5f4f1;font:800 9px/1.05 var(--f-body);display:grid;place-items:center;text-align:center}#C1 .hd2{position:absolute;left:0;right:0;top:64px;text-align:center;color:#ff5a1f;font-size:16px;margin:0}#C1 .ph{top:100px;width:72px;height:150px}#C1 .ph::after{font-size:10px;top:24px}#C1 .ph::before{height:32px}#C1 .ph.c{left:50%;margin-left:-36px;z-index:2}#C1 .ph.l{left:50%;margin-left:-112px;top:112px;transform:rotate(-6deg)}#C1 .ph.r{left:50%;margin-left:40px;top:112px;transform:rotate(6deg)}#C1.play .ic{animation:pop .45s cubic-bezier(.34,1.56,.64,1) .15s both}#C1.play .ph.c{animation:risebig .8s cubic-bezier(.22,1,.36,1) .45s both}#C1.play .ph.l{animation:risel .8s cubic-bezier(.22,1,.36,1) .55s both}#C1.play .ph.r{animation:riser .8s cubic-bezier(.22,1,.36,1) .55s both}@keyframes risel{from{opacity:0;transform:translateY(40px) rotate(-6deg)}}@keyframes riser{from{opacity:0;transform:translateY(40px) rotate(6deg)}}"
+    }
+   ]
+  }
+ ],
+ "already_built": "The promo film (plays once in view, play/pause button), store buttons lifting on hover, the sticky store bar sliding in, image skeleton shimmer while loading.",
+ "rules": [
+  "Everything plays once per visit, the first time its section is about 60% on screen. Nothing loops, nothing replays on scroll back.",
+  "Timings are shared with the home page: rise 800 ms and pop 450 ms on the site's ease-out, flip 180 ms per tile, count-up 900 ms.",
+  "Under Reduce Motion every moment shows its finished frame; the site's global reduced-motion rule already stops CSS motion, and the counters print the final number.",
+  "Without JavaScript the final numbers and tiles are in the HTML, so search engines and slow phones see the full page.",
+  "No motion on store buttons or calls to action, no page-wide parallax, no scroll-jacking, no sound.",
+  "Only transform and opacity animate (plus the tile flip), so nothing shifts layout."
+ ]
+}

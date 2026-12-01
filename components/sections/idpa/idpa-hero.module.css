@@ -63,3 +63,9 @@
   .k small { margin-top: 4px; font-size: 14px; }
 }
 @media (max-width: 359px) { .board li { --tile-w: 23px; --tile-h: 32px; --tile-fs: 17px; --tile-gap: 3px; } .k { font-size: 15px; } }
+
+/* The shot timer counts up on load (CountUp); until it starts, hide the
+   final number so it doesn't flash first. No JS or reduced motion: shown. */
+@media (prefers-reduced-motion: no-preference) {
+  :global(.js) .lcd [data-count="wait"] { visibility: hidden; }
+}
