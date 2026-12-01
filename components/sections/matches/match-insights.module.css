@@ -23,7 +23,6 @@
   font-size: var(--fs-small);
   font-weight: 800;
 }
-.eyebrow { color: var(--orange-on-dark); }
 .title { max-width: 14ch; }
 .lede { color: var(--on-dark-2); }
 .sports { display: flex; flex-wrap: wrap; gap: 10px; margin: clamp(24px, 2.4vw, 36px) 0 0; padding: 0; list-style: none; }

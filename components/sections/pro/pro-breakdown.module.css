@@ -10,7 +10,6 @@
     var(--night);
   color: var(--on-dark);
 }
-.eyebrow { color: var(--orange-on-dark); }
 .title { font-size: clamp(38px, 5vw, 84px); }
 .lede { margin-top: 16px; max-width: 46ch; color: var(--on-dark-2); font-size: var(--fs-lede); }
 
@@ -37,7 +36,6 @@
 .devices .laptop { position: absolute; left: 0; top: 0; width: 88%; }
 .devices .devicePhone { position: absolute; right: 0; bottom: 0; width: 28%; rotate: 5deg; }
 .phone { align-self: start; rotate: 3deg; margin-top: 6px; }
-.label, .small .label { margin: 0; color: var(--orange-on-dark); font-size: 13px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
 
 .more { display: grid; gap: 12px; margin: 12px 0 0; padding: 0; list-style: none; }
 .small {
@@ -103,10 +101,8 @@
   .run .tileCopy li { padding-left: 0; }
   .run .tileCopy li::before { display: none; }
   .run .tileCopy li:nth-child(n + 2) { display: none; }
-  .run .label { font-family: var(--font-marker), var(--font-jakarta), sans-serif; font-size: 18px; font-weight: 400; letter-spacing: 0.02em; text-transform: none; }
   .run .big > :nth-child(even) { background: var(--orange); box-shadow: none; color: var(--on-orange); }
   .run .big > :nth-child(even) li { color: #3a1a08; }
-  .run .big > :nth-child(even) .label { color: var(--ink); }
   .run .tile::after { content: ""; position: absolute; z-index: 2; right: -14px; top: 12px; width: 92px; height: 26px; rotate: 36deg; background: #e6d9b8e6; filter: drop-shadow(0 1px 2px #0005); }
   .run .phone { justify-self: center; width: 76%; margin-top: 0; rotate: 0deg; animation: none; }
   .run .devices { align-self: center; }

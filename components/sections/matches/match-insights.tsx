@@ -20,7 +20,6 @@ export function MatchInsights({ live }: { live: boolean }) {
       <div className={`wrap ${styles.grid}`}>
         <div>
           {!live && <p className={styles.soon}>Coming in the next update</p>}
-          <p className={`eyebrow ${styles.eyebrow}`}>{matchesCopy.eyebrow}</p>
           <h2 id="matches-title" className={styles.title}>{matchesCopy.title}</h2>
           <p className={`lede ${styles.lede}`}>{matchesCopy.lede}</p>
           <ul className={styles.sports} aria-label="Supported match types">

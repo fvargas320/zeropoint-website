@@ -8,7 +8,8 @@ import styles from "./get-hero.module.css";
 type Props = {
   /** The sale pill, above the eyebrow. */
   announcement?: React.ReactNode;
-  eyebrow: string;
+  /** A line above the h1 for the ad pages; home opens on the h1. */
+  eyebrow?: string;
   title: React.ReactNode;
   /** Smaller on a computer, for a long first line. */
   longTitle?: boolean;
@@ -43,7 +44,7 @@ export function GetHero({ announcement, eyebrow, title, longTitle = false, lede,
     <section className={styles.hero} aria-labelledby="hero-title">
       <div className={styles.copy}>
         {announcement}
-        <p className="eyebrow">{eyebrow}</p>
+        {eyebrow && <p className="eyebrow">{eyebrow}</p>}
         <h1 id="hero-title" data-long={longTitle || undefined}>{title}</h1>
         <p className={`lede ${styles.lede}`}>{lede}</p>
       </div>

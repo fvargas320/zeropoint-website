@@ -24,7 +24,6 @@ export function WhatsNext({ ask = true, swipe = false }: { ask?: boolean; swipe?
         <TargetRings className={styles.rings} />
         <div className={styles.head}>
           <div>
-            <p className={`eyebrow ${styles.eyebrow}`}>What's next</p>
             <h2 id="next-title" className={styles.title}>
               {swipe ? <><span className="not-phone">{whatsNext.title}</span><span className={styles.short}>Coming next.</span></> : whatsNext.title}
             </h2>
