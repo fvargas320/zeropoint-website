@@ -33,7 +33,7 @@ export async function IdpaHero() {
           </div>
           <div className={styles.art} aria-hidden="true">
             <TargetDisc className={styles.disc} />
-            <Phone screen="idpaMatch" sizes="(min-width: 900px) 340px, 64vw" priority decorative className={styles.phone} />
+            <Phone screen="idpaMatch" sizes="(min-width: 900px) 340px, 64vw" priority className={styles.phone} />
             <div className={styles.timer}>
               <p className={styles.bar}><span>{timer.label}</span><b>{timer.match}</b></p>
               <p className={styles.lcd}><CountUp value={Number(timer.value)} decimals={2} durationMs={900} delayMs={300} /></p>

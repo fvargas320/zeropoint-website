@@ -16,9 +16,14 @@ import { money, pricing } from "./site";
 export const idpa = {
   campaign: "idpa",
   deepLink: "zeropoint://sport/idpa",
-  title: "IDPA match tracker app: scores, points down and class",
+  /** Under 60 characters with the " — ZeroPoint" suffix; leads with the
+      search people make ("IDPA app") and the match words they add to it. */
+  title: "IDPA app: match results, points down and class",
+  /** About 150 characters, so search results show all of it. */
   description:
-    "ZeroPoint is an IDPA app for iPhone and Android. Import your match from PractiScore and see time, points down and penalties for every stage, and how you compare with the winner. Free to start.",
+    "Import your IDPA results from PractiScore and see your place, time, points down and penalties on every stage, and your class. Free on iPhone and Android.",
+  /** The title on a shared link (Open Graph and X). */
+  shareTitle: "ZeroPoint for IDPA: your match, explained",
   /** Kept for the /get/idpa ad page; /idpa itself opens on the h1. */
   eyebrow: "IDPA app for iPhone and Android",
   h1: "Your IDPA match, explained.",
@@ -204,7 +209,11 @@ export function idpaFaq(matchesLive: boolean): Faq[] {
       a: "25 rounds at 10 yards in four strings. Your time with points down added sets your class. Log a run in ZeroPoint to see yours.",
     },
     {
-      q: "Can I import from PractiScore?",
+      q: "How do I find my IDPA classification?",
+      a: "Shoot the 5x5 classifier and compare your time, points down included, with the class times for your division. ZeroPoint shows your class in each division and the time you need for the next one.",
+    },
+    {
+      q: "Can I import my IDPA results from PractiScore?",
       a: `${matchesLive ? "Yes." : "Yes, in the next update."} Open your match results in PractiScore, tap Share and choose ZeroPoint. No file? Copy your place and times from the posted sheet.`,
     },
     {
