@@ -42,8 +42,10 @@
   white-space: nowrap;
 }
 .login:hover { background: var(--ink); color: var(--paper); }
-.login + .cta { margin-left: 0; }
-@media (min-width: 600px) { .login { display: inline-flex; } }
+/* Only once Log in shows (600px+): under that it is display:none but still
+   the adjacent sibling, and zeroing the margin left Get the app and the menu
+   stranded mid-bar on phones. */
+@media (min-width: 600px) { .login { display: inline-flex; } .login + .cta { margin-left: 0; } }
 @media (min-width: 1024px) {
   .nav { display: flex; }
   .login { margin-left: 8px; }
