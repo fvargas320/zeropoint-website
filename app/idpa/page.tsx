@@ -13,6 +13,8 @@ import { IdpaSteps } from "@/components/sections/idpa/idpa-steps";
 import { MatchFeatures } from "@/components/sections/idpa/match-features";
 import { Scoring } from "@/components/sections/idpa/scoring";
 import { StickyStoreBar } from "@/components/sections/sticky-store-bar";
+import { DesktopQrDock } from "@/components/ui/desktop-qr-dock";
+import { QrInstall } from "@/components/ui/qr-install";
 import { idpa, idpaFaq } from "@/content/idpa";
 import { matchesLive } from "@/lib/release";
 
@@ -51,6 +53,8 @@ export default async function IdpaPage() {
       </main>
       <SiteFooter dark />
       <StickyStoreBar watchId="idpa-stores" campaign={idpa.campaign} />
+      {/* 24 of 31 visitors from the idpa.com tile were on a computer: keep a QR in reach. */}
+      <DesktopQrDock watchId="idpa-stores" hideNearId="download"><QrInstall campaign={idpa.campaign} /></DesktopQrDock>
       <FaqJsonLd items={faq} />
       <LandingJsonLd path="/idpa" name={idpa.title} crumb="IDPA" description={idpa.description} />
     </>

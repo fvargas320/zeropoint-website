@@ -12,6 +12,9 @@
 :global(html[data-platform="android"]) .stores a[data-store="app_store"] { background: transparent; color: var(--on-dark); }
 :global(html[data-platform="android"]) .stores a[data-store="google_play"] { background: var(--on-dark); color: var(--night); }
 .hero :global(a[data-deep-link]) { color: var(--orange-on-dark); }
+/* The desktop QR beside the stores, dressed for the dark opening like the closing one. */
+.top :global([data-track-view="qr"]) { background: #ffffff0d; box-shadow: inset 0 0 0 1px #ffffff1f; color: var(--on-dark-2); }
+.top :global([data-track-view="qr"] b) { color: var(--on-dark); }
 
 .art { position: relative; height: 520px; }
 .disc { position: absolute; right: -14%; top: 12%; width: 110%; filter: drop-shadow(0 30px 60px #0008); }

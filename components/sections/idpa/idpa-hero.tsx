@@ -3,6 +3,7 @@ import { CountUp } from "@/components/motion/count-up";
 import { FlipIn } from "@/components/motion/flip-in";
 import { FlipTiles } from "@/components/ui/flip-tiles";
 import { OpenInApp } from "@/components/ui/open-in-app";
+import { QrInstall } from "@/components/ui/qr-install";
 import { StoreButtons } from "@/components/ui/store-buttons";
 import { TargetDisc } from "@/components/ui/target-disc";
 import { idpa, idpaHero } from "@/content/idpa";
@@ -11,7 +12,7 @@ import styles from "./idpa-hero.module.css";
 
 /** The dark opening: the app (icon, rating, a big phone with the shot timer
     over its screen), then what the app does, a row per feature with the demo match's figure on flip tiles. */
-export function IdpaHero() {
+export async function IdpaHero() {
   const { timer, boardTitle, board } = idpaHero;
   // Every row gets as many tiles as the longest figure, so none starts on a blank.
   const slots = Math.max(...board.map((r) => r.value.length));
@@ -27,6 +28,8 @@ export function IdpaHero() {
               <StoreButtons placement="idpa-hero" campaign={idpa.campaign} className={styles.stores} ownStore />
             </div>
             <OpenInApp href={idpa.deepLink} />
+            {/* Most visitors from the idpa.com tile are at a desk: the QR sits beside the store buttons. */}
+            <QrInstall campaign={idpa.campaign} />
           </div>
           <div className={styles.art} aria-hidden="true">
             <TargetDisc className={styles.disc} />
