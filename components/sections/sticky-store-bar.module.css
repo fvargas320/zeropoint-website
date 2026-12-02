@@ -22,9 +22,12 @@
   text-decoration: none;
   box-shadow: 0 12px 30px -8px #0007;
 }
-.store svg { width: 26px; height: 26px; }
+.store svg { flex: none; width: 22px; height: 22px; }
 .store small { display: block; font-size: 12px; }
-.store strong { display: block; font-size: 19px; font-weight: 800; }
+/* One line, so icon and label sit as one centred group (two stacked
+   lines of different lengths read as off-centre). */
+.store strong { display: block; font-size: 17px; font-weight: 800; letter-spacing: -0.01em; }
+@media (max-width: 340px) { .store strong { font-size: 15px; } }
 /* One button: the store for this phone. */
 :global(html[data-platform="ios"]) .bar,
 :global(html[data-platform="android"]) .bar { display: block; }

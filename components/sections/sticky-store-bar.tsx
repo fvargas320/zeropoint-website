@@ -39,11 +39,11 @@ export function StickyStoreBar({ watchId, campaign, top = false, login = false }
     <div className={styles.bar} data-show={show || undefined} data-placement="sticky">
       <a className={`${styles.store} ${styles.apple}`} href={appStoreLink(campaign)} data-store="app_store">
         <AppleIcon />
-        <span><small>Free on the</small><strong>App Store</strong></span>
+        <strong>Get it free on the App Store</strong>
       </a>
       <a className={`${styles.store} ${styles.play}`} href={stores.playStore} data-store="google_play">
         <PlayIcon />
-        <span><small>Free on</small><strong>Google Play</strong></span>
+        <strong>Get it free on Google Play</strong>
       </a>
     </div>
   );
