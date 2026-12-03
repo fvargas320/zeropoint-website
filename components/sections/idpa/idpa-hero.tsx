@@ -6,10 +6,9 @@ import { OpenInApp } from "@/components/ui/open-in-app";
 import { StoreButtons } from "@/components/ui/store-buttons";
 import { TargetDisc } from "@/components/ui/target-disc";
 import { idpa, idpaHero } from "@/content/idpa";
-import { AppIdentity } from "./app-identity";
 import styles from "./idpa-hero.module.css";
 
-/** The dark opening: the app (icon, rating, a big phone with the shot timer
+/** The dark opening: the app (icon, a big phone with the match-time readout
     over its screen), then what the app does, a row per feature with the demo match's figure on flip tiles. */
 export function IdpaHero() {
   const { timer, boardTitle, board } = idpaHero;
@@ -20,7 +19,6 @@ export function IdpaHero() {
       <div className="wrap">
         <div className={styles.top}>
           <div>
-            <AppIdentity className={styles.id} />
             <h1 id="hero-title">{idpa.h1}</h1>
             <p className={`lede ${styles.lede}`}>{idpa.lede}</p>
             <div id="idpa-stores">

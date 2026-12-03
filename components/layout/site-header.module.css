@@ -98,3 +98,12 @@
 .bar[data-dark] .login:hover { background: var(--on-dark); color: var(--night); }
 .bar[data-dark] .cta { background: var(--on-dark); color: var(--night); }
 .bar[data-dark] .menuPanel { color: var(--ink); }
+/* Dark landing on a phone: a slim bar with a smaller mark and the menu only.
+   The hero's store buttons and the sticky store bar do the selling, so a
+   second big "Get the app" pill would just compete with them. */
+@media (max-width: 599px) {
+  .bar[data-dark] .inner { height: 60px; }
+  .bar[data-dark] .inner > a:first-child img { width: 64px; height: auto; }
+  .bar[data-dark] .cta { display: none; }
+  .bar[data-dark] .inner > button { margin-left: auto; }
+}

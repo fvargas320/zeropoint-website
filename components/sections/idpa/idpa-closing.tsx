@@ -2,7 +2,6 @@ import Image from "next/image";
 import appIcon from "@/assets/images/app-icon.webp";
 import { Phone } from "@/components/media/phone";
 import { QrInstall } from "@/components/ui/qr-install";
-import { Rating } from "@/components/ui/rating";
 import { StoreButtons } from "@/components/ui/store-buttons";
 import { idpa } from "@/content/idpa";
 import styles from "./idpa-closing.module.css";
@@ -20,7 +19,6 @@ export function IdpaClosing() {
             <StoreButtons placement="closing" campaign={idpa.campaign} className={styles.stores} ownStore />
             <div className={styles.qr}><QrInstall campaign={idpa.campaign} /></div>
           </div>
-          <Rating className={styles.rating} />
           <div className={styles.rise} aria-hidden="true">
             <Phone screen="idpaCompare" sizes="270px" decorative className={styles.side} />
             <Phone screen="idpaMatch" sizes="310px" decorative className={styles.mid} />

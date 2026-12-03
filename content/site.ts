@@ -23,11 +23,24 @@ export const stores = {
   playStore: "https://play.google.com/store/apps/details?id=com.zeropoint.zeropoint",
 };
 
+/** The App Store page every /idpa link opens (store buttons, sticky bar,
+    QR code, JSON-LD). Once Apple approves the IDPA custom product page,
+    set this to `https://apps.apple.com/app/id6757300865?ppid=<id>`;
+    `ct=idpa` is still added on top. */
+export const idpaAppStoreUrl = stores.appStore;
+
+/** Campaigns that open their own App Store page instead of the default one.
+    The IDPA email's /dl link (utm_source=idpa) uses it too. */
+const campaignAppStore: Record<string, string> = { idpa: idpaAppStoreUrl };
+
+/** The App Store page for a campaign: its own page, or the default listing. */
+export const appStoreFor = (campaign?: string): string => (campaign && campaignAppStore[campaign]) || stores.appStore;
+
 /** The App Store link with a campaign token (`ct`), keeping any params it
     already has. Used by landing pages an ad points at, e.g. /idpa. */
 export function appStoreLink(campaign?: string): string {
   if (!campaign) return stores.appStore;
-  const url = new URL(stores.appStore);
+  const url = new URL(appStoreFor(campaign));
   url.searchParams.set("ct", campaign);
   return url.toString();
 }

@@ -14,8 +14,6 @@
 .qr > * { margin-top: 0; background: #ffffff0d; box-shadow: inset 0 0 0 1px #ffffff1f; color: var(--on-dark-2); text-align: left; }
 .qr b { color: var(--on-dark); }
 .qr span[role="img"] { width: 64px; }
-.rating { justify-content: center; color: var(--on-dark-2); }
-.rating b { color: var(--on-dark); }
 .rise { display: flex; justify-content: center; align-items: flex-start; gap: 12px; height: 300px; margin-top: clamp(56px, 5vw, 88px); overflow: hidden; }
 .side { flex: none; width: 150px; margin-top: 50px; }
 .mid { flex: none; width: 180px; }
@@ -28,8 +26,4 @@
   .side { width: clamp(190px, 19vw, 270px); margin-top: 70px; }
   .mid { width: clamp(220px, 22vw, 310px); }
 }
-/* Beat the shared rating style, which is written for paper. */
-.rating.rating { color: var(--on-dark-2); }
-.rating.rating b { color: var(--on-dark); }
-.rating span:first-child { color: var(--orange); }
 @media (max-width: 899px) { .sheet { padding-top: 56px; } .sheet h2 { font-size: clamp(44px, 12vw, 64px); } }
