@@ -45,3 +45,14 @@
   .chip b { font-size: 26px; }
   .chip[data-accent] b { color: var(--orange-large); }
 }
+
+/* The chips land round the number once, the first time the stage is on
+   screen (FlipIn), 90 ms apart; the orange one then swells once. Hidden only
+   when JS runs; reduced motion and no JS show them in place. */
+@media (prefers-reduced-motion: no-preference) {
+  :global(.js [data-flip]:not([data-shown])) .chip { opacity: 0; }
+  :global([data-flip][data-shown]) .chip { animation: chip-land 0.45s var(--ease-out) both; animation-delay: calc(250ms + var(--i, 0) * 90ms); }
+  :global([data-flip][data-shown]) .chip[data-accent] { animation: chip-land 0.45s var(--ease-out) both, chip-pulse 0.5s ease-out 1; animation-delay: calc(250ms + var(--i, 0) * 90ms), 1.05s; }
+}
+@keyframes chip-land { from { opacity: 0; translate: 0 14px; } }
+@keyframes chip-pulse { 40% { scale: 1.06; } }

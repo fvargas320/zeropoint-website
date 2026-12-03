@@ -1,3 +1,4 @@
+import { FlipIn } from "@/components/motion/flip-in";
 import { idpaMetrics } from "@/content/idpa";
 import { ScreenPiece } from "./screen-piece";
 import styles from "./exploded-metrics.module.css";
@@ -11,16 +12,16 @@ export function ExplodedMetrics() {
       <div className={styles.sheet}>
         <div className="wrap">
           <h2 id="metrics-title">{idpaMetrics.title}</h2>
-          <div className={styles.stage}>
+          <FlipIn className={styles.stage}>
             <svg className={styles.ring} viewBox="0 0 100 100" fill="none" stroke="currentColor" strokeWidth="0.25" aria-hidden="true">
               {[49.5, 38, 26, 14].map((r) => <circle key={r} cx="50" cy="50" r={r} />)}
             </svg>
             <p className={styles.total}><b>{total.value}<small>{total.unit}</small></b><span>{total.label}</span></p>
             {pieces.map((p, i) => <ScreenPiece key={p.label} {...p} className={`${styles.piece} ${styles[`p${i}`]}`} />)}
             {chips.map((c, i) => (
-              <p key={c.label} className={`${styles.chip} ${styles[`c${i}`]}`} data-accent={c.accent || undefined}><b>{c.value}</b>{c.label}</p>
+              <p key={c.label} className={`${styles.chip} ${styles[`c${i}`]}`} data-accent={c.accent || undefined} style={{ "--i": i } as React.CSSProperties}><b>{c.value}</b>{c.label}</p>
             ))}
-          </div>
+          </FlipIn>
         </div>
       </div>
     </section>

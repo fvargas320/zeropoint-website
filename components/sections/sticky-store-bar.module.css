@@ -21,7 +21,14 @@
   line-height: 1.15;
   text-decoration: none;
   box-shadow: 0 12px 30px -8px #0007;
+  position: relative;
+  transition: transform 0.16s;
 }
+/* Press feedback, as on the other store buttons: sink and tint for the tap. */
+.store::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: currentColor; opacity: 0; pointer-events: none; transition: opacity 0.16s; }
+.store:active { transform: translateY(1px) scale(0.97); transition-duration: 0.08s; }
+.store:active::after { opacity: 0.12; transition-duration: 0.08s; }
+@media (prefers-reduced-motion: reduce) { .store:active { transform: none; } }
 .store svg { flex: none; width: 22px; height: 22px; }
 .store small { display: block; font-size: 12px; }
 /* One line, so icon and label sit as one centred group (two stacked

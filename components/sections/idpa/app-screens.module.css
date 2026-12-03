@@ -48,3 +48,13 @@
 .section::after { content: ""; position: absolute; inset: 0; background: var(--grain); pointer-events: none; }
 .head, .fan { z-index: 1; }
 @media (max-width: 899px) { .section { padding: 24px 0 56px; } .fan { margin-top: 32px; } }
+
+/* Phones: the screen in the middle of the swipe comes forward and the ones
+   beside it step back, tied to the scroll position (no JS). Browsers without
+   scroll-driven animation, and reduced motion, show the row as it is. */
+@supports (animation-timeline: view()) {
+  @media (max-width: 899px) and (prefers-reduced-motion: no-preference) {
+    .fan li { animation: screen-focus linear both; animation-timeline: view(inline); }
+  }
+}
+@keyframes screen-focus { 0%, 12%, 88%, 100% { scale: 0.92; opacity: 0.55; } 40%, 60% { scale: 1; opacity: 1; } }
