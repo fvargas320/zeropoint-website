@@ -6,7 +6,6 @@ export function PrivacyCard() {
     <section className={`wrap ${styles.section}`} id="privacy" aria-labelledby="privacy-title">
       <div className={styles.card}>
         <div>
-          <p className="eyebrow">Privacy</p>
           <h2 id="privacy-title">Your data stays yours.</h2>
         </div>
         <div className={styles.points}>

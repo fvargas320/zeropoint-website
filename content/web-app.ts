@@ -7,7 +7,6 @@ export const webApp = {
   url: site.appUrl ?? "https://app.zeropointlog.com",
   host: "app.zeropointlog.com",
   sample: `${site.appUrl ?? "https://app.zeropointlog.com"}/sample`,
-  eyebrow: "On every screen",
   title: "Your whole log on the big screen.",
   lede: "Log at the range on your phone, then pick it up on your computer. One account, always in sync, with room to dig into every match and metric.",
   points: [

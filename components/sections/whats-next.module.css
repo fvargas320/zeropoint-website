@@ -9,7 +9,6 @@
 }
 .rings { position: absolute; right: -12%; top: -38%; width: min(70%, 620px); color: #f4ead8; opacity: 0.08; }
 .head { position: relative; display: grid; gap: 14px; }
-.eyebrow { color: var(--orange-on-dark); }
 .title { max-width: 14ch; font-size: clamp(32px, 4.2vw, 68px); }
 .lede { max-width: 40ch; color: var(--on-dark-2); font-size: var(--fs-lede); }
 .list { position: relative; display: grid; gap: 12px; margin: clamp(24px, 3vw, 44px) 0 0; padding: 0; list-style: none; }
@@ -37,7 +36,7 @@
 @media (max-width: 799px) {
   .short { display: inline; }
   .card[data-short] { overflow: visible; margin-top: 44px; padding: 0; border-radius: 0; background: none; color: var(--ink); }
-  .card[data-short] .rings, .card[data-short] .eyebrow, .card[data-short] .lede { display: none; }
+  .card[data-short] .rings, .card[data-short] .lede { display: none; }
   .card[data-short] .title { font-size: 30px; }
   .run {
     position: relative;

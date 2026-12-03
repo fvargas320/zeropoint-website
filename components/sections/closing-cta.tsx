@@ -30,7 +30,6 @@ export function ClosingCta({ title = "Let the next one count.", lede = "Free to 
       </div>
       <div className={`wrap ${styles.grid}`}>
         <div>
-          <p className={`eyebrow ${styles.eyebrow}`}>See you at the range</p>
           <h2 id="closing-title">{title}</h2>
           <p className={`lede ${styles.lede}`}>{lede}</p>
           <StoreButtons placement="closing" campaign={campaign} ownStore={short} />

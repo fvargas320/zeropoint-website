@@ -2,7 +2,6 @@
 // describe adding match results, not a named scoring service.
 
 export const matchesCopy = {
-  eyebrow: "Matches",
   title: "See exactly where the points went.",
   lede: "Add your match results and get a stage-by-stage breakdown: hit factor, points down, what cost you the most, and the drills to fix it.",
   sports: [
