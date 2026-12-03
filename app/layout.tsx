@@ -29,7 +29,8 @@ export const viewport: Viewport = { themeColor: "#f5f4f1", viewportFit: "cover" 
 
 // Before first paint: mark that JS runs (media fades in only then) and tag the
 // platform so the visitor's own store button leads without a jump.
-const platformScript = `(()=>{var u=navigator.userAgent,d=document.documentElement;d.classList.add("js");d.dataset.platform=/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?"ios":/Android/.test(u)?"android":"desktop"})()`;
+// The empty touchstart listener makes iOS Safari apply :active on tap (store-button press feedback).
+const platformScript = `(()=>{var u=navigator.userAgent,d=document.documentElement;d.classList.add("js");d.dataset.platform=/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?"ios":/Android/.test(u)?"android":"desktop";document.addEventListener("touchstart",function(){},{passive:true})})()`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

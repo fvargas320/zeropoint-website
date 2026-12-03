@@ -1,0 +1,12 @@
+/* Desktop only: phones get StickyStoreBar instead. */
+.dock { position: fixed; right: 24px; bottom: 24px; z-index: 30; display: none; translate: 0 calc(100% + 32px); transition: translate 0.25s var(--ease-out); }
+.dock[data-show] { translate: 0 0; }
+/* The QR card brings its own surface; here it floats, so it gets a lift. */
+.dock > div { margin-top: 0; padding-right: 40px; box-shadow: 0 24px 60px -18px #0006, var(--shadow-card); }
+.close { position: absolute; top: 6px; right: 6px; display: grid; place-items: center; width: 32px; height: 32px; border: 0; border-radius: 50%; background: transparent; color: var(--ink-2, currentColor); cursor: pointer; }
+.close:hover { background: #0000000f; }
+.close:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+@media (min-width: 960px) { .dock { display: block; } }
+:global(html[data-platform="ios"]) .dock,
+:global(html[data-platform="android"]) .dock { display: none; }
+@media (prefers-reduced-motion: reduce) { .dock { transition: none; } }

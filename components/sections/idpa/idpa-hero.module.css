@@ -12,6 +12,9 @@
 :global(html[data-platform="android"]) .stores a[data-store="app_store"] { background: transparent; color: var(--on-dark); }
 :global(html[data-platform="android"]) .stores a[data-store="google_play"] { background: var(--on-dark); color: var(--night); }
 .hero :global(a[data-deep-link]) { color: var(--orange-on-dark); }
+/* The desktop QR beside the stores, dressed for the dark opening like the closing one. */
+.top :global([data-track-view="qr"]) { background: #ffffff0d; box-shadow: inset 0 0 0 1px #ffffff1f; color: var(--on-dark-2); }
+.top :global([data-track-view="qr"] b) { color: var(--on-dark); }
 
 .art { position: relative; height: 520px; }
 .disc { position: absolute; right: -14%; top: 12%; width: 110%; filter: drop-shadow(0 30px 60px #0008); }
@@ -69,3 +72,16 @@
 @media (prefers-reduced-motion: no-preference) {
   :global(.js) .lcd [data-count="wait"] { visibility: hidden; }
 }
+
+/* First paint: the disc grows in, the phone settles into its tilt, the timer
+   card slides up, then the count-up runs. CSS only, so it starts before JS.
+   Transform only: the phone (the priority image) never fades, so LCP and
+   layout are untouched. Reduced motion: everything in place. */
+@media (prefers-reduced-motion: no-preference) {
+  .disc { animation: hero-disc 0.7s var(--ease-out) both; }
+  .art .phone { animation: hero-phone 0.8s var(--ease-out) 0.12s both; }
+  .timer { animation: hero-timer 0.5s var(--ease-out) 0.4s both; }
+}
+@keyframes hero-disc { from { scale: 0.92; } }
+@keyframes hero-phone { from { translate: 0 28px; rotate: 6deg; } }
+@keyframes hero-timer { from { translate: 0 12px; } }

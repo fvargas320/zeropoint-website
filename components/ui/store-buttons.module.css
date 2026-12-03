@@ -12,12 +12,18 @@
   border-radius: 14px;
   line-height: 1.15;
   text-decoration: none;
-  transition: transform 0.15s, box-shadow 0.15s;
+  position: relative;
+  transition: transform 0.16s, box-shadow 0.15s;
 }
 .store svg { width: 26px; height: 26px; flex-shrink: 0; }
 .store small { display: block; font-size: clamp(12px, 0.2vw + 9px, 13px); }
 .store strong { display: block; font-size: clamp(19px, 0.5vw + 12px, 22px); font-weight: 800; letter-spacing: -0.02em; }
 .store:hover { transform: translateY(-2px); box-shadow: 0 4px 0 var(--orange); }
+/* Press feedback (phones have no hover): the button sinks and tints for the
+   tap, in 80 ms, and springs back in 160 ms. The tint stays under reduced motion. */
+.store::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: currentColor; opacity: 0; pointer-events: none; transition: opacity 0.16s; }
+.store:active { transform: translateY(1px) scale(0.97); transition-duration: 0.08s; }
+.store:active::after { opacity: 0.12; transition-duration: 0.08s; }
 @media (max-width: 959px) { .stacked .store { width: 100%; } }
 
 /* The leading (filled) store follows the visitor's platform. */
@@ -31,4 +37,4 @@
 :global(html[data-platform="android"]) .own .apple { display: none; }
 
 @media (max-width: 480px) { .store { flex: 1 1 100%; } }
-@media (prefers-reduced-motion: reduce) { .store:hover { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .store:hover, .store:active { transform: none; } }
