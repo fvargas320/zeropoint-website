@@ -30,7 +30,7 @@ export const idpa = {
   /** Kept for the /get/idpa ad page; /idpa itself opens on the h1. */
   eyebrow: "IDPA app for iPhone and Android",
   h1: "See what each IDPA stage cost you.",
-  lede: "IDPA match analysis for iPhone and Android. Import your results from PractiScore and see your time, points down and penalties on every stage.",
+  lede: "Import from PractiScore. Free on iPhone and Android.",
   closing: "Your next match, in seconds.",
 };
 
@@ -43,9 +43,9 @@ export const idpaHero = {
   /** What the app does, one row each, with the demo match's figure as the example. */
   boardTitle: "What ZeroPoint does with your IDPA match.",
   board: [
-    { label: "Stage breakdown", note: "Time, points down and penalties on every stage. Your costliest one on top.", value: "STG 2", accent: true },
-    { label: "Head to head", note: "You against the winner or any shooter, stage by stage.", value: "3/6" },
-    { label: "Stage clips (Pro)", note: "Add a video to each stage and rewatch it next to its score.", value: "PRO" },
+    { label: "Stage breakdown", note: "Your costliest stage, on top.", value: "STG 2", accent: true },
+    { label: "Head to head", note: "You vs anyone, stage by stage.", value: "3/6" },
+    { label: "Stage clips (Pro)", note: "Rewatch every stage.", value: "PRO" },
   ],
 };
 
@@ -94,22 +94,22 @@ export const idpaChapters: {
     {
       tag: "Stage breakdown", stat: "+11.0", unit: "s", title: "What each stage cost you.", screen: "idpaMatch",
       notes: [
-        { title: "Every stage", body: "Time on the timer, points down and penalties." },
-        { title: "Costliest stage", body: "The stage that cost you most, on top." },
+        { title: "Every stage", body: "Time, points down, penalties." },
+        { title: "Costliest stage", body: "Your worst stage, on top." },
       ],
     },
     {
       tag: "Head to head", stat: "3", unit: "of 6", title: "Who you beat, stage by stage.", screen: "idpaH2h",
       notes: [
-        { title: "Anyone in the results", body: "The winner, a squadmate or a rival." },
-        { title: "Free", body: "Head to head comes with every match." },
+        { title: "Anyone", body: "The winner or a rival." },
+        { title: "Free", body: "With every match." },
       ],
     },
     {
       tag: "Stage detail", stat: "10.99", unit: "s", title: "Each stage against its winner.", screen: "idpaStage",
       notes: [
-        { title: "Stage clips (Pro)", body: "Add a clip to each stage and rewatch it next to its score." },
-        { title: "What if (Pro)", body: "Replay a stage and see your new place." },
+        { title: "Stage clips (Pro)", body: "Rewatch each stage." },
+        { title: "What if (Pro)", body: "See your new place." },
       ],
     },
   ],
@@ -118,16 +118,16 @@ export const idpaChapters: {
 /** 04: from posted results to the match page. */
 export const idpaStepsHead = { title: "Import IDPA results in three steps." };
 export const idpaSteps: Step[] = [
-  { title: "Open your results", body: "Find your match in PractiScore once scores post." },
-  { title: "Share to ZeroPoint", body: "Tap Share, then ZeroPoint. Or paste the results table." },
-  { title: "See what each stage cost", body: "Every stage split into time, points down and penalties." },
+  { title: "Open your results", body: "Find your match in PractiScore." },
+  { title: "Share to ZeroPoint", body: "Tap Share, then ZeroPoint." },
+  { title: "See what each stage cost", body: "Time, points down, penalties." },
 ];
 
 /** How a stage score adds up. The sum is the app's own example
     (term_examples.dart, idpaFinal): 14.21 + 4 + 3 = 21.21. */
 export const idpaScoring = {
   title: "How IDPA scoring works.",
-  lede: "Lowest time wins. Each stage is your time, plus 1 second per point down, plus penalties.",
+  lede: "Time + points down + penalties. Lowest wins.",
   sum: [
     { value: "14.21 s", label: "on the timer" },
     { value: "4 s", label: "4 points down" },
@@ -135,11 +135,11 @@ export const idpaScoring = {
   ],
   total: { value: "21.21 s", label: "stage score" },
   costs: [
-    { name: "Point down", cost: "1 s", note: "The -1 zone is 1, the -3 zone is 3, a miss is 5." },
-    { name: "Procedural error (PE)", cost: "3 s", note: "Breaking a stage procedure or cover rule." },
-    { name: "Hit on a non-threat (HNT)", cost: "5 s", note: "Hitting a target you shouldn’t shoot." },
-    { name: "Flagrant penalty (FP)", cost: "10 s", note: "An infraction that gained over 3 seconds." },
-    { name: "Failure to do right (FTDR)", cost: "20 s", note: "Gross unsportsmanlike conduct." },
+    { name: "Point down", cost: "1 s", note: "-1 zone: 1. -3 zone: 3. Miss: 5." },
+    { name: "Procedural error (PE)", cost: "3 s", note: "Broke a stage rule." },
+    { name: "Hit on a non-threat (HNT)", cost: "5 s", note: "Shot a no-shoot." },
+    { name: "Flagrant penalty (FP)", cost: "10 s", note: "Gained over 3 seconds." },
+    { name: "Failure to do right (FTDR)", cost: "20 s", note: "Unsportsmanlike conduct." },
   ],
 };
 
@@ -148,7 +148,7 @@ export const idpaScoring = {
     since Jan 1, 2020). */
 export const idpaClassTimes = {
   title: "IDPA 5x5 classifier times by division.",
-  lede: "25 rounds at 10 yards in four strings. Shoot at or under a time, points down included, to make that class.",
+  lede: "25 rounds. 10 yards. Beat the time, make the class.",
   classes: [
     { code: "MA", name: "Master" },
     { code: "EX", name: "Expert" },
@@ -165,7 +165,7 @@ export const idpaClassTimes = {
     { code: "BUG", name: "Back-Up Gun", times: [23.25, 28.12, 35.43, 44.65] },
     { code: "PCC", name: "Pistol Caliber Carbine", times: [10.63, 12.98, 15.82, 18.33] },
   ],
-  note: "Seconds, in effect since January 1, 2020. Slower than Marksman is Novice. ZeroPoint shows your class and the time for the next one.",
+  note: "Seconds, points down included. Slower than Marksman is Novice.",
 };
 
 /** Free against Pro for an IDPA shooter. Free and Pro lines follow
@@ -191,9 +191,9 @@ export const idpaPlans = {
 export const idpaRangeBag: { title: string; items: { screen: ScreenName; title: string; body: string }[] } = {
   title: "Your range log, armory and ammo, too.",
   items: [
-    { screen: "session", title: "Range log", body: "Log each range day: rounds, gun, range and cost." },
-    { screen: "inventory", title: "Armory", body: "Your guns, calibers and rounds on hand in one list." },
-    { screen: "lowstock", title: "Ammo and cleaning alerts", body: "A heads-up when ammo runs low or a gun is due for cleaning." },
+    { screen: "session", title: "Range log", body: "Rounds, gun, range, cost." },
+    { screen: "inventory", title: "Armory", body: "Every gun and round on hand." },
+    { screen: "lowstock", title: "Ammo and cleaning alerts", body: "Low ammo. Cleaning due." },
   ],
 };
 
@@ -213,47 +213,47 @@ export function idpaFaq(matchesLive: boolean): Faq[] {
   return [
     {
       q: "How is IDPA scored?",
-      a: "Your score is your time. Each stage is your shooting time, plus 1 second for every point down, plus any penalties. Add up the stages and the lowest time wins.",
+      a: "Time + 1 s per point down + penalties, per stage. Lowest total wins.",
     },
     {
       q: "What is a point down?",
-      a: "A hit outside the centre zone of the target costs 1 or 3 points, and a miss costs 5. Each point down adds 1 second to your stage time.",
+      a: "A hit outside the centre zone costs 1 or 3, a miss 5. Each adds 1 second.",
     },
     {
       q: "What do PE, HNT, FP and FTDR mean?",
-      a: "Penalties in seconds: procedural error (PE) 3, hit on a non-threat (HNT) 5, flagrant penalty (FP) 10, failure to do right (FTDR) 20.",
+      a: "Seconds added: PE 3, HNT 5, FP 10, FTDR 20.",
     },
     {
       q: "What are the IDPA classes?",
-      a: "Novice, Marksman, Sharpshooter, Expert, Master and Distinguished Master. You hold a class in each division and move up with a faster classifier or a match promotion.",
+      a: "Novice, Marksman, Sharpshooter, Expert, Master, Distinguished Master. One per division.",
     },
     {
       q: "What are the IDPA divisions?",
-      a: "There are eight: Stock Service Pistol (SSP), Enhanced Service Pistol (ESP), Carry Optics (CO), Custom Defensive Pistol (CDP), Compact Carry Pistol (CCP), Revolver (REV), Back-Up Gun (BUG) and Pistol Caliber Carbine (PCC). ZeroPoint tracks your class in each.",
+      a: "Eight: SSP, ESP, CO, CDP, CCP, REV, BUG and PCC.",
     },
     {
       q: "How does the 5x5 classifier work?",
-      a: "25 rounds at 10 yards in four strings. Your time with points down added sets your class. Log a run in ZeroPoint to see yours.",
+      a: "25 rounds at 10 yards. Your time, points down included, sets your class.",
     },
     {
       q: "Can I import from PractiScore?",
-      a: `${matchesLive ? "Yes." : "Yes, in the next update."} Open your match results in PractiScore, tap Share and choose ZeroPoint. No file? Copy your place and times from the posted sheet.`,
+      a: `${matchesLive ? "Yes." : "Yes, in the next update."} In PractiScore, tap Share, then ZeroPoint.`,
     },
     {
       q: "Can I add video of my stages?",
-      a: "Yes, with Pro. Add a clip to each stage and rewatch it next to that stage's score.",
+      a: "Yes, with Pro.",
     },
     {
       q: "Does ZeroPoint track my guns and ammo too?",
-      a: "Yes. Log your range days, keep your guns and ammo in one place, and get alerts when ammo runs low or a gun is due for cleaning.",
+      a: "Yes. Range log, armory, and low-ammo and cleaning alerts.",
     },
     {
       q: "Is there an IDPA app for Android?",
-      a: "Yes. ZeroPoint is on iPhone and Android, with the same log on both.",
+      a: "Yes. iPhone and Android, same log on both.",
     },
     {
       q: "Is ZeroPoint free?",
-      a: `Yes. Importing matches, your match page and head to head are free. Pro (${money(pricing.monthly)} a month or ${money(pricing.yearly)} a year in the US, with a ${pricing.trialDays}-day free trial) adds each stage against its winner, stage clips, what-ifs, cloud backup and no ads.`,
+      a: `Yes. Pro is ${money(pricing.monthly)} a month or ${money(pricing.yearly)} a year, with a ${pricing.trialDays}-day free trial.`,
     },
   ];
 }
