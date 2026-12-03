@@ -9,7 +9,7 @@ import { idpa, idpaHero } from "@/content/idpa";
 import { AppIdentity } from "./app-identity";
 import styles from "./idpa-hero.module.css";
 
-/** The dark opening: the app (icon, rating, a big phone with the shot timer
+/** The dark opening: the app (icon, a big phone with the match-time readout
     over its screen), then what the app does, a row per feature with the demo match's figure on flip tiles. */
 export function IdpaHero() {
   const { timer, boardTitle, board } = idpaHero;

@@ -37,7 +37,16 @@ export function AppJsonLd() {
 
 /** schema.org data for a landing page: the page, its breadcrumb and the app
     it is about, with the real store rating. */
-export function LandingJsonLd({ path, name, crumb, description }: { path: string; name: string; crumb: string; description: string }) {
+export function LandingJsonLd({ path, name, crumb, description, installUrl = stores.appStore, featureList }: {
+  path: string;
+  name: string;
+  crumb: string;
+  description: string;
+  /** The App Store page this landing page sends people to. */
+  installUrl?: string;
+  /** What the app does, for the MobileApplication's featureList. */
+  featureList?: string[];
+}) {
   const url = `${site.url}${path}`;
   const data = {
     "@context": "https://schema.org",
@@ -57,7 +66,8 @@ export function LandingJsonLd({ path, name, crumb, description }: { path: string
           applicationCategory: "SportsApplication",
           description,
           url,
-          installUrl: stores.appStore,
+          installUrl,
+          ...(featureList && { featureList }),
           offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
           aggregateRating: { "@type": "AggregateRating", ratingValue: rating.value, ratingCount: String(rating.count), bestRating: "5" },
         },

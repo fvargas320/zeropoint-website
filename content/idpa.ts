@@ -12,17 +12,25 @@ import { money, pricing } from "./site";
 // match number is from the app's demo match (Tri-County IDPA, 106.91 s).
 // The Your season view is on rangeai master but not in a released build yet
 // (checked 2026-11-27 against 1.5.0+18), so this page does not show it.
+// 2026-12-03: copy follows the IDPA email's order (stage breakdown, head to
+// head, stage clips, range log, armory and ammo alerts), checked against the
+// 1.5 release (rangeai 96fc401d): stage-by-stage and head to head are free;
+// each stage against its winner, What if and stage clips are Pro. The shot
+// timer isn't released, so it isn't on this page.
 
 export const idpa = {
   campaign: "idpa",
   deepLink: "zeropoint://sport/idpa",
-  title: "IDPA match tracker app: scores, points down and class",
+  /** The <title>, before the site's " — ZeroPoint". */
+  title: "IDPA match analysis app for iPhone and Android",
+  /** Open Graph and X card title. */
+  shareTitle: "IDPA match analysis: see what each stage cost you",
   description:
-    "ZeroPoint is an IDPA app for iPhone and Android. Import your match from PractiScore and see time, points down and penalties for every stage, and how you compare with the winner. Free to start.",
+    "Import your IDPA results from PractiScore and see what each stage cost you: time, points down, penalties. Head to head with anyone, plus a range log. Free.",
   /** Kept for the /get/idpa ad page; /idpa itself opens on the h1. */
   eyebrow: "IDPA app for iPhone and Android",
-  h1: "Your IDPA match, explained.",
-  lede: "An IDPA app for iPhone and Android. Import your PractiScore results and see where every second went.",
+  h1: "See what each IDPA stage cost you.",
+  lede: "IDPA match analysis for iPhone and Android. Import your results from PractiScore and see your time, points down and penalties on every stage.",
   closing: "Your next match, in seconds.",
 };
 
@@ -33,17 +41,17 @@ type Crop = [number, number, number, number];
 export const idpaHero = {
   timer: { label: "Match time", match: "Tri-County · CO", value: "106.91" },
   /** What the app does, one row each, with the demo match's figure as the example. */
-  boardTitle: "What ZeroPoint does with IDPA results.",
+  boardTitle: "What ZeroPoint does with your IDPA match.",
   board: [
-    { label: "Imports your match from PractiScore", note: "Share or paste the results. Your place shows first.", value: "13/30" },
-    { label: "Shows where your time went", note: "Shooting time, points down and penalties for every stage.", value: "STG 2", accent: true },
-    { label: "Compares you with anyone", note: "You against the winner or any shooter, stage by stage.", value: "23.20" },
+    { label: "Stage breakdown", note: "Time, points down and penalties on every stage. Your costliest one on top.", value: "STG 2", accent: true },
+    { label: "Head to head", note: "You against the winner or any shooter, stage by stage.", value: "3/6" },
+    { label: "Stage clips (Pro)", note: "Add a video to each stage and rewatch it next to its score.", value: "PRO" },
   ],
 };
 
 /** 01: five real screens, like a store listing. The middle one leads. */
 export const idpaApp: { title: string; screens: { screen: ScreenName; caption: string }[] } = {
-  title: "IDPA scores, stages and class in one app.",
+  title: "IDPA match analysis in one app.",
   screens: [
     { screen: "idpaFullResults", caption: "Full results" },
     { screen: "idpaStage", caption: "Stage detail" },
@@ -61,7 +69,7 @@ export const idpaMetrics: {
   pieces: { screen: ScreenName; crop: Crop; label: string }[];
   chips: { value: string; label: string; accent?: boolean }[];
 } = {
-  title: "Your IDPA stats at a glance.",
+  title: "Your IDPA match at a glance.",
   total: { value: "106.91", unit: "s", label: "Your match time" },
   pieces: [
     { screen: "idpaMatch", crop: [40, 560, 710, 1100], label: "Where the time went: 13th, 3rd with no points down, and the time each stage cost" },
@@ -81,26 +89,26 @@ export const idpaChapters: {
   title: string;
   items: { tag: string; stat: string; unit: string; title: string; screen: ScreenName; notes: { title: string; body: string }[] }[];
 } = {
-  title: "Your IDPA score, place and gap.",
+  title: "Stage breakdown, head to head and stage clips.",
   items: [
     {
-      tag: "Your time", stat: "106.91", unit: "s", title: "Your score is your time.", screen: "idpaMatch",
+      tag: "Stage breakdown", stat: "+11.0", unit: "s", title: "What each stage cost you.", screen: "idpaMatch",
       notes: [
-        { title: "Stage by stage", body: "Time on the timer, plus 1 s per point down, plus penalties." },
+        { title: "Every stage", body: "Time on the timer, points down and penalties." },
         { title: "Costliest stage", body: "The stage that cost you most, on top." },
       ],
     },
     {
-      tag: "Your place", stat: "13th", unit: "of 30", title: "Your place in your division.", screen: "idpaFullResults",
+      tag: "Head to head", stat: "3", unit: "of 6", title: "Who you beat, stage by stage.", screen: "idpaH2h",
       notes: [
-        { title: "Full results", body: "Your row on top of the PractiScore results." },
-        { title: "Division or overall", body: "Switch with one tap." },
+        { title: "Anyone in the results", body: "The winner, a squadmate or a rival." },
+        { title: "Free", body: "Head to head comes with every match." },
       ],
     },
     {
-      tag: "Head to head", stat: "23.2", unit: "s", title: "The gap to the winner.", screen: "idpaCompare",
+      tag: "Stage detail", stat: "10.99", unit: "s", title: "Each stage against its winner.", screen: "idpaStage",
       notes: [
-        { title: "Anyone in the results", body: "Every stage lined up: who was faster, and by how much." },
+        { title: "Stage clips (Pro)", body: "Add a clip to each stage and rewatch it next to its score." },
         { title: "What if (Pro)", body: "Replay a stage and see your new place." },
       ],
     },
@@ -112,7 +120,7 @@ export const idpaStepsHead = { title: "Import IDPA results in three steps." };
 export const idpaSteps: Step[] = [
   { title: "Open your results", body: "Find your match in PractiScore once scores post." },
   { title: "Share to ZeroPoint", body: "Tap Share, then ZeroPoint. Or paste the results table." },
-  { title: "See where the time went", body: "Every stage split into time, points down and penalties." },
+  { title: "See what each stage cost", body: "Every stage split into time, points down and penalties." },
 ];
 
 /** How a stage score adds up. The sum is the app's own example
@@ -165,16 +173,40 @@ export const idpaClassTimes = {
 export const idpaPlans = {
   title: "Free to start. Pro when you want more.",
   free: [
-    "Import from PractiScore",
+    "Import your results",
     "Every stage: time, points down, penalties",
     "Head to head with any shooter",
+    "Range log, guns and ammo alerts",
   ],
   pro: [
-    "What if: replay a stage, see your new place",
     "Each stage against its winner",
+    "Stage clips next to each score",
+    "What if: replay a stage, see your new place",
     "Backup, computer sync, no ads",
   ],
 };
+
+/** After the match: the rest of the app, each with a real screen. The
+    screens are the site's Oct 9 captures (session, inventory, alerts). */
+export const idpaRangeBag: { title: string; items: { screen: ScreenName; title: string; body: string }[] } = {
+  title: "Your range log, armory and ammo, too.",
+  items: [
+    { screen: "session", title: "Range log", body: "Log each range day: rounds, gun, range and cost." },
+    { screen: "inventory", title: "Armory", body: "Your guns, calibers and rounds on hand in one list." },
+    { screen: "lowstock", title: "Ammo and cleaning alerts", body: "A heads-up when ammo runs low or a gun is due for cleaning." },
+  ],
+};
+
+/** The app's featureList in the page's JSON-LD, in the email's order. */
+export const idpaFeatureList = [
+  "Import IDPA match results",
+  "Stage breakdown: time, points down and penalties",
+  "Head to head with any shooter",
+  "Stage video clips (Pro)",
+  "Range log",
+  "Armory and ammo inventory",
+  "Low-ammo and cleaning alerts",
+];
 
 /** The questions a new IDPA shooter searches for; also the page's FAQPage data. */
 export function idpaFaq(matchesLive: boolean): Faq[] {
@@ -208,12 +240,20 @@ export function idpaFaq(matchesLive: boolean): Faq[] {
       a: `${matchesLive ? "Yes." : "Yes, in the next update."} Open your match results in PractiScore, tap Share and choose ZeroPoint. No file? Copy your place and times from the posted sheet.`,
     },
     {
+      q: "Can I add video of my stages?",
+      a: "Yes, with Pro. Add a clip to each stage and rewatch it next to that stage's score.",
+    },
+    {
+      q: "Does ZeroPoint track my guns and ammo too?",
+      a: "Yes. Log your range days, keep your guns and ammo in one place, and get alerts when ammo runs low or a gun is due for cleaning.",
+    },
+    {
       q: "Is there an IDPA app for Android?",
       a: "Yes. ZeroPoint is on iPhone and Android, with the same log on both.",
     },
     {
       q: "Is ZeroPoint free?",
-      a: `Yes. Importing matches, your match page and head to head are free. Pro (${money(pricing.monthly)} a month or ${money(pricing.yearly)} a year in the US, with a ${pricing.trialDays}-day free trial) adds what-ifs, your stages against the stage winner, cloud backup and no ads.`,
+      a: `Yes. Importing matches, your match page and head to head are free. Pro (${money(pricing.monthly)} a month or ${money(pricing.yearly)} a year in the US, with a ${pricing.trialDays}-day free trial) adds each stage against its winner, stage clips, what-ifs, cloud backup and no ads.`,
     },
   ];
 }
