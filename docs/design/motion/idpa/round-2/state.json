@@ -1,0 +1,5 @@
+{"round": 2, "picked": ["T1", "T2", "P1", "P2"], "rejected": [], "notes": {
+ "T1": "Built (uncommitted): disc, phone and timer settle on first paint; transform only, the phone never fades. The timer card slides without fading, so the LCD is never hidden twice.",
+ "T2": "Built (uncommitted): sink 1px + scale 97% + 12% currentColor tint on :active, store buttons and sticky bar. Check on a real iPhone that Safari applies :active to the links.",
+ "P1": "Built (uncommitted): the stage is a FlipIn; chips land 250/340/430 ms, the orange one swells to 106% at 1.25 s.",
+ "P2": "Built (uncommitted): scroll-driven focus on the phone swipe row (0.92 / 0.55 beside, full in the middle); desktop fan untouched."}}
