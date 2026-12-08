@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
+import { ToolLinks } from "@/components/tools/tool-links";
 import { BenchArt } from "@/components/sections/bench-art";
 import { ClosingCta } from "@/components/sections/closing-cta";
 import { FaqList } from "@/components/sections/faq-list";
@@ -58,6 +59,7 @@ export default async function UspsaPage() {
           campaign={uspsa.campaign}
         />
       </main>
+      <ToolLinks sport="uspsa" />
       <SiteFooter />
       <StickyStoreBar watchId="uspsa-stores" campaign={uspsa.campaign} />
       <FaqJsonLd items={faq} />

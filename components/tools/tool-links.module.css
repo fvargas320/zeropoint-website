@@ -1,0 +1,6 @@
+.strip { padding-block: 20px; border-top: 1px solid var(--line); font-size: var(--fs-small); }
+.strip[data-dark] { border-color: #ffffff1f; background: var(--night); color: var(--on-dark-2); }
+.inner { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: baseline; }
+.inner span { font-weight: 700; }
+.inner a { color: inherit; font-weight: 700; }
+.strip:not([data-dark]) .inner a { color: var(--orange-text); }
