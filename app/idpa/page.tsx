@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
+import { ToolLinks } from "@/components/tools/tool-links";
 import { FaqJsonLd, LandingJsonLd } from "@/components/seo/app-json-ld";
 import { FaqList } from "@/components/sections/faq-list";
 import { AppScreens } from "@/components/sections/idpa/app-screens";
@@ -54,6 +55,7 @@ export default async function IdpaPage() {
         <FaqList items={faq} title="IDPA questions, answered." eyebrow="" />
         <IdpaClosing />
       </main>
+      <ToolLinks sport="idpa" dark />
       <SiteFooter dark />
       <StickyStoreBar watchId="idpa-stores" campaign={idpa.campaign} />
       {/* 24 of 31 visitors from the idpa.com tile were on a computer: keep a QR in reach. */}
