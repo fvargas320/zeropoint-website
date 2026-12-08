@@ -66,4 +66,11 @@ export const uspsaRules = {
   powerFactor: { major: 165, minor: 125 },
   /** Lowest classifier percent for each class. */
   classBands: [["GM", 95], ["M", 85], ["A", 75], ["B", 60], ["C", 40], ["D", 2]] as [string, number][],
+  classNames: { GM: "Grandmaster", M: "Master", A: "A", B: "B", C: "C", D: "D" } as Record<string, string>,
+  /** The 2025 classification system (USPSA Club Resources): at least 4
+      different classifiers; a first class from the best 4 of the most
+      recent 6, every later one from the best 6 of the most recent 8; each
+      score capped at 110 %; a score more than 20 points above the top of
+      your current class is held for review; a class never drops. */
+  classification: { minValid: 4, bestOf: 6, mostRecent: 8, initialBestOf: 4, initialMostRecent: 6, ceiling: 110, flagMargin: 20 },
 };

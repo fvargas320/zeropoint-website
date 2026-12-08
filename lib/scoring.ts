@@ -45,3 +45,50 @@ export function idpaClassFor(method: IdpaClassifierKey, division: string, second
   if (!table || !(seconds > 0)) return null;
   return table.find(([, max]) => seconds <= max)?.[0] ?? "NV";
 }
+
+export type UspsaClassification = {
+  /** Per entered score, newest first: counted, outside the window or best-of, held for review, or blank. */
+  status: ("used" | "dropped" | "held" | "empty")[];
+  /** Scores still needed before a class can be worked out. */
+  need: number;
+  percent: number | null;
+  computed: string | null;
+  /** The class after "a class never drops". */
+  classLetter: string | null;
+  bestOf: number;
+  mostRecent: number;
+};
+
+/** USPSA classification from classifier percents (newest first), with or
+    without a current class. Mirrors the app's projection, one score per
+    classifier (same-day repeats are averaged before they get here). */
+export function uspsaClassification(percents: number[], current: string | null): UspsaClassification {
+  const c = uspsaRules.classification;
+  const bands = uspsaRules.classBands;
+  const rank = current ? bands.findIndex(([k]) => k === current) : -1;
+  // Flag A: more than 20 points above the top of the current class (none for GM).
+  const flagAbove = rank > 0 ? bands[rank - 1][1] + c.flagMargin : null;
+  const initial = rank < 0;
+  const bestOf = initial ? c.initialBestOf : c.bestOf;
+  const mostRecent = initial ? c.initialMostRecent : c.mostRecent;
+
+  const status: UspsaClassification["status"] = percents.map(() => "empty");
+  const valid: { i: number; p: number }[] = [];
+  percents.forEach((raw, i) => {
+    if (!(Number.isFinite(raw) && raw > 0)) return;
+    const p = Math.min(raw, c.ceiling);
+    if (flagAbove !== null && p > flagAbove) status[i] = "held";
+    else { status[i] = "dropped"; valid.push({ i, p }); }
+  });
+
+  const need = Math.max(0, c.minValid - valid.length);
+  if (need > 0) return { status, need, percent: null, computed: null, classLetter: current, bestOf, mostRecent };
+
+  const used = valid.slice(0, mostRecent).sort((a, b) => b.p - a.p || a.i - b.i).slice(0, bestOf);
+  used.forEach((u) => (status[u.i] = "used"));
+  const percent = Math.round((used.reduce((s, u) => s + u.p, 0) / used.length) * 100) / 100;
+  const computed = uspsaClassFor(percent);
+  const cr = computed ? bands.findIndex(([k]) => k === computed) : -1;
+  const classLetter = rank >= 0 && (cr < 0 || rank < cr) ? current : computed;
+  return { status, need, percent, computed, classLetter, bestOf, mostRecent };
+}

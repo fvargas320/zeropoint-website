@@ -21,6 +21,8 @@ export type Tool = {
   faq: Faq[];
   /** The one line that hands off to the app. */
   handoff: string;
+  /** Sitemap lastmod when the page changed after launch. */
+  updated?: string;
 };
 
 export const hitFactor: Tool = {
@@ -92,11 +94,36 @@ export const idpaClassifier: Tool = {
   handoff: "Log your classifier runs in ZeroPoint and it tracks your projected class as you practise.",
 };
 
-export const tools: Tool[] = [hitFactor, idpaScore, idpaClassifier];
+export const uspsaClassification: Tool = {
+  slug: "uspsa-classification-calculator",
+  title: "USPSA classification calculator: best 6 of 8",
+  description:
+    "Work out your USPSA class from your classifier percentages: best 6 of your last 8, or best 4 of 6 for a first class. Class bands included. Free.",
+  eyebrow: "USPSA tool",
+  h1: "USPSA classification calculator",
+  lede: "Enter your classifier percentages, newest first. See the class they add up to.",
+  card: "Your class from your last 8 classifier percentages.",
+  sport: "uspsa",
+  explain: [
+    { q: "How is USPSA classification calculated?", a: "Your class comes from the average of your best 6 classifier percentages out of your most recent 8. Your first class uses the best 4 of your most recent 6." },
+    { q: "What percentage is each USPSA class?", a: "Grandmaster is 95% and up, Master 85%, A 75%, B 60%, C 40% and D under 40%." },
+    { q: "How many classifiers do I need?", a: "At least 4 different classifiers before you get a class. Only the latest day's run of each classifier counts; repeats on that day are averaged." },
+  ],
+  faq: [
+    { q: "Is a score over 100% allowed?", a: "Yes, up to 110%. Anything higher is counted as 110%." },
+    { q: "Can my class go down?", a: "No. If your average works out lower than your current class, you keep your current class." },
+    { q: "Why is a score held for review?", a: "A score more than 20 points above the top of your current class is held for review (flag A) and doesn't count until USPSA clears it." },
+    { q: "Is this an official USPSA tool?", a: "No. It's a free calculator from ZeroPoint, a match log for USPSA and IDPA shooters, using the 2025 USPSA classification system." },
+  ],
+  handoff: "Log your classifier runs in ZeroPoint and it tracks your projected class in every division as you shoot.",
+  updated: "2026-12-08",
+};
+
+export const tools: Tool[] = [hitFactor, uspsaClassification, idpaScore, idpaClassifier];
 
 export const toolsHub = {
   title: "Free IDPA and USPSA calculators",
-  description: "Free calculators for IDPA and USPSA shooters: hit factor, IDPA final time with points down, and IDPA classifier class times.",
+  description: "Free calculators for IDPA and USPSA shooters: hit factor, USPSA classification, IDPA final time with points down, and IDPA classifier class times.",
   h1: "Free tools for match shooters.",
   lede: "Quick answers for IDPA and USPSA. No sign-up.",
 };

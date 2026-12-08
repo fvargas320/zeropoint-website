@@ -49,6 +49,7 @@ export const footerNav: Link[] = [
   { href: "/shooting-log-app", label: "Shooting log app" },
   { href: "/ammo-inventory-app", label: "Ammo inventory app" },
   { href: "/tools/hit-factor-calculator", label: "Hit factor calculator" },
+  { href: "/tools/uspsa-classification-calculator", label: "USPSA classification calculator" },
   { href: "/tools/idpa-score-calculator", label: "IDPA score calculator" },
   { href: "/tools/idpa-classifier-calculator", label: "IDPA classifier calculator" },
 ];
