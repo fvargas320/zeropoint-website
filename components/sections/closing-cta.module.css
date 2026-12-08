@@ -12,7 +12,6 @@
    copy on phones, on the art column (about 73% across) on wide screens. */
 .ringsLayer { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
 .rings { position: absolute; left: 50%; top: 72%; width: max(640px, 120vw); translate: -50% -50%; color: #5a1d00; opacity: 0.16; }
-.eyebrow { color: var(--ink); }
 .lede { color: #2b1a10; }
 .art { position: relative; width: min(100%, 600px); margin-inline: auto; }
 .prop { position: relative; filter: var(--shadow-prop); }

@@ -12,7 +12,6 @@ export function WebAppSection() {
     <section className={styles.section} id="web-app" aria-labelledby="web-app-title">
       <div className={`wrap ${styles.grid}`}>
         <div className={styles.copy}>
-          <p className="eyebrow">{webApp.eyebrow}</p>
           <h2 id="web-app-title">{webApp.title}</h2>
           <p className="lede">{webApp.lede}</p>
           <ul className={styles.points}>

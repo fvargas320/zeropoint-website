@@ -32,7 +32,6 @@ export function ProBreakdown({ matchScreen, lifetime, phase, placement, swipe = 
       {[{ ...matches, screen: matchScreen }, { ...analytics, screen: "spending" as const }].map((b, i) => (
         <Reveal key={b.title} delay={i * 80} className={styles.tile}>
           <div className={styles.tileCopy}>
-            <p className={styles.label}>{b.label}</p>
             <h3>{b.title}</h3>
             <ul>{b.points.map((p) => <li key={p}>{p}</li>)}</ul>
           </div>
@@ -41,7 +40,6 @@ export function ProBreakdown({ matchScreen, lifetime, phase, placement, swipe = 
       ))}
       <Reveal delay={160} className={`${styles.tile} ${styles.wide}`}>
         <div className={styles.tileCopy}>
-          <p className={styles.label}>{sync.label}</p>
           <h3>{sync.title}</h3>
           <ul>{sync.points.map((p) => <li key={p}>{p}</li>)}</ul>
         </div>
@@ -56,7 +54,6 @@ export function ProBreakdown({ matchScreen, lifetime, phase, placement, swipe = 
     <section className={styles.section} data-short={swipe || undefined} id="pro" aria-labelledby="pro-title" data-track-view="pro">
       <TornEdge color="var(--night)" seed={11} />
       <div className="wrap">
-        <p className={`eyebrow ${styles.eyebrow}`}>ZeroPoint Pro</p>
         <h2 id="pro-title" className={styles.title}>What Pro gets you.</h2>
         <p className={styles.lede}>Pro adds the numbers behind every range day, and keeps them safe.</p>
 
@@ -66,7 +63,6 @@ export function ProBreakdown({ matchScreen, lifetime, phase, placement, swipe = 
           {more.map((m, i) => (
             <li key={m.title}>
               <Reveal delay={i * 70} className={styles.small}>
-                <p className={styles.label}>{m.label}</p>
                 <h3>{m.title}</h3>
                 <p>{m.body}</p>
               </Reveal>

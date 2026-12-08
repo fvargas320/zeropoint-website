@@ -49,7 +49,6 @@ export default async function HomePage() {
       <main id="main" className={marker.variable}>
         <GetHero
           announcement={<SalePill phase={phase} lifetime={founders} fallback={<Announcement tag={live ? "New update" : "Next update"} text="Import your match results" href="#matches" />} />}
-          eyebrow="Built for every type of shooter"
           title={<>The all-in-one<br />shooting log.</>}
           longTitle
           lede="Every range day, logged: sessions, ammo, gear and your crew, in one app."
@@ -70,7 +69,7 @@ export default async function HomePage() {
         <ProBreakdown matchScreen="uspsaMatch" lifetime={founders} phase={phase} placement="home-pro" swipe />
         <PrivacyCard />
         <WhatsNext swipe />
-        <FaqList items={faq} />
+        <FaqList items={faq} eyebrow="" />
         <ClosingCta short after={<QrInstall campaign="home" />} />
       </main>
       <SiteFooter />
