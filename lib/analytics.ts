@@ -11,7 +11,8 @@ const APPLE_PROVIDER_TOKEN = "128412466";
 const UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"] as const;
 export const WEB_APP_HOST = "app.zeropointlog.com";
 
-const isLocal = () => /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+// Only production counts: localhost and Vercel preview deploys log to the console instead.
+const isLocal = () => !/(^|\.)zeropointlog\.com$/.test(location.hostname);
 
 function stored<T>(key: string, make: () => T): T {
   try {
