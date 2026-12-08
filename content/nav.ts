@@ -31,6 +31,7 @@ export const matchesNav: MenuLink[] = [
   { href: "/#matches", label: "Match analysis", note: "Import results, see where points went" },
   { href: "/uspsa", label: "USPSA", note: "See exactly where you lost points" },
   { href: "/idpa", label: "IDPA", note: "See where your seconds went" },
+  { href: "/tools", label: "Free tools", note: "Hit factor, IDPA score and class calculators" },
 ];
 
 export const legalNav: Link[] = [
@@ -48,4 +49,7 @@ export const footerNav: Link[] = [
   { href: "/your-data", label: "Your data" },
   { href: "/shooting-log-app", label: "Shooting log app" },
   { href: "/ammo-inventory-app", label: "Ammo inventory app" },
+  { href: "/tools/hit-factor-calculator", label: "Hit factor calculator" },
+  { href: "/tools/idpa-score-calculator", label: "IDPA score calculator" },
+  { href: "/tools/idpa-classifier-calculator", label: "IDPA classifier calculator" },
 ];

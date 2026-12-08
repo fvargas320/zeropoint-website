@@ -1,8 +1,24 @@
 import type { MetadataRoute } from "next";
 import { site } from "@/content/site";
+import { tools } from "@/content/tools";
 
-const pages = ["", "/get", "/shooting-log-app", "/ammo-inventory-app", "/uspsa", "/idpa", "/support", "/privacy", "/terms", "/your-data"];
+// Every indexable page, with the date its content last changed. Bump the
+// date when a page's copy or facts change; leave it when only styling does.
+const pages: [path: string, updated: string, priority: number][] = [
+  ["", "2026-12-07", 1],
+  ["/idpa", "2026-12-07", 0.8],
+  ["/uspsa", "2026-12-07", 0.8],
+  ["/tools", "2026-12-07", 0.7],
+  ...tools.map((t): [string, string, number] => [`/tools/${t.slug}`, "2026-12-07", 0.7]),
+  ["/shooting-log-app", "2026-12-07", 0.6],
+  ["/ammo-inventory-app", "2026-12-07", 0.6],
+  ["/get", "2026-11-26", 0.5],
+  ["/support", "2026-11-03", 0.4],
+  ["/privacy", "2026-12-07", 0.3],
+  ["/terms", "2026-10-26", 0.3],
+  ["/your-data", "2026-10-26", 0.3],
+];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return pages.map((p) => ({ url: `${site.url}${p}`, changeFrequency: "monthly", priority: p === "" ? 1 : p === "/idpa" || p === "/uspsa" ? 0.8 : 0.6 }));
+  return pages.map(([p, updated, priority]) => ({ url: `${site.url}${p}`, lastModified: updated, changeFrequency: "monthly", priority }));
 }

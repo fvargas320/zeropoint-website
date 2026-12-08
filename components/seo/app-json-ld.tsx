@@ -93,3 +93,35 @@ export function FaqJsonLd({ items }: { items: Faq[] }) {
   };
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />;
 }
+
+/** schema.org for a free calculator page: the tool as a WebApplication and
+    its breadcrumb (ZeroPoint › Tools › the tool). */
+export function ToolJsonLd({ path, name, description }: { path: string; name: string; description: string }) {
+  const url = `${site.url}${path}`;
+  const data = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": `${url}#app`,
+        name,
+        url,
+        description,
+        applicationCategory: "SportsApplication",
+        operatingSystem: "Any (web browser)",
+        isAccessibleForFree: true,
+        offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+        publisher: { "@type": "Organization", name: site.name, url: `${site.url}/` },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: site.name, item: `${site.url}/` },
+          { "@type": "ListItem", position: 2, name: "Tools", item: `${site.url}/tools` },
+          { "@type": "ListItem", position: 3, name, item: url },
+        ],
+      },
+    ],
+  };
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />;
+}

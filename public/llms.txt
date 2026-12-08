@@ -1,0 +1,33 @@
+# ZeroPoint
+
+> ZeroPoint is a shooting log app for iPhone and Android, built for IDPA and USPSA match shooters and anyone who logs range days. Free to start; ZeroPoint Pro is a paid upgrade. Not affiliated with IDPA, USPSA or PractiScore.
+
+## What it does
+
+- Range log: sessions with firearm, rounds, ammo, distance, cost and target photos; works with no signal.
+- Ammo inventory by caliber; rounds come off stock as you log, with low-stock alerts.
+- Firearms and maintenance (armory).
+- IDPA and USPSA match results: share or import results from PractiScore and see time, points down or points lost and penalties per stage, head to head with any shooter, and a projected class from classifier runs.
+- Drills with personal bests.
+- Web app at https://app.zeropointlog.com to view your log on a computer.
+
+## Pages
+
+- [Home](https://www.zeropointlog.com/): overview, pricing and FAQ
+- [ZeroPoint for IDPA](https://www.zeropointlog.com/idpa)
+- [ZeroPoint for USPSA](https://www.zeropointlog.com/uspsa)
+- [Shooting log app](https://www.zeropointlog.com/shooting-log-app)
+- [Ammo inventory app](https://www.zeropointlog.com/ammo-inventory-app)
+- [Support](https://www.zeropointlog.com/support)
+- [Privacy](https://www.zeropointlog.com/privacy)
+
+## Free tools
+
+- [USPSA hit factor calculator](https://www.zeropointlog.com/tools/hit-factor-calculator): hit factor = stage points ÷ time; A 5, C 3 minor / 4 major, D 1 minor / 2 major, steel 5, −10 per miss, no-shoot and procedural, never below zero.
+- [IDPA score calculator](https://www.zeropointlog.com/tools/idpa-score-calculator): final time = raw time + 1 s per point down (miss = 5 down) + 3 s PE, 5 s HNT, 10 s FP, 20 s FTDR (rulebook 2026.2).
+- [IDPA classifier calculator](https://www.zeropointlog.com/tools/idpa-classifier-calculator): class times by division for the 5x5 and the three-stage classifier.
+
+## Get it
+
+- App Store: https://apps.apple.com/us/app/zeropoint-shooting-range-log/id6757300865
+- Google Play: https://play.google.com/store/apps/details?id=com.zeropoint.zeropoint

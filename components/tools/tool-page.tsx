@@ -1,0 +1,67 @@
+import type { Metadata } from "next";
+import { SiteFooter } from "@/components/layout/site-footer";
+import { SiteHeader } from "@/components/layout/site-header";
+import { FaqList } from "@/components/sections/faq-list";
+import { FaqJsonLd, ToolJsonLd } from "@/components/seo/app-json-ld";
+import { StoreButtons } from "@/components/ui/store-buttons";
+import { tools, type Tool } from "@/content/tools";
+import styles from "./tools.module.css";
+
+export function toolMetadata(tool: Tool): Metadata {
+  const path = `/tools/${tool.slug}`;
+  return {
+    title: tool.title,
+    description: tool.description,
+    alternates: { canonical: path },
+    openGraph: { title: tool.title, description: tool.description, url: path },
+  };
+}
+
+const sportPage = { uspsa: { href: "/uspsa", label: "ZeroPoint for USPSA" }, idpa: { href: "/idpa", label: "ZeroPoint for IDPA" } };
+
+/** A free calculator: the tool first, a short explainer beside it, an
+    optional reference table, one hand-off to the app, then the FAQ. */
+export function ToolPage({ tool, children, table }: { tool: Tool; children: React.ReactNode; table?: React.ReactNode }) {
+  const others = tools.filter((t) => t.slug !== tool.slug);
+  return (
+    <>
+      <SiteHeader />
+      <main id="main">
+        <div className={`wrap ${styles.page}`}>
+          <nav className={styles.crumbs} aria-label="Breadcrumb">
+            <a href="/tools">Tools</a><span aria-hidden="true">/</span><span>{tool.h1}</span>
+          </nav>
+          <div className={styles.intro}>
+            <p className="eyebrow">{tool.eyebrow}</p>
+            <h1>{tool.h1}</h1>
+            <p className="lede">{tool.lede}</p>
+          </div>
+          <div className={styles.layout}>
+            {children}
+            <div className={styles.explain}>
+              {tool.explain.map((e) => (
+                <section key={e.q}>
+                  <h2>{e.q}</h2>
+                  <p>{e.a}</p>
+                </section>
+              ))}
+            </div>
+          </div>
+          {table}
+          <section className={styles.handoff} data-track-view="tool_handoff" aria-label="Get the app">
+            <p>{tool.handoff}</p>
+            <StoreButtons placement={`tool_${tool.slug}`} label="free" ownStore />
+          </section>
+          <nav className={styles.more} aria-label="More tools">
+            {others.map((t) => <a key={t.slug} href={`/tools/${t.slug}`}>{t.h1}</a>)}
+            <a href={sportPage[tool.sport].href}>{sportPage[tool.sport].label}</a>
+          </nav>
+        </div>
+        <FaqList items={tool.faq} title="Good to know." eyebrow="" />
+      </main>
+      <SiteFooter />
+      <ToolJsonLd path={`/tools/${tool.slug}`} name={tool.h1} description={tool.description} />
+      <FaqJsonLd items={[...tool.explain.map((e) => ({ q: e.q, a: e.a })), ...tool.faq]} />
+    </>
+  );
+}

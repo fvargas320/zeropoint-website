@@ -6,6 +6,7 @@ import { ClosingCta } from "@/components/sections/closing-cta";
 import { FaqList } from "@/components/sections/faq-list";
 import { FeatureList } from "@/components/sections/feature-list";
 import { Hero } from "@/components/sections/hero";
+import { FaqJsonLd, LandingJsonLd } from "@/components/seo/app-json-ld";
 import type { KeywordPage as Page } from "@/content/keyword-pages";
 
 export function keywordMetadata(page: Page): Metadata {
@@ -35,6 +36,8 @@ export function KeywordPage({ page }: { page: Page }) {
         <ClosingCta title={page.closing} lede={<>Free to start on iPhone and Android. <a href="/">See everything ZeroPoint does</a>.</>} />
       </main>
       <SiteFooter />
+      <FaqJsonLd items={page.faq} />
+      <LandingJsonLd path={`/${page.slug}`} name={page.title} crumb={page.eyebrow} description={page.description} features={page.features.map((f) => f.title)} />
     </>
   );
 }

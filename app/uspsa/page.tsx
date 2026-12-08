@@ -8,10 +8,11 @@ import { FeatureList } from "@/components/sections/feature-list";
 import { Hero } from "@/components/sections/hero";
 import { Steps } from "@/components/sections/steps";
 import { StickyStoreBar } from "@/components/sections/sticky-store-bar";
+import { FaqJsonLd, LandingJsonLd } from "@/components/seo/app-json-ld";
 import { OpenInApp } from "@/components/ui/open-in-app";
 import { ProofStrip } from "@/components/sections/uspsa/proof-strip";
 import { SheetCompare } from "@/components/sections/uspsa/sheet-compare";
-import { uspsa, uspsaFaq, uspsaFeatures, uspsaSteps } from "@/content/uspsa";
+import { uspsa, uspsaCompare, uspsaFaq, uspsaFeatures, uspsaSteps } from "@/content/uspsa";
 import { foundersLive, matchesLive } from "@/lib/release";
 
 export const metadata: Metadata = {
@@ -30,6 +31,7 @@ export const revalidate = 3600;
 // works, a short FAQ and the store buttons. Sibling of /idpa.
 export default async function UspsaPage() {
   const [live, founders] = await Promise.all([matchesLive(), foundersLive()]);
+  const faq = uspsaFaq(live, founders);
   return (
     <>
       <SiteHeader />
@@ -48,7 +50,7 @@ export default async function UspsaPage() {
         <SheetCompare />
         <FeatureList items={uspsaFeatures} />
         <Steps title="How it works." items={uspsaSteps} />
-        <FaqList items={uspsaFaq(live, founders)} title="Good to know." />
+        <FaqList items={faq} title="Good to know." />
         <ClosingCta
           title={uspsa.closing}
           lede={<>Free to start on iPhone and Android. <a href="/">See everything ZeroPoint does</a>.</>}
@@ -58,6 +60,8 @@ export default async function UspsaPage() {
       </main>
       <SiteFooter />
       <StickyStoreBar watchId="uspsa-stores" campaign={uspsa.campaign} />
+      <FaqJsonLd items={faq} />
+      <LandingJsonLd path="/uspsa" name={uspsa.title} crumb="USPSA" description={uspsa.description} features={uspsaCompare.zeropoint} />
     </>
   );
 }

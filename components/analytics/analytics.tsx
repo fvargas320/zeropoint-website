@@ -2,10 +2,11 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
-import { capture, page, utm, withCampaign } from "@/lib/analytics";
+import { capture, page, utm, WEB_APP_HOST, withCampaign, withWebAppSource } from "@/lib/analytics";
 
 /**
- * Page views on every route change, store_click for any link marked
+ * Page views on every route change, web_app_click for any link to the web
+ * app (its source is added to the URL at tap time), store_click for any link marked
  * data-store (the campaign is added to the store URL at tap time), and
  * section_view the first time a [data-track-view] block reaches the middle
  * of the screen (tall blocks count too),
@@ -35,7 +36,16 @@ export function Analytics() {
 
   useEffect(() => {
     const onClick = (event: MouseEvent) => {
-      const link = (event.target as Element | null)?.closest<HTMLAnchorElement>("a[data-store]");
+      const anchor = (event.target as Element | null)?.closest<HTMLAnchorElement>("a[href]");
+      if (anchor?.hostname === WEB_APP_HOST) {
+        const placement =
+          anchor.closest<HTMLElement>("[data-placement]")?.dataset.placement ??
+          (anchor.closest("footer") ? "footer" : anchor.closest("header") ? "header" : anchor.closest("section")?.id || "page");
+        anchor.href = withWebAppSource(anchor.href);
+        capture("web_app_click", { placement, target: anchor.pathname });
+        return;
+      }
+      const link = anchor?.closest<HTMLAnchorElement>("a[data-store]");
       if (!link) return;
       const store = link.dataset.store!;
       link.href = withCampaign(link.href, store);

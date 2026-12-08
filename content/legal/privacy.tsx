@@ -5,7 +5,7 @@ export function PrivacyBody() {
       <div className="page-header">
       <p className="eyebrow">Legal</p>
       <h1>Privacy Policy</h1>
-      <p className="updated">Last updated: November 18, 2026</p>
+      <p className="updated">Last updated: December 7, 2026</p>
       </div>
       <article className="prose">
       <p>ZeroPoint ("we," "our," or "us") makes ZeroPoint, a range log for shooters (the "App"), and runs zeropointlog.com (the "Site"). This policy explains what information we collect, where it is kept, who can see it and what you can do about it. By using the App or the Site you agree to this policy.</p>
@@ -104,7 +104,7 @@ export function PrivacyBody() {
       </ul>
       <p>Contact us at <a href="mailto:support@zeropointlog.com">support@zeropointlog.com</a> to exercise any of these rights.</p>
       <h2>Our website</h2>
-      <p>zeropointlog.com uses no advertising or tracking cookies. To understand which pages and campaigns bring people to ZeroPoint, it sends anonymous page views and store-button taps to PostHog. These are linked to a random ID that lasts only while the tab is open, and no profile is built. If you arrive from an ad or post, the campaign name is passed to the App Store or Google Play so we can tell which campaigns lead to installs.</p>
+      <p>zeropointlog.com uses no advertising or tracking cookies. To understand which pages and campaigns bring people to ZeroPoint, it sends anonymous page views and taps on the store and web-app buttons to PostHog, with the kind of site you came from (for example a search engine or an AI assistant) and the page you landed on. These are linked to a random ID that lasts only while the tab is open, and no profile is built. Opening the web app from the site passes the same campaign and source along, with nothing about you. If you arrive from an ad or post, the campaign name is passed to the App Store or Google Play so we can tell which campaigns lead to installs.</p>
       <h2>Children</h2>
       <p>ZeroPoint is not intended for children under 13, and we do not knowingly collect information from them. If you believe a child has given us information, contact us and we will delete it.</p>
       <h2>Changes to this policy</h2>
