@@ -1,0 +1,51 @@
+{
+  "provider": "fal.ai",
+  "endpoint": "openai/gpt-image-2.5/flare/text-to-image",
+  "input": {
+    "prompt": "Photorealistic commercial product photograph, shot on a full-frame camera, natural soft light, shallow depth of field, crisp device edges, true-to-life materials. The device screen faces the camera squarely and fills a clean flat rectangle: the entire display area is one perfectly uniform flat chroma-key green #00FF00, edge to edge inside the thin black bezel, with no reflections, no glare, no UI, no text, no icons, no notch content on the green. Device bezels are thin and black, modern iPhone 17 Pro proportions (tall 19.5:9 with rounded corners and a small Dynamic Island pill at the top). No people pointing firearms, no firearms visible, no logos, no brand names, no readable text anywhere in the scene. Warm palette: tan paper #ece3d1, signal orange #ff5a1f accents, near-black ink #161614.\nThe printed results sheet shows only rows of fine, illegible grey lines like a blurred spreadsheet: no letters, numbers or readable characters on it.\nScene: overhead top-down flat lay on a weathered light wooden range bench. A black clipboard holds a white printed results sheet on the left half of the frame; one row of the sheet is marked with a bold stroke of bright orange #ff5a1f highlighter. An uncapped orange highlighter lies across the clipboard. An iPhone lies flat on the right half, overlapping the edge of the sheet, perfectly aligned with the frame, screen facing straight up at the camera. A few brass casings and a small black shot timer at the edges. Landscape 3:2.\n",
+    "quality": "low",
+    "image_size": {
+      "width": 1536,
+      "height": 1024
+    },
+    "num_images": 1,
+    "output_format": "png"
+  },
+  "references": [],
+  "status": "COMPLETED",
+  "queue": {
+    "status": "IN_QUEUE",
+    "request_id": "01a1f5d1-ca1a-74c3-ac48-0f166c3cb850",
+    "response_url": "https://queue.fal.run/openai/gpt-image-2.5/requests/01a1f5d1-ca1a-74c3-ac48-0f166c3cb850",
+    "status_url": "https://queue.fal.run/openai/gpt-image-2.5/requests/01a1f5d1-ca1a-74c3-ac48-0f166c3cb850/status",
+    "cancel_url": "https://queue.fal.run/openai/gpt-image-2.5/requests/01a1f5d1-ca1a-74c3-ac48-0f166c3cb850/cancel",
+    "logs": null,
+    "metrics": {},
+    "queue_position": 0,
+    "user_queue_position": 0,
+    "user_queued_count": 1
+  },
+  "last_status": {
+    "status": "COMPLETED",
+    "request_id": "01a1f5d1-ca1a-74c3-ac48-0f166c3cb850",
+    "response_url": "https://queue.fal.run/openai/gpt-image-2.5/requests/01a1f5d1-ca1a-74c3-ac48-0f166c3cb850",
+    "status_url": "https://queue.fal.run/openai/gpt-image-2.5/requests/01a1f5d1-ca1a-74c3-ac48-0f166c3cb850/status",
+    "cancel_url": "https://queue.fal.run/openai/gpt-image-2.5/requests/01a1f5d1-ca1a-74c3-ac48-0f166c3cb850/cancel",
+    "logs": null,
+    "metrics": {
+      "inference_time": 8.61300015449524
+    }
+  },
+  "result": {
+    "images": [
+      {
+        "url": "https://v3b.fal.media/files/b/0ab324e8/nPFhRG2-Mm6EpE9-IimEd_TVTiqWBD.png",
+        "content_type": "image/png",
+        "file_name": "nPFhRG2-Mm6EpE9-IimEd_TVTiqWBD.png",
+        "file_size": null,
+        "width": null,
+        "height": null
+      }
+    ]
+  }
+}
