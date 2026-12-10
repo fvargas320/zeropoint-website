@@ -1,4 +1,5 @@
 import type { Step } from "@/components/sections/steps";
+import type { Faq } from "./faq";
 import type { Feature } from "./features";
 
 // The /idpa landing page: the target of the idpa.com ad (IDPA journey step 1,
@@ -11,7 +12,7 @@ export const idpa = {
   deepLink: "zeropoint://sport/idpa",
   title: "IDPA match log and 5x5 class tracker",
   description:
-    "ZeroPoint for IDPA shooters: see your match in seconds (time plus 1 s per point down plus penalties), track your 5x5 and your class from NV to DM, and bring results in from PractiScore. Free on iPhone and Android.",
+    "For IDPA shooters: every stage in seconds (time, points down, penalties), your class from the 5x5, and results from PractiScore. Free to start.",
   eyebrow: "For IDPA shooters",
   h1: "See where your seconds went.",
   lede: "In IDPA your score is your time. ZeroPoint adds up every stage, shows which one cost you the most, and tracks your class from the 5x5.",
@@ -77,4 +78,25 @@ export const idpaSteps: Step[] = [
   { title: "Pick IDPA", body: "Download ZeroPoint, choose IDPA and your division. Add your class if you have one." },
   { title: "Shoot the 5x5 or bring in a match", body: "Log a 5x5 run from practice, or import a match you already shot." },
   { title: "See your class and your seconds", body: "Get your projected class and every stage split into time, points down and penalties." },
+];
+
+/** Answers to what IDPA shooters search, shown on /idpa with FAQ markup.
+    Rules: docs/research/competition/idpa-steel-bullseye.md §2 in rangeai. */
+export const idpaFaq: Faq[] = [
+  {
+    q: "How is IDPA scored?",
+    a: "Your score is time. Each stage is your raw time, plus 1 second per point down, plus penalties: 3 s for a PE, 5 s per hit on a non-threat. Lowest total wins.",
+  },
+  {
+    q: "Does it work with PractiScore results?",
+    a: "Yes. Share your results page from PractiScore to ZeroPoint, or add the .psc file or a PDF of the results. You can also copy your place and times by hand.",
+  },
+  {
+    q: "Can it tell me my class from the 5x5?",
+    a: "Yes. Log a 5x5 run and ZeroPoint shows the class it puts you in, from Novice to Distinguished Master, in your division, and the time you need for the next one.",
+  },
+  {
+    q: "Is it free?",
+    a: "Yes. ZeroPoint is free to start on iPhone and Android, including importing matches and your match page.",
+  },
 ];

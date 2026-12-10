@@ -13,14 +13,15 @@ export const matchesCopy = {
 };
 
 // An illustrative stage (labelled "Example" on the page). The numbers agree:
-// 175 − 14 − 20 − 4 = 137 points; 137 / 21.34 s = 6.42 hit factor.
+// 175 − 13 − 15 − 10 = 137 points; 137 / 21.34 s = 6.42 hit factor. Major:
+// 4 C (−1) and 3 D (−3) are −13; one miss is the A it lost plus 10; a procedural is 10.
 export const exampleStage = {
   name: "Stage 4",
   rows: [
     { label: "Possible points", value: 175, kind: "total" as const },
-    { label: "C and D hits", value: -14, kind: "loss" as const },
-    { label: "Misses", value: -20, kind: "loss" as const },
-    { label: "Procedural", value: -4, kind: "loss" as const },
+    { label: "C and D hits", value: -13, kind: "loss" as const },
+    { label: "Misses", value: -15, kind: "loss" as const },
+    { label: "Procedural", value: -10, kind: "loss" as const },
     { label: "Stage points", value: 137, kind: "result" as const },
   ],
 };

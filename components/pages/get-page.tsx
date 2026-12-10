@@ -7,6 +7,7 @@ import { GetHero } from "@/components/sections/get/get-hero";
 import { marker } from "@/components/sections/get/marker";
 import { MatchTeaser } from "@/components/sections/matches/match-teaser";
 import { ProBreakdown } from "@/components/sections/pro/pro-breakdown";
+import { ReviewWall } from "@/components/sections/reviews/review-wall";
 import { SalePill } from "@/components/sections/pro/sale-pill";
 import { ScreenRail } from "@/components/sections/screen-rail";
 import { StickyStoreBar } from "@/components/sections/sticky-store-bar";
@@ -49,6 +50,7 @@ export function GetPage({ variant, live, founders }: { variant: GetVariant; live
         <div id="matches"><div className="not-phone"><MatchTeaser live={live} more={false} screens={idpa ? ["idpaMatch", "idpaClass"] : ["uspsaMatch", "uspsaClass"]} /></div></div>
         <ProBreakdown matchScreen={idpa ? "idpaMatch" : "uspsaMatch"} lifetime={founders} phase={phase} placement="get-pro" swipe />
         <WhatsNext ask={false} swipe />
+        <ReviewWall />
         <div id="questions" data-track-view="faq"><FaqList items={getFaq(live, founders)} title="Good to know." /></div>
         <div data-track-view="closing">
           <ClosingCta title={variant.closing} lede={`Try Pro free for ${pricing.trialDays} days on the Monthly plan.`} prop={variant.closingProp} web={false} short after={<QrInstall campaign={variant.slug} />} />

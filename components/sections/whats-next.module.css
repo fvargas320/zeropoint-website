@@ -29,6 +29,7 @@
 @media (min-width: 1040px) {
   .head { grid-template-columns: 1fr 1fr; align-items: end; gap: 48px; }
   .list { grid-template-columns: repeat(3, 1fr); }
+  .list:has(> :nth-child(4):last-child) { grid-template-columns: repeat(4, 1fr); }
 }
 
 /* /get on a phone: the list taped to the page in marker, moving sideways only. */

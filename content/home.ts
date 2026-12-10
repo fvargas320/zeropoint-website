@@ -32,6 +32,8 @@ export const heroStats: [HeroStat, HeroStat, HeroStat] = [
 ];
 
 // Plans, not promises: nothing here has shipped, so no dates and no "now".
+// Stage scoring and drill personal bests shipped, so they left this list
+// (2026-11-19); /uspsa and /shooting-log-app describe them.
 // Each one is specified in rangeai's docs (zeropoint-v3, shot-timer,
 // competitive-logging, ai-assistant); the forum is Fernando's call.
 export const whatsNext: { title: string; lede: string; ask: string; items: { icon: IconName; title: string; body: string }[] } = {
@@ -41,8 +43,6 @@ export const whatsNext: { title: string; lede: string; ask: string; items: { ico
   items: [
     { icon: "forecast", title: "Ask ZeroPoint", body: "Ask your own log a question, like what your last three matches have in common, and get a drill or a goal back in one tap." },
     { icon: "timer", title: "Shot timer", body: "A timer in your phone: par beep, dry fire, and your splits laid over the video of the run." },
-    { icon: "stage", title: "Score stages as you shoot", body: "USPSA, IDPA and Steel Challenge scorers built in, with hit factor and classifier percentages." },
-    { icon: "target", title: "Drill records", body: "Personal bests for the standards: Bill Drill, El Presidente and Dot Torture." },
     { icon: "sliders", title: "Foundations lessons", body: "Short lessons on the Train tab for the basics, tied to the drills you log." },
     { icon: "chat", title: "A forum for shooters", body: "A place on this site to swap drills, gear notes and match stories." },
   ],

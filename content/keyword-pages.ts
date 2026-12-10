@@ -22,7 +22,7 @@ export const shootingLog: KeywordPage = {
   slug: "shooting-log-app",
   title: "Shooting log app for iPhone and Android",
   description:
-    "ZeroPoint is a shooting log app: record every range session with rounds, cost, firearm, distance and target photos, then see your history and progress. Free on iPhone and Android.",
+    "A shooting log app for iPhone and Android: record rounds, cost, firearm, distance and target photos, then see your progress. Free to start.",
   eyebrow: "Shooting log app",
   h1: "A shooting log that keeps up with you.",
   lede: "Record every range session in seconds: rounds, cost, firearm, distance and target photos, all on your phone.",

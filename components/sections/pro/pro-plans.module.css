@@ -1,21 +1,21 @@
-/* Black Friday: the app's own banner art, copy over the dark left of the
-   picture on wide screens and under it on phones. */
+/* Black Friday: dark range-grid stock with the Founders stamp pressed big
+   on the right; on phones the stamp sits above the copy. */
 .banner {
   position: relative;
   overflow: hidden;
   margin-top: clamp(40px, 5vw, 72px);
   border-radius: var(--radius-lg);
-  background: #0b0806;
-  box-shadow: inset 0 0 0 1px #d9a44a40, 0 30px 60px -30px #000;
+  background: var(--night) var(--grid-on-dark);
+  box-shadow: inset 0 0 0 1.5px #ff8a5766, 0 30px 60px -30px #000;
   scroll-margin-top: calc(var(--header) + 16px);
 }
-.art { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: 80% 50%; }
+.art { display: block; width: 46%; max-width: 220px; height: auto; margin: 26px 22px 0 auto; rotate: -12deg; color: var(--orange-on-dark); opacity: 0.85; }
 .bannerCopy { position: relative; padding: 22px 22px 26px; }
-.when { color: #e8b75c; font-size: var(--fs-small); font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; }
+.when { color: var(--orange-on-dark); font-size: var(--fs-small); font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; }
 .bannerTitle { margin-top: 10px; font-size: clamp(30px, 3.6vw, 60px); }
 .bannerPrice { margin-top: 14px; color: var(--on-dark-2); font-size: var(--fs-lede); font-weight: 700; }
 .bannerPrice s { color: var(--on-dark-2); font-weight: 500; }
-.bannerPrice b { color: #f6cf80; font-size: clamp(34px, 3.2vw, 52px); font-weight: 800; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.bannerPrice b { color: var(--on-dark); font-size: clamp(34px, 3.2vw, 52px); font-weight: 800; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
 .bannerNote { margin-top: 8px; max-width: 40ch; color: var(--on-dark-2); }
 
 .plans { display: grid; gap: 12px; margin: 14px 0 0; padding: 0; list-style: none; }
@@ -45,17 +45,16 @@
 .plan:has(.pick):hover { box-shadow: inset 0 0 0 1.5px var(--orange-on-dark); }
 .pick:focus-visible { outline: none; }
 .pick:focus-visible::after { outline: 2px solid var(--orange-on-dark); outline-offset: 2px; }
-/* The one-time plan wears the app's gold coin. */
+/* The one-time plan: an orange edge and the Founders stamp, inked on the card. */
 .founders {
   padding-right: clamp(92px, 8vw, 120px);
-  background: linear-gradient(160deg, #d9a44a26, #d9a44a0a);
-  box-shadow: inset 0 0 0 1px #d9a44a66;
+  background: linear-gradient(160deg, #ff5a1f1f, #ff5a1f08);
+  box-shadow: inset 0 0 0 1.5px #ff8a5799;
 }
-.coin { position: absolute; top: 50%; right: 16px; width: clamp(64px, 6vw, 88px); height: auto; translate: 0 -50%; rotate: 8deg; filter: drop-shadow(0 8px 14px #000a); }
+.stamp { position: absolute; top: 50%; right: 14px; width: clamp(70px, 6.4vw, 96px); height: auto; translate: 0 -50%; rotate: -12deg; color: var(--orange-on-dark); opacity: 0.9; }
 
 @media (min-width: 800px) {
-  .art { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; object-position: 100% 50%; }
-  .banner::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #0b0806e6 0%, #0b0806b3 38%, transparent 62%); }
+  .art { position: absolute; top: 50%; right: clamp(32px, 6vw, 110px); width: clamp(220px, 24vw, 340px); max-width: none; margin: 0; translate: 0 -50%; }
   .bannerCopy { z-index: 1; display: flex; flex-direction: column; justify-content: center; min-height: clamp(320px, 30vw, 440px); padding: clamp(28px, 4vw, 64px); }
   .plans { grid-template-columns: repeat(3, 1fr); }
 }

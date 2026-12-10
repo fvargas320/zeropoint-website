@@ -12,6 +12,7 @@ import { GetHero } from "@/components/sections/get/get-hero";
 import { marker } from "@/components/sections/get/marker";
 import { MatchInsights } from "@/components/sections/matches/match-insights";
 import { PrivacyCard } from "@/components/sections/privacy-card";
+import { ReviewWall } from "@/components/sections/reviews/review-wall";
 import { ProBreakdown } from "@/components/sections/pro/pro-breakdown";
 import { SalePill } from "@/components/sections/pro/sale-pill";
 import { ScreenRail } from "@/components/sections/screen-rail";
@@ -30,7 +31,7 @@ import { salePhase } from "@/content/site";
 import { foundersLive, matchesLive } from "@/lib/release";
 
 // Rhythm: cream and orange hero → cream features → dark Matches (the headline
-// feature) → the web app → the brand film → cream comparison → dark Pro → cream privacy → dark what's next → cream FAQ →
+// feature) → the web app → the brand film → cream comparison → dark Pro → cream privacy → dark what's next → cream reviews → cream FAQ →
 // orange download.
 // Re-check the App Store hourly so Matches go live with app 1.5.0.
 export const revalidate = 3600;
@@ -49,10 +50,10 @@ export default async function HomePage() {
       <main id="main" className={marker.variable}>
         <GetHero
           announcement={<SalePill phase={phase} lifetime={founders} fallback={<Announcement tag={live ? "New update" : "Next update"} text="Import your match results" href="#matches" />} />}
-          eyebrow="Built for every type of shooter"
+          eyebrow="The shooting log for iPhone and Android"
           title={<>The all-in-one<br />shooting log.</>}
           longTitle
-          lede="Every range day, logged: sessions, ammo, gear and your crew, in one app."
+          lede="Log a range day in seconds. Know your round count, the ammo you have left and what it all costs. Shoot matches? See where you lost points."
           screens={["home", "session", "inventory"]}
           tape="Oct 7 · Burbank · 25 yd"
           art={<TargetHero screens={["session"]} laptop={webSample} stats={heroStats} />}
@@ -70,6 +71,7 @@ export default async function HomePage() {
         <ProBreakdown matchScreen="uspsaMatch" lifetime={founders} phase={phase} placement="home-pro" swipe />
         <PrivacyCard />
         <WhatsNext swipe />
+        <ReviewWall />
         <FaqList items={faq} />
         <ClosingCta short after={<QrInstall campaign="home" />} />
       </main>

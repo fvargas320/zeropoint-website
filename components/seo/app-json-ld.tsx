@@ -52,3 +52,31 @@ export function FaqJsonLd({ items }: { items: Faq[] }) {
   };
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />;
 }
+
+/** schema.org Article plus its breadcrumb, for a guide. */
+export function GuideJsonLd({ path, title, description, updated, crumb }: { path: string; title: string; description: string; updated: string; crumb: string }) {
+  const url = `${site.url}${path}`;
+  const data = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        headline: title,
+        description,
+        url,
+        mainEntityOfPage: url,
+        dateModified: updated,
+        author: { "@type": "Organization", name: site.name, url: `${site.url}/` },
+        publisher: { "@id": `${site.url}/#organization` },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Guides", item: `${site.url}/guides` },
+          { "@type": "ListItem", position: 2, name: crumb, item: url },
+        ],
+      },
+    ],
+  };
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />;
+}

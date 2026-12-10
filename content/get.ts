@@ -61,7 +61,7 @@ export type GetVariant = {
   closingProp: ArtName;
 };
 
-const defaultLede = "Sessions, ammo, gear and your crew, in one app.";
+const defaultLede = "Know your round count, the ammo you have left and what every range day costs.";
 
 export const getDefault: GetVariant = {
   slug: "get", matches: /$^/, eyebrow: "Built for every type of shooter", h1: "Your range days, logged.", lede: defaultLede,

@@ -1,10 +1,8 @@
 "use client";
 
-import Image from "next/image";
-import coin from "@/assets/images/pro/founders-coin.webp";
-import blackFriday from "@/assets/images/pro/black-friday.webp";
 import { lifetimeSaleSaving, money, pricing, saleDates, saleShown, site, yearlyPerMonth, yearlySavingPct, type SalePhase } from "@/content/site";
 import { useSalePhase } from "@/lib/use-sale-phase";
+import { FoundersStamp } from "./founders-stamp";
 import styles from "./pro-plans.module.css";
 
 const salePrice = money(pricing.lifetimeSale.price);
@@ -28,7 +26,7 @@ export function ProPlans({ lifetime, phase: initial, short = false }: { lifetime
     <>
       {shown && (
         <div className={styles.banner} data-short={short || undefined} id="black-friday">
-          <Image src={blackFriday} alt="" sizes="(min-width: 800px) 90vw, 100vw" className={styles.art} />
+          <FoundersStamp className={styles.art} />
           <div className={styles.bannerCopy}>
             <p className={styles.when}>Black Friday · {saleDates.start} – {saleDates.end}</p>
             <h3 className={styles.bannerTitle}>Founders Lifetime, {lifetimeSaleSaving} off.</h3>
@@ -55,7 +53,7 @@ export function ProPlans({ lifetime, phase: initial, short = false }: { lifetime
         </li>
         {(lifetime || shown) && (
           <li className={`${styles.plan} ${styles.founders}`}>
-            <Image src={coin} alt="" sizes="88px" className={styles.coin} />
+            <FoundersStamp className={styles.stamp} />
             <h3 className={styles.name}>Founders Lifetime</h3>
             <p className={styles.price}>
               {onSale && <s>{money(pricing.lifetime)}</s>} <b>{onSale ? salePrice : money(pricing.lifetime)}</b> once

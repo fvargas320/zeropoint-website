@@ -17,7 +17,7 @@ export const uspsa = {
   deepLink: "zeropoint://sport/uspsa",
   title: "USPSA match log and classification tracker",
   description:
-    "ZeroPoint for USPSA shooters: share your results from PractiScore and see where you lost points, stage by stage. Track your projected class from your classifiers and your place between stages on match day. Free on iPhone and Android.",
+    "For USPSA shooters: share results from PractiScore and see where you lost points, stage by stage, plus your projected class. Free on iPhone and Android.",
   eyebrow: "For USPSA shooters",
   h1: "See exactly where you lost points.",
   lede: "Your match % tells you how you did. ZeroPoint tells you why, so you know what to practise before the next one.",
@@ -127,7 +127,13 @@ export function uspsaFaq(matchesLive: boolean, lifetime = false): Faq[] {
   return [
     {
       q: "Does it work with PractiScore results?",
-      a: `${matchesLive ? "Yes." : "Yes, in the next update."} Open your match results in PractiScore, tap Share and choose ZeroPoint. You can also add a .psc match file or a saved results page.`,
+      a: (
+        <>
+          {matchesLive ? "Yes." : "Yes, in the next update."} Open your match results in PractiScore, tap Share and choose
+          ZeroPoint. You can also add a .psc match file or a saved results page. Step by step:{" "}
+          <a href="/guides/practiscore-results-export">how to get your results out of PractiScore</a>.
+        </>
+      ),
     },
     {
       q: "Do I need to type in my scores?",
@@ -139,7 +145,12 @@ export function uspsaFaq(matchesLive: boolean, lifetime = false): Faq[] {
     },
     {
       q: "How does classification work?",
-      a: "Log your classifier runs, from practice or from a match. After four different classifiers, ZeroPoint projects your class in that division and shows how far you are from the next one. It’s a projection from your own runs, so your posted class is still the one that counts.",
+      a: (
+        <>
+          Log your classifier runs, from practice or from a match. After four different classifiers, ZeroPoint projects your class in that division and shows how far you are from the next one. It’s a projection from your own runs, so your posted class is still the one that counts. More in{" "}
+          <a href="/guides/uspsa-classification">how USPSA classification works</a>.
+        </>
+      ),
     },
     {
       q: "Is my data private?",

@@ -11,6 +11,7 @@ export const headerNav: Link[] = [
 /** Extra links only the mobile drawer shows. */
 export const drawerNav: Link[] = [
   { href: "/#privacy", label: "Privacy" },
+  { href: "/guides", label: "Guides" },
   { href: "/support", label: "Support" },
 ];
 
@@ -31,6 +32,7 @@ export const matchesNav: MenuLink[] = [
   { href: "/#matches", label: "Match analysis", note: "Import results, see where points went" },
   { href: "/uspsa", label: "USPSA", note: "See exactly where you lost points" },
   { href: "/idpa", label: "IDPA", note: "See where your seconds went" },
+  { href: "/guides", label: "Guides", note: "Hit factor, classification, IDPA scoring" },
 ];
 
 export const legalNav: Link[] = [
@@ -42,6 +44,7 @@ export const footerNav: Link[] = [
   { href: "https://app.zeropointlog.com", label: "Web app" },
   { href: "/uspsa", label: "USPSA" },
   { href: "/idpa", label: "IDPA" },
+  { href: "/guides", label: "Guides" },
   { href: "/support", label: "Support" },
   { href: "/privacy", label: "Privacy" },
   { href: "/terms", label: "Terms" },
