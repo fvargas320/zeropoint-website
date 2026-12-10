@@ -1,0 +1,58 @@
+{
+  "briefs": [
+    {
+      "index": 1,
+      "key": "range-notebook",
+      "prompt": "Production website decorative asset for ZeroPoint gun-range logging app. Photorealistic editorial product photography, softly lit with clean detailed textures, premium sports aesthetic, monochrome charcoal objects and subtle safety-orange accents. NO firearm, no hands, no people, no logo, no watermark. Entire object inside canvas with 12 percent clear margin, isolated true transparent alpha background, not checkerboard, no opaque backdrop, subtle natural contact shadow only. Three-quarter overhead view. One open cream paper spiral range notebook, rotated slightly clockwise, black cover underneath, black pencil alongside. On the right page neat readable handwritten heading RANGE DAY, simple small cost list: Lane $25, Ammo $45, Targets $5, Total $75. Left page minimal range notes with small circular paper-target doodle and date. Authentic understated handwriting, clear crisp paper, slightly worn corners. Only notebook and pencil, no extra objects. Wide composition."
+    },
+    {
+      "index": 2,
+      "key": "ear-protection",
+      "prompt": "Production website decorative asset for ZeroPoint gun-range logging app. Photorealistic editorial product photography, softly lit with clean detailed textures, premium sports aesthetic, monochrome charcoal objects and subtle safety-orange accents. NO firearm, no hands, no people, no logo, no watermark. Entire object inside canvas with 12 percent clear margin, isolated true transparent alpha background, not checkerboard, no opaque backdrop, subtle natural contact shadow only. Three-quarter overhead view. One pair of over-ear shooting range hearing-protection earmuffs with charcoal padded headband, folded ear cups, small orange seam. Elegant naturally angled pose. Only earmuffs. Realistic product scale, crisp silhouette."
+    },
+    {
+      "index": 3,
+      "key": "ammo-tray",
+      "prompt": "Production website decorative asset for ZeroPoint gun-range logging app. Photorealistic editorial product photography, softly lit with clean detailed textures, premium sports aesthetic, monochrome charcoal objects and subtle safety-orange accents. NO firearm, no hands, no people, no logo, no watermark. Entire object inside canvas with 12 percent clear margin, isolated true transparent alpha background, not checkerboard, no opaque backdrop, subtle natural contact shadow only. Three-quarter overhead view. A small charcoal ammunition storage tray with neatly organized brass range cartridges, with three loose cartridges beside it. Compact low arrangement. Brass highlights subdued gold, black plastic tray. Only tray and loose cartridges."
+    },
+    {
+      "index": 4,
+      "key": "range-care",
+      "prompt": "Production website decorative asset for ZeroPoint gun-range logging app. Photorealistic editorial product photography, softly lit with clean detailed textures, premium sports aesthetic, monochrome charcoal objects and subtle safety-orange accents. NO firearm, no hands, no people, no logo, no watermark. Entire object inside canvas with 12 percent clear margin, isolated true transparent alpha background, not checkerboard, no opaque backdrop, subtle natural contact shadow only. Three-quarter overhead view. A small unbranded charcoal maintenance oil bottle with orange cap, folded soft gray microfiber cloth, and one short cleaning brush arranged as a tidy compact kit. Bottle label tiny simple text CARE. No guns or gun parts. Natural photographic perspective."
+    }
+  ],
+  "jobs": [
+    {
+      "index": 1,
+      "job_id": "c828d88f-5431-49ca-9593-dedac76a858c",
+      "status": "completed",
+      "type": "image",
+      "model": "gpt_image_2_5",
+      "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3ItmG1prAHwRQJtg8Wd8ZbkJqmL/hf_20261013_174440_c828d88f-5431-49ca-9593-dedac76a858c.png"
+    },
+    {
+      "index": 2,
+      "job_id": "cca0f4f5-dbc5-430b-af6b-978f4c409798",
+      "status": "completed",
+      "type": "image",
+      "model": "gpt_image_2_5",
+      "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3ItmG1prAHwRQJtg8Wd8ZbkJqmL/hf_20261013_174440_cca0f4f5-dbc5-430b-af6b-978f4c409798.png"
+    },
+    {
+      "index": 3,
+      "job_id": "eb82ad04-a75e-45b0-ab2d-a09d6b4fe003",
+      "status": "completed",
+      "type": "image",
+      "model": "gpt_image_2_5",
+      "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3ItmG1prAHwRQJtg8Wd8ZbkJqmL/hf_20261013_174440_eb82ad04-a75e-45b0-ab2d-a09d6b4fe003.png"
+    },
+    {
+      "index": 4,
+      "job_id": "065a7870-d4e4-4084-be74-abd517d5ca75",
+      "status": "completed",
+      "type": "image",
+      "model": "gpt_image_2_5",
+      "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3ItmG1prAHwRQJtg8Wd8ZbkJqmL/hf_20261013_174440_065a7870-d4e4-4084-be74-abd517d5ca75.png"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "reference": "552f81f9-75d2-447e-96db-6221af52152f",
+  "jobs": [
+    {
+      "index": 1,
+      "job_id": "22095353-0512-47e2-84f8-2dc91a6bf616",
+      "status": "completed",
+      "type": "image",
+      "model": "gpt_image_2_5",
+      "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3ItmG1prAHwRQJtg8Wd8ZbkJqmL/hf_20261013_224022_22095353-0512-47e2-84f8-2dc91a6bf616.png"
+    },
+    {
+      "index": 2,
+      "job_id": "fe7384d4-c797-475c-af52-455e382f5fb0",
+      "status": "completed",
+      "type": "image",
+      "model": "gpt_image_2_5",
+      "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3ItmG1prAHwRQJtg8Wd8ZbkJqmL/hf_20261013_224021_fe7384d4-c797-475c-af52-455e382f5fb0.png"
+    },
+    {
+      "index": 3,
+      "job_id": "a4e6319f-71d3-4da0-a1de-c18653a8b434",
+      "status": "completed",
+      "type": "image",
+      "model": "gpt_image_2_5",
+      "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3ItmG1prAHwRQJtg8Wd8ZbkJqmL/hf_20261013_224022_a4e6319f-71d3-4da0-a1de-c18653a8b434.png"
+    }
+  ],
+  "variants": [
+    {
+      "index": 1,
+      "title": "Range ticket",
+      "prompt": "Composition A — RANGE TICKET: headline top-left; short copy and two equal-width store buttons immediately below. Bottom half is an asymmetrical editorial composition: phone angled subtly on right, a cream perforated paper range-log ticket on left with tiny heading RANGE DAY and simple 'Log. Learn. Repeat.' as decorative graphic, one thin diagonal orange band tying the two sides together. Small earmuffs bottom-left; notebook partially behind phone. Crisp negative space, no giant orange circle. Large phone readable without covering CTA."
+    },
+    {
+      "index": 2,
+      "title": "Target window",
+      "prompt": "Composition B — TARGET WINDOW: centered headline with logged in orange and short centered copy. Both store buttons in a strong horizontal pair. Beneath, upright centered large phone framed by a thin concentric target outline, circles cropped at the edges of the page, and a narrow orange horizontal strip behind lower phone. Only small earmuffs at lower left and notebook at lower right. Calm symmetric yet bold composition. Thin graphic rings must be static and purposeful; no orbit dots. Avoid the solid orange disk of reference. Keep all hero elements within one screen."
+    },
+    {
+      "index": 3,
+      "title": "Split editorial",
+      "prompt": "Composition C — SPLIT EDITORIAL: striking magazine-like mobile layout. Header at top. Huge two-line headline across width. Middle row: short support copy on left, single big angled iPhone on right extending down. A diagonal safety-orange paper panel runs behind the phone, not a circle. Small range notebook and earmuffs at the base merge with this panel. Bottom of hero: full-width off-white download shelf with App Store and Google Play side by side, then free-to-start text. All content including complete download buttons MUST fit inside this single first screen. Graphic and typography intertwined, intentional asymmetric negative space. No body content below hero."
+    }
+  ]
+}

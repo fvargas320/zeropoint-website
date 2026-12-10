@@ -1,0 +1,763 @@
+[
+  {
+    "name": "use_tool",
+    "arguments": {
+      "name": "create_project",
+      "arguments": {
+        "width": 520,
+        "height": 520,
+        "artboardName": "ZeroPoint Target"
+      }
+    }
+  },
+  {
+    "name": "use_tool",
+    "arguments": {
+      "name": "add_ellipse",
+      "arguments": {
+        "artboard": "ZeroPoint Target",
+        "name": "ring_0",
+        "x": 260,
+        "y": 260,
+        "width": 450,
+        "height": 450
+      }
+    }
+  },
+  {
+    "name": "use_tool",
+    "arguments": {
+      "name": "set_stroke",
+      "arguments": {
+        "shape": "ring_0",
+        "color": "#FFFF5100",
+        "thickness": 3
+      }
+    }
+  },
+  {
+    "name": "use_tool",
+    "arguments": {
+      "name": "add_ellipse",
+      "arguments": {
+        "artboard": "ZeroPoint Target",
+        "name": "ring_1",
+        "x": 260,
+        "y": 260,
+        "width": 300,
+        "height": 300
+      }
+    }
+  },
+  {
+    "name": "use_tool",
+    "arguments": {
+      "name": "set_stroke",
+      "arguments": {
+        "shape": "ring_1",
+        "color": "#FFFF5100",
+        "thickness": 3
+      }
+    }
+  },
+  {
+    "name": "use_tool",
+    "arguments": {
+      "name": "add_ellipse",
+      "arguments": {
+        "artboard": "ZeroPoint Target",
+        "name": "ring_2",
+        "x": 260,
+        "y": 260,
+        "width": 150,
+        "height": 150
+      }
+    }
+  },
+  {
+    "name": "use_tool",
+    "arguments": {
+      "name": "set_stroke",
+      "arguments": {
+        "shape": "ring_2",
+        "color": "#FFFF5100",
+        "thickness": 3
+      }
+    }
+  },
+  {
+    "name": "use_tool",
+    "arguments": {
+      "name": "add_ellipse",
+      "arguments": {
+        "artboard": "ZeroPoint Target",
+        "name": "center",
+        "x": 260,
+        "y": 260,
+        "width": 16,
+        "height": 16
+      }
+    }
+  },
+  {
+    "name": "use_tool",
+    "arguments": {
+      "name": "set_fill",
+      "arguments": {
+        "shape": "center",
+        "color": "#FFFF5100"
+      }
+    }
+  },
+  {
+    "name": "use_tool",
+    "arguments": {
+      "name": "add_ellipse",
+      "arguments": {
+        "artboard": "ZeroPoint Target",
+        "name": "orbit",
+        "x": 260,
+        "y": 35,
+        "width": 13,
+        "height": 13
+      }
+    }
+  },
+  {
+    "name": "use_tool",
+    "arguments": {
+      "name": "set_fill",
+      "arguments": {
+        "shape": "orbit",
+        "color": "#FFFF5100"
+      }
+    }
+  },
+  {
+    "name": "use_tool",
+    "arguments": {
+      "name": "create_animation",
+      "arguments": {
+        "artboard": "ZeroPoint Target",
+        "name": "Breathe",
+        "fps": 60,
+        "duration": 480,
+        "loop": 1
+      }
+    }
+  },
+  {
+    "name": "use_tool",
+    "arguments": {
+      "name": "add_keyframe",
+      "arguments": {
+        "animation": "Breathe",
+        "objectName": "ring_0",
+        "propertyName": "scaleX",
+        "keyframes": [
+          {
+            "frame": 0,
+            "value": 1,
+            "easing": "easeInOutSine"
+          },
+          {
+            "frame": 240,
+            "value": 1.035,
+            "easing": "easeInOutSine"
+          },
+          {
+            "frame": 480,
+            "value": 1
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "use_tool",
+    "arguments": {
+      "name": "add_keyframe",
+      "arguments": {
+        "animation": "Breathe",
+        "objectName": "ring_0",
+        "propertyName": "scaleY",
+        "keyframes": [
+          {
+            "frame": 0,
+            "value": 1,
+            "easing": "easeInOutSine"
+          },
+          {
+            "frame": 240,
+            "value": 1.035,
+            "easing": "easeInOutSine"
+          },
+          {
+            "frame": 480,
+            "value": 1
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "use_tool",
+    "arguments": {
+      "name": "add_keyframe",
+      "arguments": {
+        "animation": "Breathe",
+        "objectName": "ring_1",
+        "propertyName": "scaleX",
+        "keyframes": [
+          {
+            "frame": 0,
+            "value": 1,
+            "easing": "easeInOutSine"
+          },
+          {
+            "frame": 240,
+            "value": 1.053,
+            "easing": "easeInOutSine"
+          },
+          {
+            "frame": 480,
+            "value": 1
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "use_tool",
+    "arguments": {
+      "name": "add_keyframe",
+      "arguments": {
+        "animation": "Breathe",
+        "objectName": "ring_1",
+        "propertyName": "scaleY",
+        "keyframes": [
+          {
+            "frame": 0,
+            "value": 1,
+            "easing": "easeInOutSine"
+          },
+          {
+            "frame": 240,
+            "value": 1.053,
+            "easing": "easeInOutSine"
+          },
+          {
+            "frame": 480,
+            "value": 1
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "use_tool",
+    "arguments": {
+      "name": "add_keyframe",
+      "arguments": {
+        "animation": "Breathe",
+        "objectName": "ring_2",
+        "propertyName": "scaleX",
+        "keyframes": [
+          {
+            "frame": 0,
+            "value": 1,
+            "easing": "easeInOutSine"
+          },
+          {
+            "frame": 240,
+            "value": 1.071,
+            "easing": "easeInOutSine"
+          },
+          {
+            "frame": 480,
+            "value": 1
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "use_tool",
+    "arguments": {
+      "name": "add_keyframe",
+      "arguments": {
+        "animation": "Breathe",
+        "objectName": "ring_2",
+        "propertyName": "scaleY",
+        "keyframes": [
+          {
+            "frame": 0,
+            "value": 1,
+            "easing": "easeInOutSine"
+          },
+          {
+            "frame": 240,
+            "value": 1.071,
+            "easing": "easeInOutSine"
+          },
+          {
+            "frame": 480,
+            "value": 1
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "use_tool",
+    "arguments": {
+      "name": "add_keyframe",
+      "arguments": {
+        "animation": "Breathe",
+        "objectName": "orbit",
+        "propertyName": "x",
+        "keyframes": [
+          {
+            "frame": 0,
+            "value": 260.0
+          },
+          {
+            "frame": 10,
+            "value": 289.3683932495116
+          },
+          {
+            "frame": 20,
+            "value": 318.23428514806716
+          },
+          {
+            "frame": 30,
+            "value": 346.1037722821452
+          },
+          {
+            "frame": 40,
+            "value": 372.5
+          },
+          {
+            "frame": 50,
+            "value": 396.97132152696213
+          },
+          {
+            "frame": 60,
+            "value": 419.09902576697317
+          },
+          {
+            "frame": 70,
+            "value": 438.5045015655279
+          },
+          {
+            "frame": 80,
+            "value": 454.85571585149864
+          },
+          {
+            "frame": 90,
+            "value": 467.87289481503956
+          },
+          {
+            "frame": 100,
+            "value": 477.33331091504033
+          },
+          {
+            "frame": 110,
+            "value": 483.07509380910733
+          },
+          {
+            "frame": 120,
+            "value": 485.0
+          },
+          {
+            "frame": 130,
+            "value": 483.07509380910733
+          },
+          {
+            "frame": 140,
+            "value": 477.33331091504033
+          },
+          {
+            "frame": 150,
+            "value": 467.87289481503956
+          },
+          {
+            "frame": 160,
+            "value": 454.8557158514987
+          },
+          {
+            "frame": 170,
+            "value": 438.5045015655279
+          },
+          {
+            "frame": 180,
+            "value": 419.0990257669732
+          },
+          {
+            "frame": 190,
+            "value": 396.9713215269622
+          },
+          {
+            "frame": 200,
+            "value": 372.5
+          },
+          {
+            "frame": 210,
+            "value": 346.1037722821452
+          },
+          {
+            "frame": 220,
+            "value": 318.2342851480672
+          },
+          {
+            "frame": 230,
+            "value": 289.3683932495117
+          },
+          {
+            "frame": 240,
+            "value": 260.0
+          },
+          {
+            "frame": 250,
+            "value": 230.63160675048834
+          },
+          {
+            "frame": 260,
+            "value": 201.7657148519328
+          },
+          {
+            "frame": 270,
+            "value": 173.89622771785483
+          },
+          {
+            "frame": 280,
+            "value": 147.50000000000006
+          },
+          {
+            "frame": 290,
+            "value": 123.02867847303784
+          },
+          {
+            "frame": 300,
+            "value": 100.90097423302689
+          },
+          {
+            "frame": 310,
+            "value": 81.49549843447213
+          },
+          {
+            "frame": 320,
+            "value": 65.14428414850136
+          },
+          {
+            "frame": 330,
+            "value": 52.12710518496047
+          },
+          {
+            "frame": 340,
+            "value": 42.66668908495964
+          },
+          {
+            "frame": 350,
+            "value": 36.92490619089267
+          },
+          {
+            "frame": 360,
+            "value": 35.0
+          },
+          {
+            "frame": 370,
+            "value": 36.92490619089264
+          },
+          {
+            "frame": 380,
+            "value": 42.666689084959614
+          },
+          {
+            "frame": 390,
+            "value": 52.12710518496044
+          },
+          {
+            "frame": 400,
+            "value": 65.14428414850133
+          },
+          {
+            "frame": 410,
+            "value": 81.49549843447195
+          },
+          {
+            "frame": 420,
+            "value": 100.90097423302677
+          },
+          {
+            "frame": 430,
+            "value": 123.02867847303781
+          },
+          {
+            "frame": 440,
+            "value": 147.4999999999999
+          },
+          {
+            "frame": 450,
+            "value": 173.89622771785486
+          },
+          {
+            "frame": 460,
+            "value": 201.76571485193264
+          },
+          {
+            "frame": 470,
+            "value": 230.63160675048837
+          },
+          {
+            "frame": 480,
+            "value": 259.99999999999994
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "use_tool",
+    "arguments": {
+      "name": "add_keyframe",
+      "arguments": {
+        "animation": "Breathe",
+        "objectName": "orbit",
+        "propertyName": "y",
+        "keyframes": [
+          {
+            "frame": 0,
+            "value": 35.0
+          },
+          {
+            "frame": 10,
+            "value": 36.92490619089267
+          },
+          {
+            "frame": 20,
+            "value": 42.66668908495964
+          },
+          {
+            "frame": 30,
+            "value": 52.12710518496047
+          },
+          {
+            "frame": 40,
+            "value": 65.1442841485013
+          },
+          {
+            "frame": 50,
+            "value": 81.4954984344721
+          },
+          {
+            "frame": 60,
+            "value": 100.9009742330268
+          },
+          {
+            "frame": 70,
+            "value": 123.02867847303784
+          },
+          {
+            "frame": 80,
+            "value": 147.49999999999997
+          },
+          {
+            "frame": 90,
+            "value": 173.8962277178548
+          },
+          {
+            "frame": 100,
+            "value": 201.76571485193284
+          },
+          {
+            "frame": 110,
+            "value": 230.63160675048837
+          },
+          {
+            "frame": 120,
+            "value": 260.0
+          },
+          {
+            "frame": 130,
+            "value": 289.3683932495116
+          },
+          {
+            "frame": 140,
+            "value": 318.23428514806716
+          },
+          {
+            "frame": 150,
+            "value": 346.10377228214514
+          },
+          {
+            "frame": 160,
+            "value": 372.49999999999994
+          },
+          {
+            "frame": 170,
+            "value": 396.97132152696213
+          },
+          {
+            "frame": 180,
+            "value": 419.09902576697317
+          },
+          {
+            "frame": 190,
+            "value": 438.5045015655279
+          },
+          {
+            "frame": 200,
+            "value": 454.8557158514987
+          },
+          {
+            "frame": 210,
+            "value": 467.87289481503956
+          },
+          {
+            "frame": 220,
+            "value": 477.33331091504033
+          },
+          {
+            "frame": 230,
+            "value": 483.07509380910733
+          },
+          {
+            "frame": 240,
+            "value": 485.0
+          },
+          {
+            "frame": 250,
+            "value": 483.07509380910733
+          },
+          {
+            "frame": 260,
+            "value": 477.33331091504033
+          },
+          {
+            "frame": 270,
+            "value": 467.87289481503956
+          },
+          {
+            "frame": 280,
+            "value": 454.85571585149876
+          },
+          {
+            "frame": 290,
+            "value": 438.5045015655279
+          },
+          {
+            "frame": 300,
+            "value": 419.0990257669733
+          },
+          {
+            "frame": 310,
+            "value": 396.9713215269622
+          },
+          {
+            "frame": 320,
+            "value": 372.5000000000001
+          },
+          {
+            "frame": 330,
+            "value": 346.10377228214514
+          },
+          {
+            "frame": 340,
+            "value": 318.23428514806716
+          },
+          {
+            "frame": 350,
+            "value": 289.3683932495116
+          },
+          {
+            "frame": 360,
+            "value": 260.00000000000006
+          },
+          {
+            "frame": 370,
+            "value": 230.63160675048846
+          },
+          {
+            "frame": 380,
+            "value": 201.76571485193293
+          },
+          {
+            "frame": 390,
+            "value": 173.89622771785494
+          },
+          {
+            "frame": 400,
+            "value": 147.49999999999997
+          },
+          {
+            "frame": 410,
+            "value": 123.02867847303801
+          },
+          {
+            "frame": 420,
+            "value": 100.90097423302686
+          },
+          {
+            "frame": 430,
+            "value": 81.49549843447213
+          },
+          {
+            "frame": 440,
+            "value": 65.14428414850136
+          },
+          {
+            "frame": 450,
+            "value": 52.12710518496047
+          },
+          {
+            "frame": 460,
+            "value": 42.66668908495967
+          },
+          {
+            "frame": 470,
+            "value": 36.92490619089267
+          },
+          {
+            "frame": 480,
+            "value": 35.0
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "use_tool",
+    "arguments": {
+      "name": "export_riv",
+      "arguments": {
+        "path": "/Users/fernando/Desktop/2026LOCKIN/zeropoint-website/assets/animations/target.riv"
+      }
+    }
+  },
+  {
+    "name": "use_tool",
+    "arguments": {
+      "name": "validate_riv_runtime",
+      "arguments": {
+        "inputPath": "/Users/fernando/Desktop/2026LOCKIN/zeropoint-website/assets/animations/target.riv"
+      }
+    }
+  },
+  {
+    "name": "use_tool",
+    "arguments": {
+      "name": "preview_riv_gif",
+      "arguments": {
+        "inputPath": "/Users/fernando/Desktop/2026LOCKIN/zeropoint-website/assets/animations/target.riv",
+        "outputPath": "/Users/fernando/Desktop/2026LOCKIN/zeropoint-website/docs/design/desktop-motion/target-isolated.gif",
+        "animation": "Breathe",
+        "frames": 64,
+        "fps": 8,
+        "width": 400,
+        "height": 400,
+        "background": "#f7f7f2"
+      }
+    }
+  }
+]

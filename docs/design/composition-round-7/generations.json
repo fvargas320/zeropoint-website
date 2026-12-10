@@ -1,0 +1,47 @@
+{
+  "reference": "d4347cab-1f22-4b5d-b23c-307bb50cc8e8",
+  "status": "unapproved-expanded-flow",
+  "briefs": [
+    {
+      "index": 1,
+      "title": "01 — Arrive & log",
+      "prompt": "Use the reference image as the exact visual style anchor for an EXPANDED ZeroPoint recreational gun-range logging app desktop landing page. This image is ONE CONTIGUOUS THIRD of a much longer webpage, not a complete website. 1440px-wide desktop composition represented in 9:16 portrait canvas. Keep multi-column desktop geometry, reference condensed athletic black typography, safety-orange #ff5100, white and charcoal backgrounds, realistic small isolated range accessories, clean native UI snippets. Generous real website spacing, readable concise headings and body copy. Author sophisticated graphical transitions BETWEEN sections, bridging cutouts and diagonal color planes, not boxed feature cards, not giant photos. Phone appears ONLY in first panel hero. No repeating navigation or final CTA except where requested. Real app themes only: sessions, range/gear/ammo/notes, inventory, low-ammo alerts, cleaning reminders, calendar, drills/PBs, achievements. Screens are illustrative image slots, not fabricated proof. No fake testimonials, user counts, prices, shooting accuracy claims, lessons or weapon sales. Keep all key copy horizontal. Distinct chapter composition and scale. TOP THIRD. Begin with reference's header and hero with large realistic iPhone at right, exact headline Every range day, logged. left, and Download for iOS / Download for Android visible. Hero takes upper 45% of panel, with plenty of whitespace and small distant monochrome range background. Its bottom intersects a slanted orange band carrying small earmuffs, ammo tray and a flat session record; graphics overlap band edges. Below band expand into a spacious white chapter heading Every detail. One session. at upper left. Show a native illustrative session record across right half with range name, date, gear, ammo and note. Huge 150 ROUNDS LOGGED / EXAMPLE SESSION left, with thin annotation lines connecting to three short benefits Capture the range / Tag your gear / Keep your notes. No dense tables. At bottom, white narrows into a shallow diagonal revealing CHARCOAL; small orange chapter marker 02 / YOUR RANGE BAG. Last 8% of canvas plain charcoal with no text so middle panel can continue. No footer. Make this 3x more spacious than the reference fullpage."
+    },
+    {
+      "index": 2,
+      "title": "02 — Pack & prepare",
+      "prompt": "Use the reference image as the exact visual style anchor for an EXPANDED ZeroPoint recreational gun-range logging app desktop landing page. This image is ONE CONTIGUOUS THIRD of a much longer webpage, not a complete website. 1440px-wide desktop composition represented in 9:16 portrait canvas. Keep multi-column desktop geometry, reference condensed athletic black typography, safety-orange #ff5100, white and charcoal backgrounds, realistic small isolated range accessories, clean native UI snippets. Generous real website spacing, readable concise headings and body copy. Author sophisticated graphical transitions BETWEEN sections, bridging cutouts and diagonal color planes, not boxed feature cards, not giant photos. Phone appears ONLY in first panel hero. No repeating navigation or final CTA except where requested. Real app themes only: sessions, range/gear/ammo/notes, inventory, low-ammo alerts, cleaning reminders, calendar, drills/PBs, achievements. Screens are illustrative image slots, not fabricated proof. No fake testimonials, user counts, prices, shooting accuracy claims, lessons or weapon sales. Keep all key copy horizontal. Distinct chapter composition and scale. MIDDLE THIRD, not hero, no header, no phone, no footer. Top 8% plain charcoal, continues previous panel seam. Charcoal inventory chapter fills upper 50%: huge KNOW WHAT YOU HAVE. left, open native inventory rows on right with ammo quantity progress indicators and small gear label. Tiny realistic ammo tray cutout crosses baseline between columns, one small earmuff cutout partly behind chapter number 02. Three short benefits in generous whitespace: Guns & gear / Ammo on hand / Less guesswork. A large OFF-WHITE CIRCULAR TARGET ARC emerges from lower right edge of black chapter and becomes background of next light section, its orange thin rings continue through section boundary. Light section heading READY FOR NEXT TIME. left, a small clean reminder UI snippet near center and a maintenance note at right, with small bottle/cloth cutout near edge, not giant product photo. Two readable callouts Low-ammo alerts and Cleaning reminders. Type sits in quiet areas, arc behind graphics not text. Bottom 10% resolves into a completely WHITE horizontal seam with a single thin orange line that exits center. No footer. Same scale as top panel: two generously spaced features, not tiny fullpage."
+    },
+    {
+      "index": 3,
+      "title": "03 — Return & download",
+      "prompt": "Use the reference image as the exact visual style anchor for an EXPANDED ZeroPoint recreational gun-range logging app desktop landing page. This image is ONE CONTIGUOUS THIRD of a much longer webpage, not a complete website. 1440px-wide desktop composition represented in 9:16 portrait canvas. Keep multi-column desktop geometry, reference condensed athletic black typography, safety-orange #ff5100, white and charcoal backgrounds, realistic small isolated range accessories, clean native UI snippets. Generous real website spacing, readable concise headings and body copy. Author sophisticated graphical transitions BETWEEN sections, bridging cutouts and diagonal color planes, not boxed feature cards, not giant photos. Phone appears ONLY in first panel hero. No repeating navigation or final CTA except where requested. Real app themes only: sessions, range/gear/ammo/notes, inventory, low-ammo alerts, cleaning reminders, calendar, drills/PBs, achievements. Screens are illustrative image slots, not fabricated proof. No fake testimonials, user counts, prices, shooting accuracy claims, lessons or weapon sales. Keep all key copy horizontal. Distinct chapter composition and scale. BOTTOM THIRD no header no hero no phone. Top 6% plain white with fine orange line entering center. Upper 38% wide white progress chapter heading SEE YOUR RANGE DAYS ADD UP. at left. A huge OPEN calendar week with orange highlighted dates spans page; small drill personal-best snippet overlaps at right, minimal example values clearly labeled. Short feature captions Calendar history / Drill personal bests. Next 24% a slanted charcoal chapter entered via orange diagonal edge: giant MAKE IT YOURS typography white/orange and 3 small illustrated achievement emblems embedded between letters with restrained streak caption. Graphics integrated into lettering and edges. Next 22% white compact FAQ with three elegant open rows, readable questions: Available on iOS and Android? / What can I track? / Where can I get help? No invented prices or privacy claims; leave rows collapsed with plus indicators. Final 16% white closing LET THE NEXT ONE COUNT. both Download for iOS and Download for Android buttons, large orange outlined reticle cropped at right, small footer ZeroPoint / Privacy / Terms / Support. Do not shrink everything: large headings, concise supporting text and varied spacing. Exact same typography, materials and graphic language as reference."
+    }
+  ],
+  "jobs": [
+    {
+      "index": 1,
+      "job_id": "24cb772b-ca66-42ad-af51-bf1eb8a71dd4",
+      "status": "completed",
+      "type": "image",
+      "model": "gpt_image_2_5",
+      "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3ItmG1prAHwRQJtg8Wd8ZbkJqmL/hf_20261013_173801_24cb772b-ca66-42ad-af51-bf1eb8a71dd4.png"
+    },
+    {
+      "index": 2,
+      "job_id": "331c6e62-3bc9-4a81-9f94-71acf988d296",
+      "status": "completed",
+      "type": "image",
+      "model": "gpt_image_2_5",
+      "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3ItmG1prAHwRQJtg8Wd8ZbkJqmL/hf_20261013_173801_331c6e62-3bc9-4a81-9f94-71acf988d296.png"
+    },
+    {
+      "index": 3,
+      "job_id": "8a867c5d-cd70-4e8a-9d5c-521b0a86ff40",
+      "status": "completed",
+      "type": "image",
+      "model": "gpt_image_2_5",
+      "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3ItmG1prAHwRQJtg8Wd8ZbkJqmL/hf_20261013_173802_8a867c5d-cd70-4e8a-9d5c-521b0a86ff40.png"
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "jobs": [
+    {
+      "index": 1,
+      "job_id": "12b0e60c-5bf2-438a-bc1a-541355390a7f",
+      "status": "completed",
+      "type": "image",
+      "model": "gpt_image_2_5",
+      "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3ItmG1prAHwRQJtg8Wd8ZbkJqmL/hf_20261013_230904_12b0e60c-5bf2-438a-bc1a-541355390a7f.png"
+    },
+    {
+      "index": 2,
+      "job_id": "bfb5c5ac-3702-4b67-adae-6ce4bb30a455",
+      "status": "completed",
+      "type": "image",
+      "model": "gpt_image_2_5",
+      "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3ItmG1prAHwRQJtg8Wd8ZbkJqmL/hf_20261013_230905_bfb5c5ac-3702-4b67-adae-6ce4bb30a455.png"
+    },
+    {
+      "index": 3,
+      "job_id": "0a25a17b-45ec-481c-880d-0594f2249ad0",
+      "status": "completed",
+      "type": "image",
+      "model": "gpt_image_2_5",
+      "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3ItmG1prAHwRQJtg8Wd8ZbkJqmL/hf_20261013_230905_0a25a17b-45ec-481c-880d-0594f2249ad0.png"
+    },
+    {
+      "index": 4,
+      "job_id": "21f6b2e8-8e11-4ead-8a95-07e2e9173e3d",
+      "status": "completed",
+      "type": "image",
+      "model": "gpt_image_2_5",
+      "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3ItmG1prAHwRQJtg8Wd8ZbkJqmL/hf_20261013_230905_21f6b2e8-8e11-4ead-8a95-07e2e9173e3d.png"
+    }
+  ],
+  "briefs": [
+    {
+      "index": 1,
+      "title": "A · Sessions & gear",
+      "prompt": "DIRECTION A: EDITORIAL CHAPTERS. Upper section on paper: headline 'Every round. Remembered.' Sentence 'Save your rounds, costs, gear, and notes in one session.' Large dark session summary panel with 150 rounds, North Range, Oct 6, and 9mm, labelled EXAMPLE SESSION small. Narrow left orange vertical rule with small 01. Small edge of paper range notebook tucked behind screenshot, no overlap on text. Transition into deep ink black lower section with an orange narrow diagonal seam. Lower heading in cream 'Pack with a plan.' Sentence 'Know your ammo. Get low-stock and cleaning reminders.' Dominant wide dark ammo inventory panel with 9mm stock and low-stock badge, tiny separate visible maintenance reminder beneath. One small transparent ammo tray in margin. Both screens visually show what the features do."
+    },
+    {
+      "index": 2,
+      "title": "A · Progress & crews",
+      "prompt": "DIRECTION A CONTINUATION: EDITORIAL CHAPTERS. Upper paper section heading 'See your days add up.' Sentence 'Track your range history, personal bests, and weekly streaks.' A compact horizontal week calendar with orange logged days and an attached four-week streak marker, one small example PB entry, labelled EXAMPLE PROGRESS. Keep it clear, realistic illustrative UI. Transition with narrow orange stripe and subtle static target motif in corner into pale warm gray lower section: heading 'Make the next plan.' Sentence 'Add friends, create a crew, and schedule your next range day.' Large illustrated crew event card showing The Saturday Regulars, OCT 24, North Range, 10:00 AM, 3 going, 1 maybe, small avatar initials. Label EXAMPLE CREW EVENT. All content visible, minimal decoration, readable spacing."
+    },
+    {
+      "index": 3,
+      "title": "B · Sessions & gear",
+      "prompt": "DIRECTION B: CONNECTED LOGBOOK. Whole canvas warm paper with very subtle ruled notebook line details in margins. Two open editorial feature stories connected by a thin orange vertical line running along left edge with chapter numbers. Upper heading 'Every round. Remembered.' Sentence 'Save your rounds, costs, gear, and notes in one session.' Wide dark session summary panel, with a bold orange 150 rounds statistic breaking slightly outside its left edge, visually connected and accessible not chaotic. Lower heading 'Pack with a plan.' Sentence 'Know your ammo. Get low-stock and cleaning reminders.' Two offset small dark panels: ammo stock inventory plus cleaning reminder, occupying a single coherent wide composition. Transparent small earmuffs at outer right border only. No big backdrop blocks, no unnecessary badges. Notes and screenshots carry the composition, no hero."
+    },
+    {
+      "index": 4,
+      "title": "B · Progress & crews",
+      "prompt": "DIRECTION B CONTINUATION: CONNECTED LOGBOOK. Warm paper with very subtle ruled notebook margins and thin vertical orange line left, chapter numbers03 and04. Upper heading 'See your days add up.' Sentence 'Track your range history, personal bests, and weekly streaks.' Open calendar composition: orange marked range days, four-week streak, small example personal best written on an attached cream paper note. Lower heading 'Make the next plan.' Sentence 'Add friends, create a crew, and schedule your next range day.' One wide dark crew card with avatar initials and event info: The Saturday Regulars, OCT24, North Range, 10:00AM, 3going,1maybe. A small cream date ticket overlaps the card margin, not important text. Small labels EXAMPLE PROGRESS and EXAMPLE CREW EVENT. Clear vertical flow and one meaningful visual per section."
+    }
+  ]
+}

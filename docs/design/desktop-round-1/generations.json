@@ -1,0 +1,32 @@
+[
+  {
+    "title": "A — Product constellation",
+    "job_id": "9091eabe-22aa-44f2-b9c6-f7b0a31abc89",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3ItmG1prAHwRQJtg8Wd8ZbkJqmL/hf_20261013_030050_9091eabe-22aa-44f2-b9c6-f7b0a31abc89.png",
+    "prompt": "Create a polished desktop website design mockup, 1440x810 composition, for ZeroPoint, a range-day logging mobile app. This is a website design exploration, not an app screen redesign. Black/charcoal and warm orange brand, strong modern sans-serif typography, refined spacious layout. Real webpage header: ZeroPoint mark at left, Features / How it works / Download at right. Exact hero headline: 'Every range day, logged.' Supporting copy: 'Log sessions. Track your gear. See your progress.' TWO clearly visible buttons 'Download for iOS' and 'Download for Android'; small line 'Free to start · Pro optional'. Show believable but clearly illustrative mobile screen panels for session records, ammo inventory and a monthly calendar; no personal names, no fake reviews, no invented AI targeting, no promises of live lessons. All composition should be feasible in HTML with independently replaceable screenshot rectangles. Sharp readable headline, tasteful art direction, screenshots are the product. Design ONE coherent website view, no variant labels or external mockup frames. Direction A: dark product launch composition. Headline and downloads in clean left 40 percent. Right 60 percent is a sophisticated cluster of THREE portrait screenshots: large upright central dashboard, smaller calendar offset behind left and inventory behind right with restrained rotation. Fine concentric target linework behind screens, orange ambient edge lighting, absolutely no neon cyberpunk or gratuitous lens flare. Bottom of viewport introduces three small feature captions in a crisp horizontal strip. Expensive editorial product photography feeling, generous negative space; controlled layers, not random floating dashboard cards.",
+    "model": "gpt_image_2_5",
+    "variant": "flare",
+    "quality": "low",
+    "approval": "unselected"
+  },
+  {
+    "title": "B — Interactive field guide",
+    "job_id": "dd89dd19-fe4b-4f21-8b9a-cbeb5a1b6021",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3ItmG1prAHwRQJtg8Wd8ZbkJqmL/hf_20261013_030050_dd89dd19-fe4b-4f21-8b9a-cbeb5a1b6021.png",
+    "prompt": "Create a polished desktop website design mockup, 1440x810 composition, for ZeroPoint, a range-day logging mobile app. This is a website design exploration, not an app screen redesign. Black/charcoal and warm orange brand, strong modern sans-serif typography, refined spacious layout. Real webpage header: ZeroPoint mark at left, Features / How it works / Download at right. Exact hero headline: 'Every range day, logged.' Supporting copy: 'Log sessions. Track your gear. See your progress.' TWO clearly visible buttons 'Download for iOS' and 'Download for Android'; small line 'Free to start · Pro optional'. Show believable but clearly illustrative mobile screen panels for session records, ammo inventory and a monthly calendar; no personal names, no fake reviews, no invented AI targeting, no promises of live lessons. All composition should be feasible in HTML with independently replaceable screenshot rectangles. Sharp readable headline, tasteful art direction, screenshots are the product. Design ONE coherent website view, no variant labels or external mockup frames. Direction B: materially distinct from a collage. Structured ultra-clean charcoal editorial website with big left headline and downloads, a horizontal navigation row of 'Sessions' 'Inventory' 'Calendar' below. Right half contains ONE large straight-on phone screenshot on a quiet dark studio stage, with a short feature annotation aligned beside it and a hairline leader. Lower third begins a full-width three-column feature story with large typography and tiny preview thumbnails. Strong asymmetric grid, warm off-white text, orange used sparingly for active selection and one download button. Product clarity and navigable feature tour, premium utility. No photography backdrop, no gradients across cards.",
+    "model": "gpt_image_2_5",
+    "variant": "flare",
+    "quality": "low",
+    "approval": "unselected"
+  },
+  {
+    "title": "C — The range journal",
+    "job_id": "04cd2a09-6d14-4f85-b1f1-bbb5303d4bcc",
+    "url": "https://d8j0ntlcm91z4.cloudfront.net/user_3ItmG1prAHwRQJtg8Wd8ZbkJqmL/hf_20261013_030050_04cd2a09-6d14-4f85-b1f1-bbb5303d4bcc.png",
+    "prompt": "Create a polished desktop website design mockup, 1440x810 composition, for ZeroPoint, a range-day logging mobile app. This is a website design exploration, not an app screen redesign. Black/charcoal and warm orange brand, strong modern sans-serif typography, refined spacious layout. Real webpage header: ZeroPoint mark at left, Features / How it works / Download at right. Exact hero headline: 'Every range day, logged.' Supporting copy: 'Log sessions. Track your gear. See your progress.' TWO clearly visible buttons 'Download for iOS' and 'Download for Android'; small line 'Free to start · Pro optional'. Show believable but clearly illustrative mobile screen panels for session records, ammo inventory and a monthly calendar; no personal names, no fake reviews, no invented AI targeting, no promises of live lessons. All composition should be feasible in HTML with independently replaceable screenshot rectangles. Sharp readable headline, tasteful art direction, screenshots are the product. Design ONE coherent website view, no variant labels or external mockup frames. Direction C: distinctive magazine-like web art direction with warm ivory paper main background, ink-black huge typography and orange highlights; dark app screenshot panels contrast with paper. Compact header, left side oversized headline with small edition-style range-log label and both download buttons. Right side art-directed flatlay on dark textured range-bench material: one upright portrait app screenshot, a cropped calendar screenshot and a session screenshot arranged as tidy editorial artifacts, with a subtle printed target ring behind the composition. Bottom begins a charcoal feature band reading 'Your sessions. Your gear. Your progress.' Paper texture must be subtle and mature; no torn paper, no tactical military badges, no shop/buy-guns framing. The app and downloads remain unmistakably the focus.",
+    "model": "gpt_image_2_5",
+    "variant": "flare",
+    "quality": "low",
+    "approval": "unselected"
+  }
+]

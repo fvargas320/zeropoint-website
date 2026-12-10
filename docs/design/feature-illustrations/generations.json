@@ -1,0 +1,46 @@
+[
+  {
+    "index": 1,
+    "key": "session-story",
+    "alt": "Range logbook with a completed session ticket, pencil, and paper target",
+    "prompt": "Feature: remembering a range session. An open ivory paper logbook with broad simple orange checkmarks and sparse dark handwritten lines, a crisp cream perforated ticket resting across the edge with ONLY large typography '150' and small 'ROUNDS', a charcoal pencil, and one partially visible circular paper target. The ticket is the focal point; notebook visually supports it. Authentic paper and binding detail. No monetary values, no other legible text.",
+    "job_id": "bbd8227d-451f-479f-a063-e89d50f01d91",
+    "status": "completed",
+    "type": "image",
+    "model": "gpt_image_2_5",
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3ItmG1prAHwRQJtg8Wd8ZbkJqmL/hf_20261014_010151_bbd8227d-451f-479f-a063-e89d50f01d91.png"
+  },
+  {
+    "index": 2,
+    "key": "gear-story",
+    "alt": "Organized range bag essentials with hearing protection, ammo tray, and maintenance checklist",
+    "prompt": "Feature: organized gear, ammo inventory and maintenance reminders. Charcoal range hearing-protection earmuffs, one compact black tray of neatly organized brass cartridges, and a small ivory paper checklist tag with three orange checkmarks and simple dark lines, small orange bell emblem embossed on the tag. Gear clustered in one elegant composition, balanced black, cream and orange. No text or numbers.",
+    "job_id": "580cf0dd-44aa-4032-8e69-298b41271c8d",
+    "status": "completed",
+    "type": "image",
+    "model": "gpt_image_2_5",
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3ItmG1prAHwRQJtg8Wd8ZbkJqmL/hf_20261014_010151_580cf0dd-44aa-4032-8e69-298b41271c8d.png"
+  },
+  {
+    "index": 3,
+    "key": "progress-story",
+    "alt": "Calendar with highlighted range days and a four-week milestone ribbon",
+    "prompt": "Feature: consistency and progress. One small ivory paper calendar sheet with a clear 7-column abstract grid, exactly four highlighted orange circles across separate rows, no printed numbers needed. A folded tactile safety-orange award ribbon in foreground with a cream medallion marked large '4', and a cream note with a simple upward ink trend line. Restrained optimistic composition; avoid trophy/gold/coins, avoid fire/flames, no extra text.",
+    "job_id": "60411023-d44a-4933-8ab0-3b126006a931",
+    "status": "completed",
+    "type": "image",
+    "model": "gpt_image_2_5",
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3ItmG1prAHwRQJtg8Wd8ZbkJqmL/hf_20261014_010151_60411023-d44a-4933-8ab0-3b126006a931.png"
+  },
+  {
+    "index": 4,
+    "key": "crew-story",
+    "alt": "Range-day invitation with four connected crew tokens and a calendar date",
+    "prompt": "Feature: friends organizing a range day. A cream thick-paper invitation with large typography 'RANGE DAY', a separate small desk-calendar page showing large '24' with a safety-orange header, four round physical paper avatar tokens represented by simple embossed abstract head-and-shoulder symbols in charcoal/cream/orange/sage linked by a short curved orange cord, a tiny orange checkmark RSVP tag. Elegant overlapping objects with breathable spacing. No names, no other text, no phone, no large UI tile.",
+    "job_id": "3bfee185-95c2-4d4a-a21a-7d7144d46cf3",
+    "status": "completed",
+    "type": "image",
+    "model": "gpt_image_2_5",
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3ItmG1prAHwRQJtg8Wd8ZbkJqmL/hf_20261014_010150_3bfee185-95c2-4d4a-a21a-7d7144d46cf3.png"
+  }
+]

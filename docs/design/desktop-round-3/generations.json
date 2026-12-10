@@ -1,0 +1,41 @@
+[
+  {
+    "index": 1,
+    "job_id": "9b7d7d6c-45d5-4713-9df5-0a4709a3428f",
+    "status": "completed",
+    "type": "image",
+    "model": "gpt_image_2_5",
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3ItmG1prAHwRQJtg8Wd8ZbkJqmL/hf_20261013_032030_9b7d7d6c-45d5-4713-9df5-0a4709a3428f.png",
+    "title": "B1 — Editorial rhythm",
+    "prompt": "Design a sophisticated actual DESKTOP WEBSITE below-the-fold for ZeroPoint range log app. Output is a long desktop screenshot 1440px wide x1920px tall, aspect 3:4, NOT mobile UI. Charcoal #11120f, warm white text and restrained burnt orange accents. HTML-first web design: a deliberate 12-column grid, native typography, readable paragraphs, inline feature navigation, fine rules, lists and interactive content. About 80 percent is typography, whitespace and structured website content. Graphics are SMALL alpha-cutout style accents sitting directly on the SAME background color as the website: no boxes behind objects, no full-bleed photos, no large art panels. No phones, no tablets, no laptops, no floating screens, no device mockups, no glossy app-launch render, no feature-card grid, no giant targets. Maximum two small flat frameless app UI crops, integrated inside text sections as supporting details. Emulate a carefully art-directed independent outdoor journal website with product utility. Four real website sections: 'Leave the range. Keep the details.' with short session logging copy; 'Know what is in your range bag.' with a tidy firearm/ammo/maintenance tab selector and native table; 'A record worth coming back to.' with a small month activity strip; final 'Bring your next range day into focus.' and two simple iOS and Android buttons. No fabricated ratings, customer totals, pricing, AI scoring, ballistic claims or courses. Use graphic cutouts as punctuation: a tiny angled corner of cream target paper interrupting a section rule; a modest black hearing-protection cutout tucked into an outer margin; a few small brass cartridge silhouettes aligned to a column edge, under 12 percent of total image area. Text must remain clear. These are layered objects as if transparent PNGs, not photos with visible rectangular backgrounds. LAYOUT: Oversized warm-white section headline spans 8 columns, compact paragraph below left, a tiny target paper corner at the far right edge. Next section is an offset native inventory table extending from center to right, left title and tabs, no enclosing rounded card; a small isolated earmuff cutout peeks over the section divider. Third section uses typography at left and a single slim calendar row at right, lower supporting text and a small frameless session note crop. Orange is only for active tabs and key phrases. Use varied alignment and plenty of open space. Thin subtle registration marks and tiny section numbers support the grid, not military HUD. Final CTA is small and elegant in a horizontal footer row. Layout richness comes from text and alignment, not image size.",
+    "approval": "unselected",
+    "variant": "flare",
+    "quality": "low"
+  },
+  {
+    "index": 2,
+    "job_id": "e91182ca-71b4-4342-a216-f6947354c143",
+    "status": "completed",
+    "type": "image",
+    "model": "gpt_image_2_5",
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3ItmG1prAHwRQJtg8Wd8ZbkJqmL/hf_20261013_032030_e91182ca-71b4-4342-a216-f6947354c143.png",
+    "title": "B2 — The working log",
+    "prompt": "Design a sophisticated actual DESKTOP WEBSITE below-the-fold for ZeroPoint range log app. Output is a long desktop screenshot 1440px wide x1920px tall, aspect 3:4, NOT mobile UI. Charcoal #11120f, warm white text and restrained burnt orange accents. HTML-first web design: a deliberate 12-column grid, native typography, readable paragraphs, inline feature navigation, fine rules, lists and interactive content. About 80 percent is typography, whitespace and structured website content. Graphics are SMALL alpha-cutout style accents sitting directly on the SAME background color as the website: no boxes behind objects, no full-bleed photos, no large art panels. No phones, no tablets, no laptops, no floating screens, no device mockups, no glossy app-launch render, no feature-card grid, no giant targets. Maximum two small flat frameless app UI crops, integrated inside text sections as supporting details. Emulate a carefully art-directed independent outdoor journal website with product utility. Four real website sections: 'Leave the range. Keep the details.' with short session logging copy; 'Know what is in your range bag.' with a tidy firearm/ammo/maintenance tab selector and native table; 'A record worth coming back to.' with a small month activity strip; final 'Bring your next range day into focus.' and two simple iOS and Android buttons. No fabricated ratings, customer totals, pricing, AI scoring, ballistic claims or courses. Use graphic cutouts as punctuation: a tiny angled corner of cream target paper interrupting a section rule; a modest black hearing-protection cutout tucked into an outer margin; a few small brass cartridge silhouettes aligned to a column edge, under 12 percent of total image area. Text must remain clear. These are layered objects as if transparent PNGs, not photos with visible rectangular backgrounds. LAYOUT: more compact and functional web editorial design: left sticky-style vertical navigation list 'The session / Your gear / Your history', active item highlighted orange, main content right arranged as spacious chapters. First chapter has serif-free huge title and a thin-line native session record with Date / Range / Rounds and one paragraph. A small cropped transparent target-paper edge straddles outer top-right margin. Second chapter is a carefully designed table with 3 inventory rows, text-first with one small technical line illustration at the outer margin. Third chapter is 7 orange-neutral calendar date discs alongside copy and an optional small flat UI detail. Add a slim full-width orange-tinted text band 'Pack. Log. Review. Repeat.' Final CTA two buttons. All looks like a working responsive website, no flashy dashboard cards, no screenshot wallpaper.",
+    "approval": "unselected",
+    "variant": "flare",
+    "quality": "low"
+  },
+  {
+    "index": 3,
+    "job_id": "3048f35c-d08e-4fba-9c2d-957ff2cce57c",
+    "status": "completed",
+    "type": "image",
+    "model": "gpt_image_2_5",
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3ItmG1prAHwRQJtg8Wd8ZbkJqmL/hf_20261013_032030_3048f35c-d08e-4fba-9c2d-957ff2cce57c.png",
+    "title": "Transparent target-paper accent",
+    "prompt": "Create one isolated photorealistic small design accent for a charcoal website: a cropped irregular triangular corner of cream paper shooting target, slight fold and a few cropped thin black concentric printed arcs. Refined printed-paper texture, subtle realistic edge, no bullet holes, no words, no numbers, no surrounding scene, no hands, no tabletop, no shadow rectangle, no frame. Entire outside area fully transparent alpha, not checkerboard. Object occupies central 65% with ample transparent margin. Intended to render as a SMALL 160px corner accent tucked over a website section divider, not a hero image. Shape should feel quietly tactile, minimal, not dramatic distressed/grunge.",
+    "approval": "unselected",
+    "variant": "flare",
+    "quality": "low"
+  }
+]

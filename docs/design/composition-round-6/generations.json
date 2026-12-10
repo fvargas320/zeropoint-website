@@ -1,0 +1,71 @@
+{
+  "selectedReference": {
+    "title": "05 — Selected baseline",
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3ItmG1prAHwRQJtg8Wd8ZbkJqmL/hf_20261013_034816_d4347cab-1f22-4b5d-b23c-307bb50cc8e8.png",
+    "job_id": "d4347cab-1f22-4b5d-b23c-307bb50cc8e8"
+  },
+  "status": "baseline-selected-refinements-unapproved",
+  "preserve": [
+    "hero iPhone",
+    "palette",
+    "typography",
+    "cutout art",
+    "navigation"
+  ],
+  "briefs": [
+    {
+      "index": 1,
+      "title": "5A — Folded range day",
+      "prompt": "Edit the supplied selected ZeroPoint website concept, creating a full desktop landing page 9:16 long screenshot. Preserve its white/black/safety-orange palette, condensed athletic typography, realistic small cutout range accessories, crisp website navigation, and top hero with the SAME large realistic iPhone at right, headline Every range day, logged. at left and both iOS/Android downloads immediately visible. Preserve the reference's graphic sport identity; this is composition exploration WITHIN that design, not a rebrand. Keep header and hero close to reference. Change BELOW-HERO composition as described. Entire full desktop website header to footer, multi-column, generous legible space, strong designed transitions, no repeated phones below hero, no giant photo panels or endless identical cards. Illustrative app UI fragments must be flat replaceable rectangular image slots; surrounding headings and graphics separate. Actual app themes: session logging, ammo inventory, calendar history, drill personal bests, achievement emblems. No fabricated testimonials, AI accuracy claims or sales. All statistics labeled example session. Keep concise native website copy. Turn the reference orange diagonal into a continuous folded orange strip: first fold carries small earmuff/ammo cutouts and a session snippet, second thin diagonal crosses behind the next WHITE example-session chapter, ending at a BLACK inventory chapter. This connects three sections physically. Put giant 150 left and a spacious calendar week right in white section. Black chapter has narrow native inventory rows left and a small cutout target right crossing its edge into the white achievements footer. Orange MAKE IT YOURS lower down, few small emblems between words, clean closing downloads. Folded-strip motion is architectural and restrained, never a thick squiggle. Distinct asymmetrical heights and whitespace."
+    },
+    {
+      "index": 2,
+      "title": "5B — Through the target",
+      "prompt": "Edit the supplied selected ZeroPoint website concept, creating a full desktop landing page 9:16 long screenshot. Preserve its white/black/safety-orange palette, condensed athletic typography, realistic small cutout range accessories, crisp website navigation, and top hero with the SAME large realistic iPhone at right, headline Every range day, logged. at left and both iOS/Android downloads immediately visible. Preserve the reference's graphic sport identity; this is composition exploration WITHIN that design, not a rebrand. Keep header and hero close to reference. Change BELOW-HERO composition as described. Entire full desktop website header to footer, multi-column, generous legible space, strong designed transitions, no repeated phones below hero, no giant photo panels or endless identical cards. Illustrative app UI fragments must be flat replaceable rectangular image slots; surrounding headings and graphics separate. Actual app themes: session logging, ammo inventory, calendar history, drill personal bests, achievement emblems. No fabricated testimonials, AI accuracy claims or sales. All statistics labeled example session. Keep concise native website copy. Keep the orange diagonal transition directly under the reference hero. Below it use a HUGE partial target CIRCLE as the spatial organizing device: a large white circular cutout straddles the boundary between orange and black, with an example-session 150 and tiny note INSIDE at left; its right outside edge meets an open calendar timeline. Next black chapter wraps inventory typography and drill result around the lower arc, little small range graphics bridge circle and page edge. Then white MAKE IT YOURS zone with orange reticle quarter-circle echoed behind small achievement emblems. Large forms are background architecture not a giant standalone illustration. Text always on readable calm space. Footer matches reference."
+    },
+    {
+      "index": 3,
+      "title": "5C — The session unfolds",
+      "prompt": "Edit the supplied selected ZeroPoint website concept, creating a full desktop landing page 9:16 long screenshot. Preserve its white/black/safety-orange palette, condensed athletic typography, realistic small cutout range accessories, crisp website navigation, and top hero with the SAME large realistic iPhone at right, headline Every range day, logged. at left and both iOS/Android downloads immediately visible. Preserve the reference's graphic sport identity; this is composition exploration WITHIN that design, not a rebrand. Keep header and hero close to reference. Change BELOW-HERO composition as described. Entire full desktop website header to footer, multi-column, generous legible space, strong designed transitions, no repeated phones below hero, no giant photo panels or endless identical cards. Illustrative app UI fragments must be flat replaceable rectangular image slots; surrounding headings and graphics separate. Actual app themes: session logging, ammo inventory, calendar history, drill personal bests, achievement emblems. No fabricated testimonials, AI accuracy claims or sales. All statistics labeled example session. Keep concise native website copy. Keep reference hero and diagonal orange accessory strip. Below it unfold one example range day across a staggered EDITORIAL composition: huge 150 at left with date as narrow vertical rail; flat session note screenshot bridges white section into black section at offset center; calendar dates run as a wide horizontal band behind this screenshot without obscuring text. Black section introduces inventory as open short rows on right, medium target cutout left with arrows as thin annotation. Lower white section uses giant stacked KEEP / COMING / BACK left, three tiny streak badges and calendar pattern right. Orange narrow diagonal links into footer. Avoid symmetry: sections share aligned edges but have genuinely different widths. Keep whole sequence legible and website-like."
+    },
+    {
+      "index": 4,
+      "title": "5D — The offset chapters",
+      "prompt": "Edit the supplied selected ZeroPoint website concept, creating a full desktop landing page 9:16 long screenshot. Preserve its white/black/safety-orange palette, condensed athletic typography, realistic small cutout range accessories, crisp website navigation, and top hero with the SAME large realistic iPhone at right, headline Every range day, logged. at left and both iOS/Android downloads immediately visible. Preserve the reference's graphic sport identity; this is composition exploration WITHIN that design, not a rebrand. Keep header and hero close to reference. Change BELOW-HERO composition as described. Entire full desktop website header to footer, multi-column, generous legible space, strong designed transitions, no repeated phones below hero, no giant photo panels or endless identical cards. Illustrative app UI fragments must be flat replaceable rectangular image slots; surrounding headings and graphics separate. Actual app themes: session logging, ammo inventory, calendar history, drill personal bests, achievement emblems. No fabricated testimonials, AI accuracy claims or sales. All statistics labeled example session. Keep concise native website copy. Keep reference hero almost unchanged. Recompose lower page as alternating full-width white and black CHAPTERS whose borders are sharply stepped rather than straight or random zigzags. Orange diagonal from hero points into a narrow left chapter rail marked 01 LOG,02 KNOW,03 RETURN, which continues down page. White LOG chapter: wide typographic150, tiny example-session note, calendar strip tucked into lower right. Black KNOW chapter begins higher on right so one small ammo accessory crosses the step; huge GUNS & AMMO at left, tiny inventory list center, paper target right. White RETURN chapter begins higher on left, large orange MAKE IT YOURS text straddles step and small emblems embedded in whitespace. Closing footer two downloads and cropped reticle as reference. Dramatic varied section depth, not boxed cards or stacked equal bands."
+    }
+  ],
+  "jobs": [
+    {
+      "index": 1,
+      "job_id": "304cad72-7685-4daa-b7b7-9dad83837e6a",
+      "status": "completed",
+      "type": "image",
+      "model": "gpt_image_2_5",
+      "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3ItmG1prAHwRQJtg8Wd8ZbkJqmL/hf_20261013_035932_304cad72-7685-4daa-b7b7-9dad83837e6a.png"
+    },
+    {
+      "index": 2,
+      "job_id": "d8134a21-61d8-4123-b84b-222b2e8c6657",
+      "status": "completed",
+      "type": "image",
+      "model": "gpt_image_2_5",
+      "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3ItmG1prAHwRQJtg8Wd8ZbkJqmL/hf_20261013_035932_d8134a21-61d8-4123-b84b-222b2e8c6657.png"
+    },
+    {
+      "index": 3,
+      "job_id": "50fa1efb-6df5-4a26-8aa3-3855344381bd",
+      "status": "completed",
+      "type": "image",
+      "model": "gpt_image_2_5",
+      "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3ItmG1prAHwRQJtg8Wd8ZbkJqmL/hf_20261013_035930_50fa1efb-6df5-4a26-8aa3-3855344381bd.png"
+    },
+    {
+      "index": 4,
+      "job_id": "148012e4-eb48-4570-aa1a-5c53bb4d0d88",
+      "status": "completed",
+      "type": "image",
+      "model": "gpt_image_2_5",
+      "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3ItmG1prAHwRQJtg8Wd8ZbkJqmL/hf_20261013_035932_148012e4-eb48-4570-aa1a-5c53bb4d0d88.png"
+    }
+  ]
+}

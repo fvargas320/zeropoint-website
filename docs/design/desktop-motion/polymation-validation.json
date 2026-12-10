@@ -1,0 +1,26 @@
+[
+  {
+    "content": [
+      {
+        "type": "text",
+        "text": "Exported .riv file to /Users/fernando/Desktop/2026LOCKIN/zeropoint-website/assets/animations/target.riv (2004 bytes)."
+      }
+    ]
+  },
+  {
+    "content": [
+      {
+        "type": "text",
+        "text": "\u2705 /Users/fernando/Desktop/2026LOCKIN/zeropoint-website/assets/animations/target.riv loads in the runtime. 1 artboard(s), default = \"ZeroPoint Target\".\n\n\u25b8 Artboard \"ZeroPoint Target\" (520\u00d7520)\n  Animations: Breathe (480f@60fps)\n  (no state machines)"
+      }
+    ]
+  },
+  {
+    "content": [
+      {
+        "type": "text",
+        "text": "Wrote animated GIF (64 frames @ 8fps, 291.1 KB): /Users/fernando/Desktop/2026LOCKIN/zeropoint-website/docs/design/desktop-motion/target-isolated.gif\nMotion confirmed (max frame delta 8.29)."
+      }
+    ]
+  }
+]
