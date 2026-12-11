@@ -1,6 +1,6 @@
 /* A guide: Bone page, white cards, Ink text. Orange only for small text
    links, never a filled button. */
-.page { padding-block: clamp(40px, 7vw, 88px) clamp(56px, 8vw, 112px); }
+.page { width: min(100% - 2 * var(--gutter), 1200px); padding-block: clamp(40px, 7vw, 88px) clamp(56px, 8vw, 112px); }
 .crumbs { display: flex; gap: 8px; margin-bottom: 20px; color: var(--muted); font-size: var(--fs-small); }
 .crumbs a { color: inherit; }
 
