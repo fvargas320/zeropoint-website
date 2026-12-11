@@ -107,7 +107,7 @@ export function TermsBody() {
       <p>If any provision is unenforceable, the rest continue in effect. These Terms, together with our Privacy Policy, are the entire agreement between you and ZeroPoint regarding the App.</p>
       <h2>Contact</h2>
       <p><strong>Email</strong>: <a href="mailto:support@zeropointlog.com">support@zeropointlog.com</a><br />
-      <strong>Website</strong>: <a href="https://zeropointlog.com">zeropointlog.com</a></p>
+      <strong>Website</strong>: <a href="https://www.zeropointlog.com/">zeropointlog.com</a></p>
       <hr />
       <h2>Additional Terms for Apple App Store</h2>
       <p>If you downloaded the App from Apple's App Store:</p>
