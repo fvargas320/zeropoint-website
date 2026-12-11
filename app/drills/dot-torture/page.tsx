@@ -1,7 +1,13 @@
 import { GuidePage, GuideSection, GuideTable, guideMetadata } from "@/components/guides/guide-page";
 import styles from "@/components/guides/guides.module.css";
 import { dotTortureDrill as guide } from "@/content/drills";
-import { dotTortureSvg } from "@/lib/diagrams";
+import { dotTorture, dotTortureGridSvg } from "@/lib/diagrams";
+import local from "./diagram.module.css";
+
+// One step per dot, or per pair: the sheet puts a pair's text under its first dot.
+const steps = dotTorture.stages.flatMap((text, i) =>
+  text.startsWith("With dot") ? [] : [{ dots: dotTorture.stages[i + 1]?.startsWith("With dot") ? `${i + 1} and ${i + 2}` : `${i + 1}`, text }],
+);
 
 export const metadata = guideMetadata(guide);
 
@@ -27,8 +33,15 @@ export default function Page() {
       </GuideSection>
 
       <GuideSection title="Dot Torture target">
-        <figure className={styles.diagram}>
-          <div dangerouslySetInnerHTML={{ __html: dotTortureSvg({ width: "100%", labels: true }) }} />
+        <figure className={`${styles.diagram} ${local.fig}`}>
+          <div className={local.layout}>
+            <div className={local.art} dangerouslySetInnerHTML={{ __html: dotTortureGridSvg() }} />
+            <ol className={local.steps} aria-label="What to shoot at each dot">
+              {steps.map((s) => (
+                <li key={s.dots}><b>Dot {s.dots}:</b> {s.text}</li>
+              ))}
+            </ol>
+          </div>
           <figcaption>Ten 2-inch dots, laid out as on the original target. <a href="/printables/dot-torture-target.pdf" download>Download the PDF</a> and print at 100% (actual size), not “fit to page”, or the dots shrink.</figcaption>
         </figure>
       </GuideSection>
