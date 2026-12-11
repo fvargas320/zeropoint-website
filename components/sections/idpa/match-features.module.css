@@ -6,8 +6,7 @@
 .meta span:first-child { color: var(--ink); }
 .stat { font-size: 64px; font-weight: 800; letter-spacing: -0.05em; line-height: 0.9; font-variant-numeric: tabular-nums; }
 .stat small { margin-left: 0.08em; font-size: 0.38em; letter-spacing: -0.02em; color: var(--orange-text); }
-.phone { justify-self: center; width: 62%; rotate: -2deg; }
-.feature[data-flip] .phone { rotate: 2deg; }
+.phone { justify-self: center; width: 62%; }
 .claim { font-size: 34px; letter-spacing: -0.035em; line-height: 1.02; }
 .note { max-width: 32ch; color: var(--muted); font-size: var(--fs-small); line-height: 1.45; }
 .note b { display: block; margin-bottom: 4px; color: var(--ink); font-size: 15px; letter-spacing: 0.12em; text-transform: uppercase; }

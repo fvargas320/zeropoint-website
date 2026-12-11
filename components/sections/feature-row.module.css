@@ -18,10 +18,10 @@
 .stage { position: relative; aspect-ratio: 1; }
 .stage .prop, .stage .phone, .stage .overlay { position: absolute; }
 .stage .prop { left: -2%; bottom: 4%; width: 58%; filter: var(--shadow-prop); }
-.stage .phone { left: 30%; top: 0; width: 46%; rotate: -3deg; }
-.stage .overlay { right: -4%; top: 12%; width: 64%; rotate: 2deg; filter: drop-shadow(0 12px 18px #0003); }
+.stage .phone { left: 30%; top: 0; width: 46%; }
+.stage .overlay { right: -4%; top: 12%; width: 64%; filter: drop-shadow(0 12px 18px #0003); }
 .row[data-flip] .stage .prop { left: auto; right: -2%; }
-.row[data-flip] .stage .phone { left: auto; right: 30%; rotate: 3deg; }
+.row[data-flip] .stage .phone { left: auto; right: 30%; }
 
 @media (min-width: 900px) {
   .row { grid-template-columns: 1fr 1fr; gap: 56px; }

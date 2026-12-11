@@ -51,8 +51,8 @@
   }
   .run::-webkit-scrollbar { display: none; }
   .run .list { display: contents; }
-  .run li { flex: none; rotate: -2deg; }
-  .run li:nth-child(even) { rotate: 2.5deg; translate: 0 5px; }
+  .run li { flex: none; }
+  .run li:nth-child(even) { translate: 0 5px; }
   .run .item {
     height: auto;
     padding: 9px 20px;

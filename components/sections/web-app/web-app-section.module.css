@@ -32,7 +32,7 @@
   left: -4%;
   bottom: 0;
   width: 24%;
-  rotate: -6deg;
+  /* straight: tilted screens render soft text */
   transition: translate 0.9s 0.35s var(--ease-out), opacity 0.6s 0.35s;
 }
 :global(.js) :global([data-reveal]:not([data-shown])) .visual .phone { opacity: 0; translate: -30px 40px; }

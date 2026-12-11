@@ -1,0 +1,72 @@
+/* Code-drawn match cards. Three type sizes only: the stat, 16 px body,
+   13 px small. Straight, white on the paper sheet, site radius and shadow. */
+.card {
+  margin: 0;
+  padding: 20px 20px 18px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-card), 0 24px 48px -30px #3b2a1440;
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+}
+.head { display: grid; gap: 4px; margin-bottom: 14px; }
+.label { color: var(--muted); font-size: 13px; font-weight: 700; }
+.stat { font-size: clamp(30px, 2.4vw, 38px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; }
+.stat small { margin-left: 0.1em; color: var(--muted); font-size: 16px; font-weight: 700; letter-spacing: 0; }
+.stat[data-accent] { color: var(--orange-large); }
+
+/* Full results rows: place | name | final time, then one plain line of what
+   the time is made of, under the name and time. */
+.rows { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.row {
+  display: grid;
+  grid-template-columns: 34px 1fr auto;
+  column-gap: 12px;
+  row-gap: 4px;
+  align-items: center;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #f1f0ec;
+}
+.row[data-you] { background: #fdeee6; }
+.place {
+  grid-row: 1 / 3;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--surface);
+  font-weight: 800;
+}
+.row[data-you] .place { background: var(--orange); color: var(--on-orange); }
+.who { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+.who b { font-weight: 800; }
+.who span, .detail { color: var(--muted); font-size: 13px; font-weight: 600; }
+.time { font-size: 18px; font-weight: 800; text-align: right; }
+.detail { grid-column: 2 / 4; }
+.detail mark { padding: 1px 6px; border-radius: 6px; background: var(--orange); color: var(--on-orange); font-weight: 800; }
+.sum { margin: 12px 2px 0; color: var(--muted); font-size: 13px; font-weight: 600; }
+.sum b { color: var(--ink); font-weight: 800; white-space: nowrap; }
+
+/* Where the time went: name | bar | seconds. */
+.bars { display: grid; margin: 0; padding: 0; list-style: none; }
+.bars li { display: grid; grid-template-columns: 64px 1fr 58px; gap: 12px; align-items: center; padding: 9px 0; border-top: 1px solid var(--line); }
+.bars span { font-weight: 700; }
+.bars b { font-weight: 800; text-align: right; }
+.bars i { height: 8px; border-radius: 8px; background: linear-gradient(90deg, #8d8b84 var(--w), #ecebe7 var(--w)); }
+.bars li[data-top] i { background: linear-gradient(90deg, var(--orange) var(--w), #ecebe7 var(--w)); }
+
+/* Head to head: one bar per shooter on the same scale; the part of your bar
+   past the winner's time is the gap, in orange. */
+.versus { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.versus li { display: grid; grid-template-columns: 34px 1fr auto; column-gap: 12px; row-gap: 8px; align-items: center; }
+.avatar { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #ecebe7; font-size: 13px; font-weight: 800; }
+.versus li[data-you] .avatar { background: #fdeee6; color: var(--orange-text); }
+.track { position: relative; grid-column: 2 / 4; height: 10px; border-radius: 10px; background: #ecebe7; }
+.track i { position: absolute; top: 0; bottom: 0; }
+.fill { left: 0; border-radius: 10px 0 0 10px; background: var(--ink); }
+.versus li:not([data-you]) .fill { border-radius: 10px; background: #8d8b84; }
+.gap { border-radius: 0 10px 10px 0; background: var(--orange); }

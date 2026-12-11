@@ -18,7 +18,7 @@
 
 .art { position: relative; height: 520px; }
 .disc { position: absolute; right: -14%; top: 12%; width: 110%; filter: drop-shadow(0 30px 60px #0008); }
-.art .phone { position: absolute; right: 8%; top: 0; width: 64%; rotate: 3deg; box-shadow: 0 50px 90px -30px #000, 0 20px 30px -16px #000; }
+.art .phone { position: absolute; right: 8%; top: 0; width: 64%; box-shadow: 0 50px 90px -30px #000, 0 20px 30px -16px #000; }
 
 /* The flip board: one row per figure, under a line that says why it matters. */
 .boardTitle { margin-top: clamp(40px, 4.4vw, 72px); color: var(--on-dark); font-size: clamp(24px, 2.6vw, 40px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; }

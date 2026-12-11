@@ -21,10 +21,10 @@
   .fan { justify-content: center; align-items: flex-start; gap: clamp(12px, 1.8vw, 28px); margin-inline: 0; padding: 0; overflow: visible; }
   .fan li { flex: 0 0 auto; width: clamp(150px, 15.4vw, 224px); }
   .fan li[data-at="2"] { order: 0; width: clamp(180px, 18.6vw, 270px); }
-  .fan li[data-at="0"] { translate: 0 90px; rotate: -6deg; }
-  .fan li[data-at="1"] { translate: 0 34px; rotate: -3deg; }
-  .fan li[data-at="3"] { translate: 0 34px; rotate: 3deg; }
-  .fan li[data-at="4"] { translate: 0 90px; rotate: 6deg; }
+  .fan li[data-at="0"] { translate: 0 90px; }
+  .fan li[data-at="1"] { translate: 0 34px; }
+  .fan li[data-at="3"] { translate: 0 34px; }
+  .fan li[data-at="4"] { translate: 0 90px; }
 }
 
 /* Phones: the opening above already showed the app's name and the stores. */
