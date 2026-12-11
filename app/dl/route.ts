@@ -25,7 +25,8 @@ export async function GET(request: NextRequest) {
     ...(tagged && { utm_source: tags.source, utm_medium: tags.medium, utm_campaign: tags.campaign }),
   });
   // A page's custom product page (?ppid=, from its QR code), only if it is one of ours.
-  const ppid = query.get("ppid");
+  // IDPA traffic (the IDPA email and site placements send utm_source=idpa) gets the IDPA page by default.
+  const ppid = query.get("ppid") ?? (tags.source === "idpa" ? appStorePpids.idpa : null);
   const appStore = ppid && (Object.values(appStorePpids) as string[]).includes(ppid) ? `${stores.appStore}?ppid=${ppid}` : stores.appStore;
   if (store) return NextResponse.redirect(tagStoreUrl(store === "app_store" ? appStore : stores.playStore, store, tags), 302);
   const page = new URL("/get", request.url);
