@@ -1,0 +1,28 @@
+import type { StaticImageData } from "next/image";
+import uspsaTargetDimensions from "@/assets/images/guides/uspsa-target-dimensions.webp";
+import idpaTargetDimensions from "@/assets/images/guides/idpa-target-dimensions.webp";
+import practiscoreResults from "@/assets/images/guides/practiscore-results.webp";
+import idpaVsUspsa from "@/assets/images/guides/idpa-vs-uspsa.webp";
+import uspsaDivisions from "@/assets/images/guides/uspsa-divisions.webp";
+import steelChallenge from "@/assets/images/guides/steel-challenge.webp";
+import idpaDivisionsAndClasses from "@/assets/images/guides/idpa-divisions-and-classes.webp";
+import howOftenToCleanYourGun from "@/assets/images/guides/how-often-to-clean-your-gun.webp";
+import bestShootingLogApps from "@/assets/images/guides/best-shooting-log-apps.webp";
+import matchResultsApps from "@/assets/images/guides/match-results-apps.webp";
+import guidesHub from "@/assets/images/guides/guides-hub.webp";
+
+// Hero art for each guide (fal.ai GPT Image 2.5 flare, picked from three
+// variants each; the others are in docs/design/seo-guides/).
+export const guideArt: Record<string, { src: StaticImageData; alt: string }> = {
+  "uspsa-target-dimensions": { src: uspsaTargetDimensions, alt: "A blank tan cardboard practical-shooting target with angled shoulders and a square head, taped at the top, beside a yellow tape measure." },
+  "idpa-target-dimensions": { src: idpaTargetDimensions, alt: "A blank tan cardboard silhouette target with a round head and a few square tan pasters, next to a yellow tape measure." },
+  "practiscore-results": { src: practiscoreResults, alt: "A brown clipboard holding a blurred printed results table, with a black pen across it and three brass pistol casings beside it." },
+  "idpa-vs-uspsa": { src: idpaVsUspsa, alt: "Two blank tan cardboard targets side by side, one with angled shoulders and a square head and one with a round head, each taped at the top." },
+  "uspsa-divisions": { src: uspsaDivisions, alt: "An open black range bag with dividers, four black pistol magazines in a row, a small pile of brass cartridges and a roll of masking tape." },
+  "steel-challenge": { src: steelChallenge, alt: "Four painted steel plates on metal stands in sand, three white and one orange stop plate in front, marked with grey bullet splatter." },
+  "idpa-divisions-and-classes": { src: idpaDivisionsAndClasses, alt: "A folded olive canvas vest with pockets, a coiled black leather belt and a blurred score sheet taped at the top." },
+  "how-often-to-clean-your-gun": { src: howOftenToCleanYourGun, alt: "A cleaning kit laid out flat: a brass bore brush, a nylon brush, an amber oil dropper bottle, white cotton patches, a grey cloth and a coiled cleaning cable." },
+  "best-shooting-log-apps": { src: bestShootingLogApps, alt: "A stack of worn paper range log sheets and a spiral notebook held with masking tape, with a printed bullseye and two brass casings on top." },
+  "match-results-apps": { src: matchResultsApps, alt: "A clipboard of blank score sheets with a yellow pencil, next to sheets of tan and black round target pasters." },
+  "guides-hub": { src: guidesHub, alt: "A fanned stack of tan reference cards with simple target and cartridge drawings, taped together, beside a single brass casing." },
+};

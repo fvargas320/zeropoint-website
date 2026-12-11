@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import styles from "@/components/tools/tools.module.css";
+import { ItemListJsonLd } from "@/components/seo/app-json-ld";
 import { tools, toolsHub } from "@/content/tools";
 
 export const metadata: Metadata = {
@@ -26,7 +27,7 @@ export default function ToolsHub() {
             {tools.map((t) => (
               <li key={t.slug}>
                 <a href={`/tools/${t.slug}`}>
-                  <small>{t.sport.toUpperCase()}</small>
+                  <small>{t.sport === "all" ? "USPSA · IDPA" : t.sport.toUpperCase()}</small>
                   <h2>{t.h1}</h2>
                   <span>{t.card}</span>
                 </a>
@@ -36,6 +37,7 @@ export default function ToolsHub() {
         </div>
       </main>
       <SiteFooter />
+      <ItemListJsonLd path="/tools" name={toolsHub.title} items={tools.map((t) => ({ name: t.h1, path: `/tools/${t.slug}`, description: t.card }))} />
     </>
   );
 }

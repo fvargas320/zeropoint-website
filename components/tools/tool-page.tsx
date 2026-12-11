@@ -17,7 +17,12 @@ export function toolMetadata(tool: Tool): Metadata {
   };
 }
 
-const sportPage = { uspsa: { href: "/uspsa", label: "ZeroPoint for USPSA" }, idpa: { href: "/idpa", label: "ZeroPoint for IDPA" } };
+const sportPage: Record<Tool["sport"], { href: string; label: string }> = {
+  uspsa: { href: "/uspsa", label: "ZeroPoint for USPSA" },
+  idpa: { href: "/idpa", label: "ZeroPoint for IDPA" },
+  scsa: { href: "/guides/steel-challenge", label: "Steel Challenge guide" },
+  all: { href: "/guides", label: "Guides for match shooters" },
+};
 
 /** A free calculator: the tool first, a short explainer beside it, an
     optional reference table, one hand-off to the app, then the FAQ. */

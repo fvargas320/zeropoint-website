@@ -1,4 +1,4 @@
-import { idpaRules, uspsaRules, type IdpaClassifierKey } from "@/content/rules";
+import { idpaRules, powerFactorRules, scsaRules, uspsaRules, type IdpaClassifierKey } from "@/content/rules";
 
 /** Rounds to two decimals without float noise (0.1 + 0.2 → 0.3). */
 const round2 = (n: number) => Math.round((n + Number.EPSILON) * 100) / 100;
@@ -91,4 +91,47 @@ export function uspsaClassification(percents: number[], current: string | null):
   const cr = computed ? bands.findIndex(([k]) => k === computed) : -1;
   const classLetter = rank >= 0 && (cr < 0 || rank < cr) ? current : computed;
   return { status, need, percent, computed, classLetter, bestOf, mostRecent };
+}
+
+export type ScsaClassification = { percent: number | null; classLetter: string | null; need: number; stages: number; peakTotal: number; yourTotal: number };
+
+/** Steel Challenge classification (scsa.org): sum of the peak times for the
+    stages you have shot ÷ sum of your best times on those stages, at least
+    4 of the 8 stages. A ratio of totals, not an average of stage percents. */
+export function scsaClassification(division: string, best: Record<string, number>): ScsaClassification {
+  const peaks = scsaRules.peaks[division] ?? {};
+  const shot = Object.entries(best).filter(([code, t]) => Number.isFinite(t) && t > 0 && peaks[code] !== undefined);
+  const need = Math.max(0, scsaRules.classification.minStages - shot.length);
+  const peakTotal = shot.reduce((s, [code]) => s + peaks[code], 0);
+  const yourTotal = shot.reduce((s, [, t]) => s + t, 0);
+  if (need > 0) return { percent: null, classLetter: null, need, stages: shot.length, peakTotal, yourTotal };
+  const percent = Math.round((peakTotal / yourTotal) * 10000) / 100;
+  const classLetter = scsaRules.classBands.find(([, min]) => percent >= min)?.[0] ?? null;
+  return { percent, classLetter, need, stages: shot.length, peakTotal, yourTotal };
+}
+
+/** Power factor: bullet weight (gr) × velocity (fps) ÷ 1000. Both USPSA
+    (Appendix C2) and IDPA (8.3.4.6) drop the decimals, never round up, so
+    the figure is truncated to one decimal for display and compared whole. */
+export function powerFactor(grains: number, fps: number): number {
+  if (!(grains > 0 && fps > 0)) return 0;
+  return Math.floor((grains * fps) / 100) / 10;
+}
+
+/** Whether a power factor makes major, minor or the division's floor. */
+export function powerFactorVerdict(sport: "uspsa" | "idpa", division: string, pf: number): { label: string; detail: string } | null {
+  if (!(pf > 0)) return null;
+  const whole = Math.floor(pf);
+  if (sport === "uspsa") {
+    const d = powerFactorRules.uspsa.divisions.find((x) => x.code === division);
+    if (!d) return null;
+    if (d.major !== null && whole >= d.major) return { label: "Major", detail: `Makes major in ${d.name} (${d.major}+${d.majorNote ? `; ${d.majorNote}` : ""}).` };
+    if (whole >= d.minor) return { label: "Minor", detail: d.major === null ? `${d.name} is minor only (${d.minor}+).` : `Minor in ${d.name}: ${d.major - whole} short of major (${d.major}).` };
+    return { label: "Under minor", detail: `Below ${d.minor}: you can shoot, but not for score.` };
+  }
+  const d = powerFactorRules.idpa.divisions.find((x) => x.code === division);
+  if (!d) return null;
+  return whole >= d.floor
+    ? { label: "Makes it", detail: `Meets the ${d.name} floor of ${d.floor}.` }
+    : { label: "Too low", detail: `${d.floor - whole} short of the ${d.name} floor of ${d.floor}.` };
 }

@@ -52,7 +52,7 @@ export default async function HomePage() {
           eyebrow="Built for every type of shooter"
           title={<>The all-in-one<br />shooting log.</>}
           longTitle
-          lede="Every range day, logged: sessions, ammo, gear and your crew, in one app."
+          lede="ZeroPoint logs every range day: sessions, ammo, gear and your crew, in one app."
           screens={["home", "session", "inventory"]}
           tape="Oct 7 · Burbank · 25 yd"
           art={<TargetHero screens={["session"]} laptop={webSample} stats={heroStats} />}

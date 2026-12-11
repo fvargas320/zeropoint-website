@@ -1,3 +1,6 @@
+import { guides } from "./guides";
+import { tools } from "./tools";
+
 export type Link = { href: string; label: string };
 
 /** Plain header links, after the Features and Matches menus: with them, an
@@ -48,8 +51,11 @@ export const footerNav: Link[] = [
   { href: "/your-data", label: "Your data" },
   { href: "/shooting-log-app", label: "Shooting log app" },
   { href: "/ammo-inventory-app", label: "Ammo inventory app" },
-  { href: "/tools/hit-factor-calculator", label: "Hit factor calculator" },
-  { href: "/tools/uspsa-classification-calculator", label: "USPSA classification calculator" },
-  { href: "/tools/idpa-score-calculator", label: "IDPA score calculator" },
-  { href: "/tools/idpa-classifier-calculator", label: "IDPA classifier calculator" },
+];
+
+/** The footer's link groups under the main row: every free tool and guide,
+    so each new page has a link in from every page. */
+export const footerGroups: { title: string; href: string; links: Link[] }[] = [
+  { title: "Free tools", href: "/tools", links: tools.map((t) => ({ href: `/tools/${t.slug}`, label: t.h1 })) },
+  { title: "Guides", href: "/guides", links: guides.map((g) => ({ href: `/guides/${g.slug}`, label: g.crumb })) },
 ];

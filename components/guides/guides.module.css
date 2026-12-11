@@ -1,0 +1,63 @@
+/* A guide: Bone page, white cards, Ink text. Orange only for small text
+   links, never a filled button. */
+.page { padding-block: clamp(40px, 7vw, 88px) clamp(56px, 8vw, 112px); }
+.crumbs { display: flex; gap: 8px; margin-bottom: 20px; color: var(--muted); font-size: var(--fs-small); }
+.crumbs a { color: inherit; }
+
+.head { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(24px, 4vw, 48px); align-items: center; }
+@media (min-width: 960px) { .head { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); } }
+.intro { max-width: 46rem; }
+.intro h1 { margin-top: 4px; font-size: clamp(34px, 4.2vw, 60px); line-height: 1.05; }
+.answer { margin-top: 18px; font-size: var(--fs-lede); line-height: 1.5; }
+.rules { margin-top: 14px; color: var(--muted); font-size: var(--fs-small); }
+.art { justify-self: center; width: min(70%, 300px); }
+@media (min-width: 960px) { .art { width: min(100%, 420px); } }
+.art img { width: 100%; height: auto; }
+
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 24px; }
+.download {
+  display: inline-flex; align-items: center; gap: 10px; min-height: 50px; padding: 12px 20px;
+  border-radius: 999px; background: var(--ink); color: var(--on-dark); font-weight: 800; text-decoration: none;
+}
+.download:hover { background: #000; }
+.download:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.toolLink { color: var(--orange-text); font-weight: 700; }
+
+.body { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(36px, 5vw, 56px); margin-top: clamp(40px, 6vw, 72px); max-width: 60rem; }
+.section { min-width: 0; }
+.section h2 { font-size: clamp(26px, 2.4vw + 12px, 40px); letter-spacing: -0.02em; line-height: 1.15; }
+.section h3 { margin-top: 24px; font-size: var(--fs-h3); letter-spacing: -0.015em; }
+.section p, .section li { margin-top: 12px; max-width: 62ch; line-height: 1.6; }
+.section ul, .section ol { padding-left: 1.2em; }
+.section a { color: var(--orange-text); font-weight: 700; }
+.section > figure, .section > .tableWrap, .section > .diagram { margin-top: 20px; }
+
+.tableWrap { margin: 0; overflow-x: auto; padding: clamp(16px, 3vw, 28px); border-radius: var(--radius-lg); background: var(--surface); box-shadow: var(--shadow-card); }
+.tableWrap figcaption { margin-top: 12px; color: var(--muted); font-size: var(--fs-small); }
+.table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: var(--fs-small); }
+.table[data-wide] { min-width: 760px; }
+.table[data-cols="4"] { min-width: 520px; }
+.table caption { margin-bottom: 12px; text-align: left; font-weight: 800; font-size: var(--fs-h3); }
+.table th, .table td { padding: 10px 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.table thead th { color: var(--muted); font-weight: 700; }
+.table tbody th { font-weight: 800; }
+
+.diagram { display: grid; gap: 16px; padding: clamp(16px, 3vw, 28px); border-radius: var(--radius-lg); background: var(--surface); box-shadow: var(--shadow-card); }
+.diagram svg { width: 100%; max-width: 420px; height: auto; justify-self: center; }
+.diagram figcaption { color: var(--muted); font-size: var(--fs-small); }
+
+.handoff { display: grid; gap: 16px; margin-top: clamp(40px, 6vw, 72px); padding: clamp(24px, 4vw, 40px); border-radius: var(--radius-lg); background: var(--surface); box-shadow: var(--shadow-card); }
+.handoff p { max-width: 52ch; font-size: var(--fs-lede); line-height: 1.45; }
+.more { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 24px; font-size: var(--fs-small); }
+.more a { color: var(--orange-text); font-weight: 700; }
+.disclaimer { margin-top: 20px; color: var(--muted); font-size: var(--fs-small); }
+
+.hub { display: grid; gap: 16px; margin-top: clamp(28px, 4vw, 48px); padding: 0; list-style: none; }
+@media (min-width: 720px) { .hub { grid-template-columns: repeat(2, 1fr); } }
+.hub a { display: grid; gap: 8px; height: 100%; padding: 24px; border-radius: var(--radius-lg); background: var(--surface); box-shadow: var(--shadow-card); text-decoration: none; transition: transform 0.2s var(--ease-out); }
+.hub a:hover { transform: translateY(-2px); }
+.hub small { color: var(--orange-text); font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+.hub span { color: var(--muted); }
+.hub h2 { font-size: var(--fs-h3); letter-spacing: -0.015em; line-height: 1.25; }
+.hubIntro { max-width: 46rem; }
+.hubIntro h1 { margin-top: 4px; font-size: clamp(38px, 4.4vw, 64px); line-height: 1.04; }

@@ -1,0 +1,120 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import { SiteFooter } from "@/components/layout/site-footer";
+import { SiteHeader } from "@/components/layout/site-header";
+import { FaqList } from "@/components/sections/faq-list";
+import { ArticleJsonLd, FaqJsonLd } from "@/components/seo/app-json-ld";
+import { StoreButtons } from "@/components/ui/store-buttons";
+import { guideArt } from "@/content/guide-art";
+import { guides, type Guide } from "@/content/guides";
+import styles from "./guides.module.css";
+
+export function guideMetadata(guide: Guide): Metadata {
+  const path = `/guides/${guide.slug}`;
+  return {
+    title: guide.title,
+    description: guide.description,
+    alternates: { canonical: path },
+    openGraph: { type: "article", title: guide.title, description: guide.description, url: path, publishedTime: guide.published, modifiedTime: guide.updated },
+  };
+}
+
+const dateLabel = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
+
+/** A guide: the answer in the first two sentences, the rules edition it was
+    checked against, the body (tables first), one calculator, one printable,
+    one hand-off to the app, then the FAQ. */
+export function GuidePage({ guide, children }: { guide: Guide; children: React.ReactNode }) {
+  const art = guideArt[guide.slug];
+  const path = `/guides/${guide.slug}`;
+  const related = (guide.related ?? []).map((s) => guides.find((g) => g.slug === s)).filter((g): g is Guide => Boolean(g));
+  return (
+    <>
+      <SiteHeader />
+      <main id="main">
+        <article className={`wrap ${styles.page}`}>
+          <nav className={styles.crumbs} aria-label="Breadcrumb">
+            <a href="/guides">Guides</a><span aria-hidden="true">/</span><span>{guide.crumb}</span>
+          </nav>
+          <header className={styles.head}>
+            <div className={styles.intro}>
+              <p className="eyebrow">{guide.eyebrow}</p>
+              <h1>{guide.h1}</h1>
+              <p className={styles.answer}>{guide.answer}</p>
+              <p className={styles.rules}>
+                Rules as of {guide.rules}. Updated <time dateTime={guide.updated}>{dateLabel(guide.updated)}</time>.
+              </p>
+              {(guide.tool || guide.download) && (
+                <div className={styles.actions}>
+                  {guide.download && (
+                    <a className={styles.download} href={guide.download.href} download>
+                      <DownloadIcon /> {guide.download.label}
+                    </a>
+                  )}
+                  {guide.tool && <a className={styles.toolLink} href={guide.tool.href}>{guide.tool.label} →</a>}
+                </div>
+              )}
+            </div>
+            {art && (
+              <div className={styles.art}>
+                <Image src={art.src} alt={art.alt} sizes="(min-width: 960px) 34vw, 80vw" priority />
+              </div>
+            )}
+          </header>
+          <div className={styles.body}>{children}</div>
+          <section className={styles.handoff} data-track-view="guide_handoff" aria-label="Get the app">
+            <p>{guide.handoff}</p>
+            <StoreButtons placement={`guide_${guide.slug}`} label="free" ownStore />
+          </section>
+          {related.length > 0 && (
+            <nav className={styles.more} aria-label="More guides">
+              {related.map((g) => <a key={g.slug} href={`/guides/${g.slug}`}>{g.crumb}</a>)}
+              <a href="/tools">Free calculators</a>
+            </nav>
+          )}
+          <p className={styles.disclaimer}>Not affiliated with USPSA, IDPA, SCSA or PractiScore. Always check the current rulebook before a match.</p>
+        </article>
+        <FaqList items={guide.faq} title="Questions." eyebrow="" />
+      </main>
+      <SiteFooter />
+      <ArticleJsonLd path={path} headline={guide.h1} description={guide.description} published={guide.published} updated={guide.updated} image={art ? art.src.src : undefined} about={guide.about} />
+      <FaqJsonLd items={guide.faq} />
+    </>
+  );
+}
+
+function DownloadIcon() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14" />
+    </svg>
+  );
+}
+
+/** A section with a question heading, for the guide body. */
+export function GuideSection({ id, title, children }: { id?: string; title: string; children: React.ReactNode }) {
+  return (
+    <section id={id} className={styles.section}>
+      <h2>{title}</h2>
+      {children}
+    </section>
+  );
+}
+
+/** A plain data table that scrolls sideways on a phone. */
+export function GuideTable({ caption, head, rows, note }: { caption: string; head: string[]; rows: React.ReactNode[][]; note?: React.ReactNode }) {
+  return (
+    <figure className={styles.tableWrap}>
+      <table className={styles.table} data-wide={head.length > 4 || undefined} data-cols={head.length}>
+        <caption>{caption}</caption>
+        <thead><tr>{head.map((h) => <th key={h} scope="col">{h}</th>)}</tr></thead>
+        <tbody>
+          {rows.map((r, i) => (
+            <tr key={i}>{r.map((c, j) => (j === 0 ? <th key={j} scope="row">{c}</th> : <td key={j}>{c}</td>))}</tr>
+          ))}
+        </tbody>
+      </table>
+      {note && <figcaption>{note}</figcaption>}
+    </figure>
+  );
+}

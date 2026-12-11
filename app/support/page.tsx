@@ -9,7 +9,7 @@ import { site } from "@/content/site";
 import styles from "./support.module.css";
 
 export const metadata: Metadata = {
-  title: "Support",
+  title: "Contact and support",
   description: "Get help with ZeroPoint, send us an idea, or talk to us about partnerships. Answers on logging sessions, inventory, alerts and your account.",
   alternates: { canonical: "/support" },
 };

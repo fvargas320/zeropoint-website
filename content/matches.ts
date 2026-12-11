@@ -8,7 +8,7 @@ export const matchesCopy = {
   sports: [
     { label: "USPSA", href: "/uspsa" },
     { label: "IDPA", href: "/idpa" },
-    { label: "Steel Challenge" },
+    { label: "Steel Challenge", href: "/guides/steel-challenge" },
   ] as { label: string; href?: string }[],
 };
 
