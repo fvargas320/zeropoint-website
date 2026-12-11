@@ -13,7 +13,7 @@ import styles from "./sticky-store-bar.module.css";
  * `login` adds Log in to it.
  * Desktop never shows it.
  */
-export function StickyStoreBar({ watchId, campaign, top = false, login = false }: { watchId: string; campaign?: string; top?: boolean; login?: boolean }) {
+export function StickyStoreBar({ watchId, campaign, ppid, top = false, login = false }: { watchId: string; campaign?: string; ppid?: string; top?: boolean; login?: boolean }) {
   const [show, setShow] = useState(false);
 
   useEffect(() => {
@@ -29,7 +29,7 @@ export function StickyStoreBar({ watchId, campaign, top = false, login = false }
       <div className={styles.top} data-show={show || undefined} data-placement="sticky">
         <Logo />
         {login && site.appUrl && <a className={styles.login} href={`${site.appUrl}/login`}>Log in</a>}
-        <a className={`${styles.pill} ${styles.apple}`} href={appStoreLink(campaign)} data-store="app_store"><AppleIcon />App Store</a>
+        <a className={`${styles.pill} ${styles.apple}`} href={appStoreLink(campaign, ppid)} data-store="app_store"><AppleIcon />App Store</a>
         <a className={`${styles.pill} ${styles.play}`} href={stores.playStore} data-store="google_play"><PlayIcon />Google Play</a>
       </div>
     );
@@ -37,7 +37,7 @@ export function StickyStoreBar({ watchId, campaign, top = false, login = false }
 
   return (
     <div className={styles.bar} data-show={show || undefined} data-placement="sticky">
-      <a className={`${styles.store} ${styles.apple}`} href={appStoreLink(campaign)} data-store="app_store">
+      <a className={`${styles.store} ${styles.apple}`} href={appStoreLink(campaign, ppid)} data-store="app_store">
         <AppleIcon />
         <strong>Get it free on the App Store</strong>
       </a>

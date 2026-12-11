@@ -13,20 +13,22 @@ type Props = {
   campaign?: string;
   /** Show only the visitor's own store on a phone or tablet. Both stay when the device isn't known. */
   ownStore?: boolean;
+  /** App Store custom product page id, from content (e.g. idpa.appStorePpid). */
+  ppid?: string;
 };
 
 /**
  * App Store and Google Play buttons. The visitor's own store leads and gets
  * the fill (html[data-platform], set in layout.tsx before first paint).
  */
-export function StoreButtons({ placement, layout = "row", label = "default", className, campaign, ownStore = false }: Props) {
+export function StoreButtons({ placement, layout = "row", label = "default", className, campaign, ownStore = false, ppid }: Props) {
   const free = label === "free";
   return (
     <div
       className={[styles.stores, layout === "stacked" && styles.stacked, ownStore && styles.own, className].filter(Boolean).join(" ")}
       data-placement={placement}
     >
-      <a className={`${styles.store} ${styles.apple}`} href={appStoreLink(campaign)} data-store="app_store" aria-label="Download ZeroPoint on the App Store">
+      <a className={`${styles.store} ${styles.apple}`} href={appStoreLink(campaign, ppid)} data-store="app_store" aria-label="Download ZeroPoint on the App Store">
         <AppleIcon />
         <span><small>{free ? "Free on the" : "Download on the"}</small><strong>App Store</strong></span>
       </a>

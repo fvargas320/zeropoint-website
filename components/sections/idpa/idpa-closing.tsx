@@ -17,8 +17,8 @@ export function IdpaClosing() {
           <Image src={appIcon} alt="ZeroPoint app icon" width={96} height={96} className={styles.icon} />
           <h2 id="closing-title">{idpa.closing}</h2>
           <div className={styles.row}>
-            <StoreButtons placement="closing" campaign={idpa.campaign} className={styles.stores} ownStore />
-            <div className={styles.qr}><QrInstall campaign={idpa.campaign} /></div>
+            <StoreButtons placement="closing" campaign={idpa.campaign} ppid={idpa.appStorePpid} className={styles.stores} ownStore />
+            <div className={styles.qr}><QrInstall campaign={idpa.campaign} ppid={idpa.appStorePpid} /></div>
           </div>
           <Rating className={styles.rating} />
           <div className={styles.rise} aria-hidden="true">
