@@ -42,7 +42,6 @@ export const whatsNext: { title: string; lede: string; ask: string; items: { ico
     { icon: "forecast", title: "Ask ZeroPoint", body: "Ask your own log a question, like what your last three matches have in common, and get a drill or a goal back in one tap." },
     { icon: "timer", title: "Shot timer", body: "A timer in your phone: par beep, dry fire, and your splits laid over the video of the run." },
     { icon: "stage", title: "Score stages as you shoot", body: "USPSA, IDPA and Steel Challenge scorers built in, with hit factor and classifier percentages." },
-    { icon: "target", title: "Drill records", body: "Personal bests for the standards: Bill Drill, El Presidente and Dot Torture." },
     { icon: "sliders", title: "Foundations lessons", body: "Short lessons on the Train tab for the basics, tied to the drills you log." },
     { icon: "chat", title: "A forum for shooters", body: "A place on this site to swap drills, gear notes and match stories." },
   ],

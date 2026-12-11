@@ -3,7 +3,9 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { FaqList } from "@/components/sections/faq-list";
 import { FaqJsonLd, ToolJsonLd } from "@/components/seo/app-json-ld";
+import { AppCard } from "@/components/sections/app-card/app-card";
 import { StoreButtons } from "@/components/ui/store-buttons";
+import { toolCards } from "@/content/app-cards";
 import { tools, type Tool } from "@/content/tools";
 import styles from "./tools.module.css";
 
@@ -42,7 +44,14 @@ export function ToolPage({ tool, children, table }: { tool: Tool; children: Reac
             <p className="lede">{tool.lede}</p>
           </div>
           <div className={styles.layout}>
-            <div data-tool={tool.slug} style={{ minWidth: 0 }}>{children}</div>
+            <div data-tool={tool.slug} className={styles.toolCol}>
+              {children}
+              {toolCards[tool.slug] && (
+                <div className={styles.resultCard}>
+                  <AppCard content={toolCards[tool.slug]} placement="tool_result_card" section="tool_result_card" campaign={`tool_${tool.slug}`} />
+                </div>
+              )}
+            </div>
             <div className={styles.explain}>
               {tool.explain.map((e) => (
                 <section key={e.q}>

@@ -10,6 +10,7 @@ import { execFileSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
+import QRCode from "qrcode";
 import { idpaTargetSvg, uspsaTargetSvg, idpaTarget, uspsaTarget, dotTorture, dotTortureSvg, elPresidente, elPresidenteSvg } from "../lib/diagrams.ts";
 import { scsaRules, uspsaRules } from "../content/rules.ts";
 
@@ -26,7 +27,11 @@ const css = `
   h2 { font-size: 13pt; margin-top: 14pt; }
   p, li, td, th { font-size: 10pt; line-height: 1.4; }
   .muted { color: #55564d; }
-  .foot { position: absolute; left: 0.5in; right: 0.5in; bottom: 0.3in; display: flex; justify-content: space-between; font-size: 7.5pt; color: #55564d; }
+  .foot { position: absolute; left: 0.5in; right: 0.5in; bottom: 0.3in; display: flex; align-items: flex-end; justify-content: space-between; gap: 18pt; font-size: 7.5pt; color: #55564d; }
+  .foot .app { display: flex; align-items: center; gap: 8pt; color: #161614; font-size: 8.5pt; line-height: 1.35; }
+  .foot .app b { font-size: 9.5pt; }
+  .corner-app { position: absolute; top: 1.45in; left: 0.4in; display: flex; align-items: center; gap: 6pt; font-size: 7.5pt; line-height: 1.3; color: #161614; }
+  .foot .credit { display: flex; flex-direction: column; align-items: flex-end; gap: 2pt; text-align: right; }
   table { border-collapse: collapse; width: 100%; margin-top: 8pt; font-variant-numeric: tabular-nums; }
   th, td { border-bottom: 0.75pt solid #dcdad4; padding: 4pt 5pt; text-align: left; }
   thead th { color: #55564d; }
@@ -46,10 +51,10 @@ function print(name: string, doc: string) {
   const dir = mkdtempSync(path.join(tmpdir(), "zp-printables-"));
   const file = path.join(dir, `${name}.html`);
   writeFileSync(file, doc);
-  // Headless Chrome sometimes exits 2 when another Chrome is busy; retry.
+  // Headless Chrome now and then exits non-zero on a good page; try again.
   for (let attempt = 1; ; attempt++) {
     try {
-      execFileSync(CHROME, ["--headless=new", `--user-data-dir=${path.join(dir, "profile")}`, "--disable-gpu", "--no-pdf-header-footer", `--print-to-pdf=${path.join(OUT, `${name}.pdf`)}`, `file://${file}`], { stdio: "ignore" });
+      execFileSync(CHROME, ["--headless=new", "--disable-gpu", `--user-data-dir=${path.join(dir, `profile-${attempt}`)}`, "--no-pdf-header-footer", `--print-to-pdf=${path.join(OUT, `${name}.pdf`)}`, `file://${file}`], { stdio: "ignore" });
       break;
     } catch (e) {
       if (attempt >= 4) throw e;
@@ -59,23 +64,31 @@ function print(name: string, doc: string) {
   console.log(`public/printables/${name}.pdf`);
 }
 
-const foot = (source: string) =>
-  `<div class="foot"><span>${source}</span><span>Free from ${SITE} · Not affiliated with USPSA, IDPA, SCSA or PractiScore</span></div>`;
+/** A QR code to the app (/dl keeps the printable as the campaign). */
+const qr = (campaign: string) =>
+  QRCode.toString(`https://www.${SITE}/dl?c=${encodeURIComponent(`printable_${campaign}`)}`, { type: "svg", margin: 1, errorCorrectionLevel: "M", color: { dark: "#161614", light: "#fff" } });
+
+/** Footer: the app QR and line on the left of the source and site credit. */
+const foot = async (source: string, campaign: string) =>
+  `<div class="foot">
+    <div class="app">${(await qr(campaign)).replace("<svg", '<svg width="0.75in" height="0.75in"')}<div><b>Track your scores in ZeroPoint</b><br>Free on iPhone and Android. Scan to get the app.</div></div>
+    <div class="credit"><span>${source}</span><span>Free from ${SITE} · Not affiliated with USPSA, IDPA, SCSA or PractiScore</span></div>
+  </div>`;
 
 /** Page 1: the dimensioned diagram on Letter. Page 2: the target at full
     size on a page cut to the target (print shops and plotters). Chrome
     prints each named @page at its own size. */
-function targetPdf(name: string, title: string, intro: string, source: string, diagram: string, full: string, w: number, h: number) {
+async function targetPdf(name: string, title: string, intro: string, source: string, diagram: string, full: string, w: number, h: number) {
   const doc = `<!doctype html><html><head><meta charset="utf-8"><style>
     @page letter { size: 8.5in 11in; margin: 0; }
     @page full { size: ${w}in ${h}in; margin: 0; }
     ${css}
   </style></head><body>
-    <section class="sheet" style="page:letter;width:8.5in;height:11in;padding:0.5in 0.55in 0.6in">
+    <section class="sheet" style="page:letter;width:8.5in;height:11in;padding:0.5in 0.55in 1.35in">
       <h1>${title}</h1>
       <p class="muted" style="margin-top:4pt">${intro} Page 2 is the target at full size.</p>
       <div style="flex:1;display:flex;align-items:center;justify-content:center;margin-top:10pt">${diagram}</div>
-      ${foot(source)}
+      ${await foot(source, name)}
     </section>
     <section class="sheet" style="page:full;width:${w}in;height:${h}in">${full}</section>
   </body></html>`;
@@ -84,7 +97,7 @@ function targetPdf(name: string, title: string, intro: string, source: string, d
 
 mkdirSync(OUT, { recursive: true });
 
-targetPdf(
+await targetPdf(
   "uspsa-target-dimensions",
   "USPSA target: scoring zones and dimensions",
   `Drawn to scale from the USPSA Competition Rules, ${uspsaTarget.edition}, Appendix B. Measurements in inches (cm).`,
@@ -95,7 +108,7 @@ targetPdf(
   uspsaTarget.heightIn,
 );
 
-targetPdf(
+await targetPdf(
   "idpa-target-dimensions",
   "IDPA target: scoring zones and dimensions",
   `Drawn to scale from the IDPA Rulebook ${idpaTarget.edition}. Measurements in inches.`,
@@ -117,7 +130,7 @@ targetPdf(
     "uspsa-classification-chart",
     html(
       [
-        `<section class="sheet" style="width:8.5in;height:11in;padding:0.6in">
+        `<section class="sheet" style="width:8.5in;height:11in;padding:0.6in 0.6in 1.4in">
           <h1>USPSA classification chart</h1>
           <p class="muted" style="margin-top:4pt">Classes and classifier percentages, ${uspsaRules.classificationSource.edition}.</p>
           <table style="margin-top:16pt"><thead><tr><th>Class</th><th>Classifier average</th></tr></thead><tbody>${rows}</tbody></table>
@@ -132,7 +145,7 @@ targetPdf(
           <h2>Your classifiers</h2>
           <table><thead><tr><th style="width:18%">Date</th><th style="width:22%">Classifier</th><th>Division</th><th style="width:16%">Hit factor</th><th style="width:16%">Percent</th></tr></thead>
           <tbody>${Array.from({ length: 10 }, () => "<tr><td>&nbsp;</td><td></td><td></td><td></td><td></td></tr>").join("")}</tbody></table>
-          ${foot(uspsaRules.classificationSource.url)}
+          ${await foot(uspsaRules.classificationSource.url, "uspsa-classification-chart")}
         </section>`,
       ],
       "8.5in 11in",
@@ -153,7 +166,7 @@ targetPdf(
     "steel-challenge-classification-chart",
     html(
       [
-        `<section class="sheet" style="width:11in;height:8.5in;padding:0.4in 0.45in 0.6in;font-size:8pt">
+        `<section class="sheet" style="width:11in;height:8.5in;padding:0.4in 0.45in 1.2in;font-size:8pt">
           <h1>Steel Challenge classification chart</h1>
           <p class="muted" style="margin-top:4pt">Peak times in seconds, effective ${scsaRules.peaksEffective}. Classification % = sum of the peak times for the stages you shot ÷ sum of your best times on those stages × 100.</p>
           <table class="tight" style="margin-top:8pt"><thead><tr><th>Division</th>${head}</tr></thead><tbody>${rows}</tbody></table>
@@ -161,7 +174,7 @@ targetPdf(
             <table class="tight" style="width:40%"><thead><tr><th>Class</th><th>Classification %</th></tr></thead><tbody>${bands}</tbody></table>
             <p class="muted" style="flex:1;font-size:8.5pt">${scsaRules.classification.summary}</p>
           </div>
-          ${foot(scsaRules.source)}
+          ${await foot(scsaRules.source, "steel-challenge-classification-chart")}
         </section>`,
       ],
       "11in 8.5in",
@@ -172,7 +185,7 @@ targetPdf(
 // Dot Torture: the target itself, one US Letter page at actual size (dots 2").
 print(
   "dot-torture-target",
-  html([`<section class="sheet" style="width:${dotTorture.widthIn}in;height:${dotTorture.heightIn}in">${dotTortureSvg({ width: `${dotTorture.widthIn}in`, labels: true, actualSize: true })}</section>`], "8.5in 11in"),
+  html([`<section class="sheet" style="width:${dotTorture.widthIn}in;height:${dotTorture.heightIn}in">${dotTortureSvg({ width: `${dotTorture.widthIn}in`, labels: true, actualSize: true })}<div class="corner-app">${(await qr("dot-torture-target")).replace("<svg", '<svg width="0.6in" height="0.6in"')}<div><b>Track your scores in ZeroPoint</b><br>Scan to get the app.</div></div></section>`], "8.5in 11in"),
 );
 
 // El Presidente: the setup from above, the steps, and a log for runs.
@@ -182,10 +195,10 @@ print(
     "el-presidente-setup",
     html(
       [
-        `<section class="sheet" style="width:8.5in;height:11in;padding:0.5in 0.6in 0.6in">
+        `<section class="sheet" style="width:8.5in;height:11in;padding:0.5in 0.6in 1.35in">
           <h1>El Presidente: setup sheet</h1>
           <p class="muted" style="margin-top:4pt">${e.rounds} rounds · 3 targets ${e.spacingYd} yd apart at ${e.distanceYd} yd · par ${e.parSeconds} s with every hit in the A zone (12 s revolver).</p>
-          <div style="display:flex;justify-content:center;margin-top:10pt">${elPresidenteSvg({ width: "3.9in", labels: true })}</div>
+          <div style="display:flex;justify-content:center;margin-top:10pt">${elPresidenteSvg({ width: "3.3in", labels: true })}</div>
           <h2>Steps</h2>
           <ol style="margin-top:4pt;padding-left:14pt">
             <li>Stand ${e.distanceYd} yards from the targets, facing away. Gun holstered, hands above your shoulders.</li>
@@ -195,8 +208,8 @@ print(
           </ol>
           <h2>Your runs</h2>
           <table><thead><tr><th style="width:18%">Date</th><th style="width:16%">Time (s)</th><th style="width:16%">A hits / 12</th><th style="width:14%">Clean?</th><th>Notes</th></tr></thead>
-          <tbody>${Array.from({ length: 10 }, () => "<tr><td>&nbsp;</td><td></td><td></td><td></td><td></td></tr>").join("")}</tbody></table>
-          ${foot(e.source)}
+          <tbody>${Array.from({ length: 6 }, () => "<tr><td>&nbsp;</td><td></td><td></td><td></td><td></td></tr>").join("")}</tbody></table>
+          ${await foot(e.source, "el-presidente-setup")}
         </section>`,
       ],
       "8.5in 11in",

@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { Children } from "react";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { FaqList } from "@/components/sections/faq-list";
 import { ArticleJsonLd, FaqJsonLd } from "@/components/seo/app-json-ld";
+import { AppCard } from "@/components/sections/app-card/app-card";
 import { StoreButtons } from "@/components/ui/store-buttons";
+import { guideCards } from "@/content/app-cards";
 import { guideArt } from "@/content/guide-art";
 import { allGuides, guidePath, type Guide } from "@/content/guides";
 import styles from "./guides.module.css";
@@ -62,7 +65,7 @@ export function GuidePage({ guide, children }: { guide: Guide; children: React.R
               </div>
             )}
           </header>
-          <div className={styles.body}>{children}</div>
+          <div className={styles.body}>{withCard(children, guide.section === "drills" ? `drills/${guide.slug || "hub"}` : guide.slug)}</div>
           <section className={styles.handoff} data-track-view="guide_handoff" aria-label="Get the app">
             <p>{guide.handoff}</p>
             <StoreButtons placement={`${drill ? "drill" : "guide"}_${guide.slug || "hub"}`} label="free" ownStore />
@@ -82,6 +85,16 @@ export function GuidePage({ guide, children }: { guide: Guide; children: React.R
       <FaqJsonLd items={guide.faq} />
     </>
   );
+}
+
+/** The guide's children with the app card placed after its section. */
+function withCard(children: React.ReactNode, slug: string) {
+  const card = guideCards[slug];
+  if (!card) return children;
+  const list = Children.toArray(children);
+  const at = Math.min(card.after + 1, list.length);
+  list.splice(at, 0, <AppCard key="app-card" content={card} placement="guide_card" section="guide_card" campaign={`guide_${slug.replace("/", "_")}`} />);
+  return list;
 }
 
 function DownloadIcon() {
