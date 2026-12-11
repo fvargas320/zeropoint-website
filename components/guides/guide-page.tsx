@@ -6,11 +6,11 @@ import { FaqList } from "@/components/sections/faq-list";
 import { ArticleJsonLd, FaqJsonLd } from "@/components/seo/app-json-ld";
 import { StoreButtons } from "@/components/ui/store-buttons";
 import { guideArt } from "@/content/guide-art";
-import { guides, type Guide } from "@/content/guides";
+import { allGuides, guidePath, type Guide } from "@/content/guides";
 import styles from "./guides.module.css";
 
 export function guideMetadata(guide: Guide): Metadata {
-  const path = `/guides/${guide.slug}`;
+  const path = guidePath(guide);
   return {
     title: guide.title,
     description: guide.description,
@@ -25,16 +25,17 @@ const dateLabel = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateStri
     checked against, the body (tables first), one calculator, one printable,
     one hand-off to the app, then the FAQ. */
 export function GuidePage({ guide, children }: { guide: Guide; children: React.ReactNode }) {
-  const art = guideArt[guide.slug];
-  const path = `/guides/${guide.slug}`;
-  const related = (guide.related ?? []).map((s) => guides.find((g) => g.slug === s)).filter((g): g is Guide => Boolean(g));
+  const art = guideArt[guide.art ?? guide.slug];
+  const path = guidePath(guide);
+  const drill = guide.section === "drills";
+  const related = (guide.related ?? []).map((s) => allGuides.find((g) => (g.art ?? g.slug) === s)).filter((g): g is Guide => Boolean(g));
   return (
     <>
       <SiteHeader />
       <main id="main">
         <article className={`wrap ${styles.page}`}>
           <nav className={styles.crumbs} aria-label="Breadcrumb">
-            <a href="/guides">Guides</a><span aria-hidden="true">/</span><span>{guide.crumb}</span>
+            {drill && guide.slug ? <a href="/drills">Drills</a> : <a href="/guides">Guides</a>}<span aria-hidden="true">/</span><span>{guide.crumb}</span>
           </nav>
           <header className={styles.head}>
             <div className={styles.intro}>
@@ -42,7 +43,7 @@ export function GuidePage({ guide, children }: { guide: Guide; children: React.R
               <h1>{guide.h1}</h1>
               <p className={styles.answer}>{guide.answer}</p>
               <p className={styles.rules}>
-                Rules as of {guide.rules}. Updated <time dateTime={guide.updated}>{dateLabel(guide.updated)}</time>.
+                {drill ? "Sources as of" : "Rules as of"} {guide.rules}. Updated <time dateTime={guide.updated}>{dateLabel(guide.updated)}</time>.
               </p>
               {(guide.tool || guide.download) && (
                 <div className={styles.actions}>
@@ -64,15 +65,15 @@ export function GuidePage({ guide, children }: { guide: Guide; children: React.R
           <div className={styles.body}>{children}</div>
           <section className={styles.handoff} data-track-view="guide_handoff" aria-label="Get the app">
             <p>{guide.handoff}</p>
-            <StoreButtons placement={`guide_${guide.slug}`} label="free" ownStore />
+            <StoreButtons placement={`${drill ? "drill" : "guide"}_${guide.slug || "hub"}`} label="free" ownStore />
           </section>
           {related.length > 0 && (
-            <nav className={styles.more} aria-label="More guides">
-              {related.map((g) => <a key={g.slug} href={`/guides/${g.slug}`}>{g.crumb}</a>)}
+            <nav className={styles.more} aria-label={drill ? "More drills" : "More guides"}>
+              {related.map((g) => <a key={guidePath(g)} href={guidePath(g)}>{g.crumb}</a>)}
               <a href="/tools">Free calculators</a>
             </nav>
           )}
-          <p className={styles.disclaimer}>Not affiliated with USPSA, IDPA, SCSA or PractiScore. Always check the current rulebook before a match.</p>
+          <p className={styles.disclaimer}>{drill ? "Not affiliated with USPSA, IDPA, SCSA or PractiScore. Follow your range's rules." : "Not affiliated with USPSA, IDPA, SCSA or PractiScore. Always check the current rulebook before a match."}</p>
         </article>
         <FaqList items={guide.faq} title="Questions." eyebrow="" />
       </main>

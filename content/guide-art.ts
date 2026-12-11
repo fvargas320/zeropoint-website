@@ -10,6 +10,11 @@ import howOftenToCleanYourGun from "@/assets/images/guides/how-often-to-clean-yo
 import bestShootingLogApps from "@/assets/images/guides/best-shooting-log-apps.webp";
 import matchResultsApps from "@/assets/images/guides/match-results-apps.webp";
 import guidesHub from "@/assets/images/guides/guides-hub.webp";
+import drillsHub from "@/assets/images/guides/drills-hub.webp";
+import billDrill from "@/assets/images/guides/bill-drill.webp";
+import mozambiqueDrill from "@/assets/images/guides/mozambique-drill.webp";
+import elPresidente from "@/assets/images/guides/el-presidente.webp";
+import dotTorture from "@/assets/images/guides/dot-torture.webp";
 
 // Hero art for each guide (fal.ai GPT Image 2.5 flare, picked from three
 // variants each; the others are in docs/design/seo-guides/).
@@ -24,5 +29,10 @@ export const guideArt: Record<string, { src: StaticImageData; alt: string }> = {
   "how-often-to-clean-your-gun": { src: howOftenToCleanYourGun, alt: "A cleaning kit laid out flat: a brass bore brush, a nylon brush, an amber oil dropper bottle, white cotton patches, a grey cloth and a coiled cleaning cable." },
   "best-shooting-log-apps": { src: bestShootingLogApps, alt: "A stack of worn paper range log sheets and a spiral notebook held with masking tape, with a printed bullseye and two brass casings on top." },
   "match-results-apps": { src: matchResultsApps, alt: "A clipboard of blank score sheets with a yellow pencil, next to sheets of tan and black round target pasters." },
+  "drills-hub": { src: drillsHub, alt: "A clipboard holding a blank printed table, a stack of round paper targets, a yellow tape measure and four brass casings." },
+  "bill-drill": { src: billDrill, alt: "A tan cardboard practical-shooting target taped at the top, with six bullet holes in one tight group in the middle of the body and six brass casings in front." },
+  "mozambique-drill": { src: mozambiqueDrill, alt: "A plain tan cardboard target taped at the top, with two bullet holes in the body and one in the head, and three brass casings in front." },
+  "el-presidente": { src: elPresidente, alt: "Three tan cardboard practical-shooting targets on wooden stakes in a row, each with two bullet holes in the body." },
+  "dot-torture": { src: dotTorture, alt: "A white paper target with ten black dots in two rows, stapled to a cardboard backer, with holes in the dots, a roll of masking tape and brass casings." },
   "guides-hub": { src: guidesHub, alt: "A fanned stack of tan reference cards with simple target and cartridge drawings, taped together, beside a single brass casing." },
 };

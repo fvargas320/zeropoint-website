@@ -61,3 +61,7 @@
 .hub h2 { font-size: var(--fs-h3); letter-spacing: -0.015em; line-height: 1.25; }
 .hubIntro { max-width: 46rem; }
 .hubIntro h1 { margin-top: 4px; font-size: clamp(38px, 4.4vw, 64px); line-height: 1.04; }
+.hub h3 { font-size: var(--fs-h3); letter-spacing: -0.015em; line-height: 1.25; margin: 0; }
+.section .hub { padding-left: 0; margin-top: 20px; }
+.section .hub li { margin-top: 0; max-width: none; }
+.section .hub a { color: inherit; font-weight: inherit; }
