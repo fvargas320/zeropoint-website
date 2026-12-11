@@ -94,7 +94,7 @@ function DownloadIcon() {
 /** A section with a question heading, for the guide body. */
 export function GuideSection({ id, title, children }: { id?: string; title: string; children: React.ReactNode }) {
   return (
-    <section id={id} className={styles.section}>
+    <section id={id} className={styles.section} data-track-view={`guide:${title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`}>
       <h2>{title}</h2>
       {children}
     </section>

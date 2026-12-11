@@ -36,6 +36,16 @@ export const matchesNav: MenuLink[] = [
   { href: "/idpa", label: "IDPA", note: "See where your seconds went" },
 ];
 
+/** The header's Resources menu: the two hubs first, then the pages people
+    search for most. Every guide and tool is also in the footer. */
+export const resourcesNav: MenuLink[] = [
+  { href: "/guides", label: "All guides", note: "Targets, divisions, classes and results" },
+  { href: "/tools", label: "Free calculators", note: "Hit factor, power factor, classification" },
+  { href: "/guides/uspsa-target-dimensions", label: "Target dimensions", note: "USPSA and IDPA, with free to-scale PDFs" },
+  { href: "/guides/practiscore-results", label: "Reading PractiScore results", note: "Hit factor, stage points and percent" },
+  { href: "/guides/idpa-vs-uspsa", label: "IDPA vs USPSA", note: "Scoring, divisions and classes side by side" },
+];
+
 export const legalNav: Link[] = [
   { href: "/privacy", label: "Privacy" },
   { href: "/terms", label: "Terms" },

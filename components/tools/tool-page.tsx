@@ -42,7 +42,7 @@ export function ToolPage({ tool, children, table }: { tool: Tool; children: Reac
             <p className="lede">{tool.lede}</p>
           </div>
           <div className={styles.layout}>
-            {children}
+            <div data-tool={tool.slug} style={{ minWidth: 0 }}>{children}</div>
             <div className={styles.explain}>
               {tool.explain.map((e) => (
                 <section key={e.q}>
