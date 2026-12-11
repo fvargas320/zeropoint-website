@@ -34,10 +34,9 @@ export const idpa = {
 
 type Crop = [number, number, number, number];
 
-/** The hero: the app first, the timer over its screen, then the flip board
-    under it. Every figure is the demo match's. */
+/** The hero: the app first, then the flip board under it. Every figure is
+    the demo match's. */
 export const idpaHero = {
-  timer: { label: "Match time", match: "Tri-County · CO", value: "106.91" },
   /** What the app does, one row each, with the demo match's figure as the example. */
   boardTitle: "What ZeroPoint does with IDPA results.",
   board: [

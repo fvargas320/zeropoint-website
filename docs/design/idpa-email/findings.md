@@ -18,7 +18,10 @@ Ranked by what costs installs first.
 | 6 | No in-body links to the IDPA tools and guides; they are only in menus. | SEO | Links from scoring (score calculator, target zones), 5x5 (classifier calculator, divisions and classes guide), steps (PractiScore results guide). | S |
 | 7 | Schema: the app is only nested inside `WebPage.about`, so crawlers report "FAQPage only". Tool pages carry a `WebApplication` with no rating or reviews, which validators flag as an error at `@graph/0`. | SEO | Top-level `MobileApplication` (a SoftwareApplication) with the real 5.0 / 5 ratings and free offer, plus `WebPage` and `BreadcrumbList`; `FAQPage` kept. Tool pages: `WebPage` + `BreadcrumbList`. | S |
 | 8 | Desktop: the 01 section repeats the app identity and both store buttons just below the hero's. | screen-rules 2 | Removed; the hero, the QR dock and the closing keep the stores. | S |
-| 9 | The hero LCD "Match time" card reads like a shot timer on a phone, and the 1.5 app has none. | owner rule: released screens only | Hidden on phones. Desktop keeps it as the match time figure; owner to decide. | S |
+| 9 | The hero LCD "Match time" card reads like a shot timer, and the 1.5 app has none. | owner rule: released screens only | Removed on every screen size (owner, 2026-12-10). | S |
+| 10 | On the phone first screen only the result line of the match screen shows; the "where the time went" payoff sits below the fold. | customer-lens "payoff" | The phone sits 27% of its width higher (the photo top is cut, with a fade), so "Where the time went" shows at y≈622 of 667 while the h1, line, button and Open in the app stay put. | S |
+
+Desktop pass (1280, 1440, 1920, 2000): no text crosses the right edge and nothing is clipped except the screen-reader-only labels; every section sits in the centred 1440 px column, so there are no empty half-screens. Pairs: `before|after-first-{1280,1440,1920,2000}.jpg` and `before|after-full-*.jpg` (full pages scaled to 1200 px wide).
 
 Checked and fine as is:
 

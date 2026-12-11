@@ -1,5 +1,4 @@
 import { Phone } from "@/components/media/phone";
-import { CountUp } from "@/components/motion/count-up";
 import { FlipIn } from "@/components/motion/flip-in";
 import { FlipTiles } from "@/components/ui/flip-tiles";
 import { OpenInApp } from "@/components/ui/open-in-app";
@@ -10,12 +9,12 @@ import { idpa, idpaHero } from "@/content/idpa";
 import { AppIdentity } from "./app-identity";
 import styles from "./idpa-hero.module.css";
 
-/** The dark opening: the app (icon, rating, a big phone with the match time
-    over its screen), then what the app does, a row per feature with the demo
+/** The dark opening: the app (icon, rating, a big phone with the real match
+    screen; no timer card, the 1.5 app has no shot timer), then what the app does, a row per feature with the demo
     match's figure on flip tiles. Phones show only the first part, with the
     top of the real match screen under the store button. */
 export async function IdpaHero() {
-  const { timer, boardTitle, board } = idpaHero;
+  const { boardTitle, board } = idpaHero;
   // Every row gets as many tiles as the longest figure, so none starts on a blank.
   const slots = Math.max(...board.map((r) => r.value.length));
   return (
@@ -36,10 +35,6 @@ export async function IdpaHero() {
           <div className={styles.art} aria-hidden="true">
             <TargetDisc className={styles.disc} />
             <Phone screen="idpaMatch" sizes="(min-width: 900px) 340px, min(70vw, 300px)" priority className={styles.phone} />
-            <div className={styles.timer}>
-              <p className={styles.bar}><span>{timer.label}</span><b>{timer.match}</b></p>
-              <p className={styles.lcd}><CountUp value={Number(timer.value)} decimals={2} durationMs={900} delayMs={300} /></p>
-            </div>
           </div>
         </div>
         <h2 id="does-title" className={styles.boardTitle}>{boardTitle}</h2>
