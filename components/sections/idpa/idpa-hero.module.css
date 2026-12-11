@@ -19,10 +19,6 @@
 .art { position: relative; height: 520px; }
 .disc { position: absolute; right: -14%; top: 12%; width: 110%; filter: drop-shadow(0 30px 60px #0008); }
 .art .phone { position: absolute; right: 8%; top: 0; width: 64%; rotate: 3deg; box-shadow: 0 50px 90px -30px #000, 0 20px 30px -16px #000; }
-.timer { position: absolute; z-index: 2; left: 0; bottom: 0; width: 84%; padding: 14px 18px; border-radius: 28px; background: linear-gradient(180deg, #1b1a17, #0b0b0a); box-shadow: inset 0 0 0 1px #ffffff14, inset 0 2px 0 #ffffff0d, 0 40px 80px -30px #000; }
-.bar { display: flex; justify-content: space-between; gap: 12px; color: var(--on-dark-2); font-size: 13px; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase; }
-.bar b { display: none; color: var(--orange-on-dark); }
-.lcd { margin-top: 6px; padding: 4px 14px 8px; border-radius: 14px; background: #0a0503; box-shadow: inset 0 0 0 1px #ffffff14; color: var(--orange); font-size: 17vw; font-weight: 800; letter-spacing: -0.02em; line-height: 1; text-align: right; font-variant-numeric: tabular-nums; }
 
 /* The flip board: one row per figure, under a line that says why it matters. */
 .boardTitle { margin-top: clamp(40px, 4.4vw, 72px); color: var(--on-dark); font-size: clamp(24px, 2.6vw, 40px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; }
@@ -32,56 +28,45 @@
 .k { color: var(--on-dark); font-size: clamp(19px, 1.7vw, 26px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; }
 .k small { display: block; max-width: 52ch; margin-top: 6px; color: var(--on-dark-2); font-size: clamp(14px, 1.1vw, 16px); font-weight: 500; letter-spacing: 0; line-height: 1.45; }
 
-@media (min-width: 380px) { .board li { --tile-w: 44px; } }
 @media (min-width: 900px) {
   .top { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 72px); }
   .art { height: clamp(560px, 50vw, 700px); }
   .disc { right: -4%; top: 10%; width: 88%; }
   .art .phone { right: 14%; width: clamp(250px, 25vw, 340px); }
-  .timer { left: -4%; bottom: 5%; width: min(80%, 440px); }
-  .bar b { display: inline; }
-  .lcd { font-size: clamp(64px, 6.8vw, 112px); }
   .board li { flex-direction: row; align-items: center; justify-content: space-between; gap: 24px; --tile-w: clamp(34px, 3.6vw, 58px); --tile-h: clamp(48px, 5vw, 80px); --tile-fs: clamp(24px, 2.6vw, 44px); }
 }
-@media (max-width: 340px) { .board li { --tile-w: 36px; --tile-h: 48px; --tile-fs: 24px; } }
 
-/* Phones: a shorter opening. The board turns into compact rows (label left,
-   tiles right, no blank tiles) so the whole match fits on one screen. */
+/* Phones (the email visitor): h1, one line, one store button and the real
+   match screen all fit on a 375x667 first screen. The flip board stays on
+   wide screens; the five screens and 02 below say the same. */
 @media (max-width: 899px) {
-  .hero { padding: 32px 0 40px; }
-  .id { margin-bottom: 22px; }
-  .hero :global(a[data-deep-link]) { font-size: 15px; }
-  .art { height: 470px; }
-  .art .phone { width: 58%; right: 10%; }
-  .timer { width: 78%; padding: 10px 14px; border-radius: 22px; }
-  .bar { font-size: 11px; }
-  .lcd { font-size: min(15vw, 64px); }
-  .boardTitle { margin-top: 32px; }
-  .board { margin-top: 12px; }
-  .board li { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; padding: 10px 0; --tile-w: 26px; --tile-h: 36px; --tile-fs: 19px; --tile-gap: 4px; }
-  .board li i[data-off] { display: none; }
-  /* The sentences need the width: tiles go under them. */
-  .board li { flex-direction: column; align-items: flex-start; gap: 12px; padding: 16px 0; }
-  .k { min-width: 0; font-size: 18px; }
-  .k small { margin-top: 4px; font-size: 14px; }
-}
-@media (max-width: 359px) { .board li { --tile-w: 23px; --tile-h: 32px; --tile-fs: 17px; --tile-gap: 3px; } .k { font-size: 15px; } }
-
-/* The shot timer counts up on load (CountUp); until it starts, hide the
-   final number so it doesn't flash first. No JS or reduced motion: shown. */
-@media (prefers-reduced-motion: no-preference) {
-  :global(.js) .lcd [data-count="wait"] { visibility: hidden; }
+  .hero { padding: 20px 0 0; }
+  .id { margin-bottom: 18px; }
+  .hero h1 { font-size: clamp(38px, 11.4vw, 52px); }
+  .lede { margin-top: 12px; font-size: 17px; }
+  .stores { --stores-gap: 20px; }
+  .hero :global([data-placement="idpa-hero"] a[data-store]) { min-height: 56px; }
+  .hero :global(a[data-deep-link]) { min-height: 44px; font-size: 15px; }
+  .top :global(p:has(> a[data-deep-link])) { margin-top: 8px; }
+  /* The match page from its result line down: 106.91 s, 13th of 30, behind
+     the winner, and "Where the time went" peeking in on a 375x667 screen.
+     The phone sits 27% of its width up, so the photo's top is cut off. */
+  .top { gap: 4px; }
+  .art { height: min(78vw, 340px); overflow: hidden; margin-inline: calc(-1 * var(--gutter)); }
+  .art .phone { left: 0; right: 0; top: calc(-0.27 * min(70vw, 300px)); width: min(70%, 300px); margin-inline: auto; rotate: 0deg; }
+  .disc { right: auto; left: 50%; top: 8%; width: 120%; translate: -50% 0; }
+  .boardTitle, .board { display: none; }
+  /* Fade both cut edges into the dark: the phone's top, and the bottom into the next section. */
+  .art::before { content: ""; position: absolute; inset: 0 0 auto; height: 32px; background: linear-gradient(var(--night), transparent); z-index: 2; }
+  .art::after { content: ""; position: absolute; inset: auto 0 0; height: 72px; background: linear-gradient(transparent, var(--night)); z-index: 2; }
 }
 
-/* First paint: the disc grows in, the phone settles into its tilt, the timer
-   card slides up, then the count-up runs. CSS only, so it starts before JS.
+/* First paint: the disc grows in, the phone settles into its tilt. CSS only, so it starts before JS.
    Transform only: the phone (the priority image) never fades, so LCP and
    layout are untouched. Reduced motion: everything in place. */
 @media (prefers-reduced-motion: no-preference) {
   .disc { animation: hero-disc 0.7s var(--ease-out) both; }
   .art .phone { animation: hero-phone 0.8s var(--ease-out) 0.12s both; }
-  .timer { animation: hero-timer 0.5s var(--ease-out) 0.4s both; }
 }
 @keyframes hero-disc { from { scale: 0.92; } }
 @keyframes hero-phone { from { translate: 0 28px; rotate: 6deg; } }
-@keyframes hero-timer { from { translate: 0 12px; } }

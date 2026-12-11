@@ -17,7 +17,13 @@ export const toolCards: Record<string, AppCardContent> = {
   "power-factor-calculator": { screen: "inventory", title: "Never run out of ammo.", line: "Rounds come off your stock as you log, with a low-stock alert." },
 };
 
+// Drill pages are keyed "drills/<slug>" ("drills/hub" for /drills).
 export const guideCards: Record<string, AppCardContent & { after: number }> = {
+  "drills/hub": { screen: "train", title: "Your drill times, tracked.", line: "Log Bill Drill, El Presidente and Dot Torture runs and keep your personal bests.", after: 1 },
+  "drills/bill-drill": { screen: "train", title: "Beat your Bill Drill time.", line: "Log every run in ZeroPoint and keep your personal best.", after: 2 },
+  "drills/mozambique-drill": { screen: "train", title: "Track every run.", line: "Log your drills in ZeroPoint and keep your personal bests.", after: 1 },
+  "drills/el-presidente": { screen: "train", title: "Beat your El Presidente time.", line: "Log every run in ZeroPoint and keep your personal best.", after: 2 },
+  "drills/dot-torture": { screen: "train", title: "Track your Dot Torture score.", line: "Log every run in ZeroPoint and keep your personal best.", after: 2 },
   "uspsa-target-dimensions": { screen: "uspsaMatch", title: "See what every hit cost you.", line: "Import your match for a stage-by-stage breakdown.", after: 2 },
   "idpa-target-dimensions": { screen: "idpaStage", title: "See what every point down cost.", line: "Import your match for a stage-by-stage breakdown.", after: 2 },
   "practiscore-results": { screen: "uspsaImport", title: "Your results, in three taps.", line: "Share from PractiScore to ZeroPoint for the full breakdown.", after: 1 },

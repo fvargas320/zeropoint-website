@@ -17,10 +17,18 @@
   .n { font-size: clamp(110px, 11vw, 180px); }
 }
 
-/* Phones: one number style, smaller, beside nothing else to compete with. */
+.more { margin-top: 20px; color: var(--muted); font-size: var(--fs-small); }
+.more a { color: var(--orange-text); font-weight: 700; text-underline-offset: 4px; }
+
+/* Phones: the film shows the steps, so they become three short rows (number,
+   title, one line) without the screen crops. */
 @media (max-width: 899px) {
   .section { padding: 56px 0; }
-  .n { font-size: 56px; color: var(--orange-large); -webkit-text-stroke: 0; }
-  .step h3 { margin-top: 12px; }
-  .visual { padding-top: 18px; }
+  .steps { gap: 0; margin-top: 20px; border-radius: var(--radius-lg); background: var(--surface); box-shadow: var(--shadow-card); }
+  .step { display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: 12px; padding: 16px 18px; border-radius: 0; background: none; box-shadow: none; }
+  .step + .step { border-top: 1px solid var(--line); }
+  .n { grid-row: span 2; font-size: 36px; line-height: 1; color: var(--orange-large); -webkit-text-stroke: 0; }
+  .step h3 { margin-top: 0; font-size: 19px; }
+  .step p { margin-top: 2px; }
+  .visual { display: none; }
 }

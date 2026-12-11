@@ -32,16 +32,20 @@ export const metadata: Metadata = {
 export const revalidate = 3600;
 
 // Where the idpa.com ad and the IDPA email land. Two acts: a dark opening
-// (the app, the shot timer, the flip board, five real screens), then a paper
-// sheet rising over it (02 metrics, 03 score/place/gap, 04 steps, 05 scoring,
-// 06 class times, 07 pricing, 08 questions), and a dark sheet for the close.
+// (the app, the flip board, five real screens), then a paper sheet rising
+// over it (02 metrics, 03 score/place/gap, 04 steps, 05 scoring, 06 class
+// times, 07 pricing, 08 questions), and a dark sheet for the close. Phones
+// get the short cut (about 9 screens): no flip board, no 03 (its figures sit
+// in 02), compact steps; see docs/design/idpa-email/findings.md.
 // Each section opens on its heading alone. The App Store link
 // carries ct=idpa; phones also get "Open in the app" (zeropoint://sport/idpa).
 export default async function IdpaPage() {
   const faq = idpaFaq(await matchesLive());
   return (
     <>
-      <SiteHeader dark />
+      {/* Phones: the header scrolls away with the hero and the slim store bar
+          takes its place, so only one sticky action is ever on screen. */}
+      <SiteHeader dark landing />
       <main id="main">
         <IdpaHero />
         <AppScreens />
@@ -55,7 +59,7 @@ export default async function IdpaPage() {
         <IdpaClosing />
       </main>
       <SiteFooter dark />
-      <StickyStoreBar watchId="idpa-stores" campaign={idpa.campaign} />
+      <StickyStoreBar watchId="idpa-stores" campaign={idpa.campaign} top />
       {/* 24 of 31 visitors from the idpa.com tile were on a computer: keep a QR in reach. */}
       <DesktopQrDock watchId="idpa-stores" hideNearId="download"><QrInstall campaign={idpa.campaign} /></DesktopQrDock>
       <FaqJsonLd items={faq} />

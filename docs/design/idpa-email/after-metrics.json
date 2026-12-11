@@ -1,0 +1,284 @@
+{
+  "375": {
+    "height": 8652,
+    "overflow": false,
+    "secs": [
+      {
+        "id": "hero-title",
+        "h": 728,
+        "title": "Your IDPA match, explained."
+      },
+      {
+        "id": "app",
+        "h": 659,
+        "title": "IDPA scores, stages and class in one app."
+      },
+      {
+        "id": "metrics",
+        "h": 767,
+        "title": "Your IDPA stats at a glance."
+      },
+      {
+        "id": "features",
+        "h": 0,
+        "title": "Your IDPA score, place and gap."
+      },
+      {
+        "id": "how",
+        "h": 890,
+        "title": "Import IDPA results in three steps."
+      },
+      {
+        "id": "scoring",
+        "h": 1095,
+        "title": "How IDPA scoring works."
+      },
+      {
+        "id": "classifier",
+        "h": 939,
+        "title": "IDPA 5x5 classifier times."
+      },
+      {
+        "id": "pricing",
+        "h": 983,
+        "title": "Free to start. Pro for more."
+      },
+      {
+        "id": "faq",
+        "h": 958,
+        "title": "IDPA questions, answered."
+      },
+      {
+        "id": "download",
+        "h": 679,
+        "title": "Your next match, in seconds."
+      }
+    ],
+    "sizes": [
+      "12px",
+      "13px",
+      "14px",
+      "15px",
+      "17px",
+      "18px",
+      "19px",
+      "22px",
+      "24.32px",
+      "34.2px",
+      "36px",
+      "63.75px",
+      "64px"
+    ],
+    "visibleStoreButtons": 3
+  },
+  "390": {
+    "height": 8632,
+    "overflow": false,
+    "secs": [
+      {
+        "id": "hero-title",
+        "h": 745,
+        "title": "Your IDPA match, explained."
+      },
+      {
+        "id": "app",
+        "h": 678,
+        "title": "IDPA scores, stages and class in one app."
+      },
+      {
+        "id": "metrics",
+        "h": 782,
+        "title": "Your IDPA stats at a glance."
+      },
+      {
+        "id": "features",
+        "h": 0,
+        "title": "Your IDPA score, place and gap."
+      },
+      {
+        "id": "how",
+        "h": 905,
+        "title": "Import IDPA results in three steps."
+      },
+      {
+        "id": "scoring",
+        "h": 1074,
+        "title": "How IDPA scoring works."
+      },
+      {
+        "id": "classifier",
+        "h": 939,
+        "title": "IDPA 5x5 classifier times."
+      },
+      {
+        "id": "pricing",
+        "h": 983,
+        "title": "Free to start. Pro for more."
+      },
+      {
+        "id": "faq",
+        "h": 958,
+        "title": "IDPA questions, answered."
+      },
+      {
+        "id": "download",
+        "h": 684,
+        "title": "Your next match, in seconds."
+      }
+    ],
+    "sizes": [
+      "12px",
+      "13px",
+      "14px",
+      "15px",
+      "17px",
+      "18px",
+      "19px",
+      "22px",
+      "24.32px",
+      "35.568px",
+      "36px",
+      "64px",
+      "66.3px"
+    ],
+    "visibleStoreButtons": 3
+  },
+  "1440": {
+    "height": 13730,
+    "overflow": false,
+    "secs": [
+      {
+        "id": "hero-title",
+        "h": 1367,
+        "title": "Your IDPA match, explained."
+      },
+      {
+        "id": "app",
+        "h": 1027,
+        "title": "IDPA scores, stages and class in one app."
+      },
+      {
+        "id": "metrics",
+        "h": 1123,
+        "title": "Your IDPA stats at a glance."
+      },
+      {
+        "id": "features",
+        "h": 2631,
+        "title": "Your IDPA score, place and gap."
+      },
+      {
+        "id": "how",
+        "h": 1719,
+        "title": "Import IDPA results in three steps."
+      },
+      {
+        "id": "scoring",
+        "h": 1248,
+        "title": "How IDPA scoring works."
+      },
+      {
+        "id": "classifier",
+        "h": 1190,
+        "title": "IDPA 5x5 classifier times."
+      },
+      {
+        "id": "pricing",
+        "h": 775,
+        "title": "Free to start. Pro for more."
+      },
+      {
+        "id": "faq",
+        "h": 1025,
+        "title": "IDPA questions, answered."
+      },
+      {
+        "id": "download",
+        "h": 1193,
+        "title": "Your next match, in seconds."
+      }
+    ],
+    "sizes": [
+      "12px",
+      "13px",
+      "15px",
+      "15.38px",
+      "15.84px",
+      "17px",
+      "17.82px",
+      "21.08px",
+      "21.6px",
+      "23.04px",
+      "24.48px",
+      "28.8px",
+      "38.304px",
+      "43.2px",
+      "82.08px",
+      "97.92px",
+      "100.8px",
+      "158.4px"
+    ],
+    "visibleStoreButtons": 4
+  },
+  "fold": {
+    "h1": {
+      "top": 163,
+      "bottom": 294
+    },
+    "stores": {
+      "top": 377,
+      "bottom": 433
+    },
+    "openInApp": {
+      "top": 441,
+      "bottom": 485
+    }
+  },
+  "overflow": {
+    "320": {
+      "sw": 320,
+      "iw": 320,
+      "wide": [
+        {},
+        {},
+        "phone_phone__37Ss5 idpa-closing_side__blB_v"
+      ]
+    },
+    "360": {
+      "sw": 360,
+      "iw": 360,
+      "wide": [
+        {},
+        {},
+        "phone_phone__37Ss5 idpa-closing_side__blB_v"
+      ]
+    },
+    "375": {
+      "sw": 375,
+      "iw": 375,
+      "wide": [
+        {},
+        {},
+        "phone_phone__37Ss5 idpa-closing_side__blB_v"
+      ]
+    },
+    "390": {
+      "sw": 390,
+      "iw": 390,
+      "wide": [
+        {},
+        {},
+        "phone_phone__37Ss5 idpa-closing_side__blB_v"
+      ]
+    },
+    "440": {
+      "sw": 440,
+      "iw": 440,
+      "wide": [
+        {},
+        {},
+        "phone_phone__37Ss5 idpa-closing_side__blB_v"
+      ]
+    }
+  }
+}

@@ -41,7 +41,7 @@ export default function GuidesHub() {
               </li>
             ))}
           </ul>
-          <p className={styles.disclaimer}>Free calculators: <a href="/tools">hit factor, power factor and classification</a>. Not affiliated with USPSA, IDPA, SCSA or PractiScore.</p>
+          <p className={styles.disclaimer}>Free calculators: <a href="/tools">hit factor, power factor and classification</a>. <a href="/drills">Pistol drills</a> with par times. Not affiliated with USPSA, IDPA, SCSA or PractiScore.</p>
         </div>
       </main>
       <SiteFooter />

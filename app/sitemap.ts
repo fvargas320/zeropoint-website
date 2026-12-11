@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { site } from "@/content/site";
-import { guides } from "@/content/guides";
+import { drills } from "@/content/drills";
+import { guidePath, guides } from "@/content/guides";
 import { tools } from "@/content/tools";
 
 // Every indexable page, with the date its content last changed. Bump the
@@ -13,6 +14,8 @@ const pages: [path: string, updated: string, priority: number][] = [
   ...tools.map((t): [string, string, number] => [`/tools/${t.slug}`, t.updated ?? "2026-12-07", 0.7]),
   ["/guides", "2026-12-10", 0.7],
   ...guides.map((g): [string, string, number] => [`/guides/${g.slug}`, g.updated, 0.7]),
+  ["/drills", "2026-12-10", 0.7],
+  ...drills.map((g): [string, string, number] => [guidePath(g), g.updated, 0.7]),
   ["/shooting-log-app", "2026-12-10", 0.6],
   ["/ammo-inventory-app", "2026-12-07", 0.6],
   ["/get", "2026-12-10", 0.5],

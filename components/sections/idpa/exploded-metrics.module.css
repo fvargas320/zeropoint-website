@@ -10,7 +10,7 @@
 .total small { margin-left: 0.06em; font-size: 0.38em; letter-spacing: -0.02em; }
 .total span { display: inline-block; margin-top: 14px; padding: 8px 16px; border-radius: var(--radius-pill); background: var(--ink); color: var(--paper); font-size: var(--fs-small); font-weight: 800; }
 .p0, .p2 { grid-column: 1 / -1; }
-.chip { align-self: start; padding: 12px 18px; border-radius: 18px; background: var(--surface); box-shadow: 0 1px 0 var(--line), 0 18px 36px -16px #1a1a1866; color: var(--muted); font-size: 14px; font-weight: 700; line-height: 1.2; }
+.chip { align-self: start; padding: 12px 18px; border-radius: 18px; background: var(--surface); box-shadow: 0 1px 0 var(--line), 0 18px 36px -16px #1a1a1866; color: var(--muted); font-size: 15px; font-weight: 700; line-height: 1.2; }
 .chip b { display: block; color: var(--ink); font-size: clamp(24px, 2.4vw, 38px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; }
 .chip[data-accent] { background: var(--orange); color: var(--on-orange); }
 .chip[data-accent] b { color: inherit; }
@@ -32,14 +32,15 @@
   .c0 { left: 31%; top: 6%; rotate: -5deg; }
   .c1 { right: 29%; bottom: 9%; rotate: 4deg; }
   .c2 { left: 34%; bottom: 4%; rotate: -2deg; }
+  .c3 { right: 30%; top: 10%; rotate: 4deg; }
 }
 
-/* Phones: one piece and the figures, not a pile of crops. The other screens
-   get their own space in the next section. */
+/* Phones: one piece and the four figures in a 2x2, not a pile of crops. On
+   phones this section also stands in for 03 (time, place, gap). */
 @media (max-width: 899px) {
   .sheet { padding: 48px 0 40px; }
   .p1, .p2, .p3 { display: none; }
-  .c0 { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 10px; }
+  .stage { row-gap: 16px; }
   /* On phones the stats read as plain figures on the sheet, not cards on a card. */
   .chip, .chip[data-accent] { padding: 12px 0 0; border-top: 1px solid var(--line); border-radius: 0; background: none; box-shadow: none; color: var(--muted); }
   .chip b { font-size: 26px; }

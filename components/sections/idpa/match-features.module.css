@@ -23,9 +23,11 @@
   .note[data-side="right"] { grid-column: 3; justify-self: end; text-align: right; }
 }
 
-/* Phones: claim, screen, notes. The big number is already on the screen. */
+/* Phones: left out. Its three figures (time, place, gap to the winner) are
+   the chips in 02 and its screens are in the swipe row, so on a phone it was
+   2,300px of repeats. Kept in the HTML for search. */
 @media (max-width: 899px) {
-  .section { padding: 56px 0; }
+  .section { display: none; }
   .feature { gap: 16px; padding: 32px 0; }
   .feature:first-of-type { margin-top: 20px; }
   .stat { display: none; }

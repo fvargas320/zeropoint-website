@@ -1,4 +1,4 @@
-import { guides } from "@/content/guides";
+import { allGuides } from "@/content/guides";
 import { tools } from "@/content/tools";
 import { shareCard } from "./share-card";
 
@@ -23,6 +23,11 @@ const guideCards: Record<string, { lines: Lines; screens: Screens; tape: string;
   "how-often-to-clean-your-gun": { lines: ["How often to", "clean your gun."], screens: log, tape: "What the makers say", size: 76 },
   "best-shooting-log-apps": { lines: ["Shooting log apps,", "compared."], screens: log, tape: "Dec 2026", size: 72 },
   "match-results-apps": { lines: ["Match results", "apps, compared."], screens: uspsa, tape: "Dec 2026", size: 76 },
+  "drills-hub": { lines: ["Pistol drills,", "with par times."], screens: log, tape: "5x5 · Bill Drill · El Prez", size: 76 },
+  "bill-drill": { lines: ["The Bill", "Drill."], screens: log, tape: "6 shots · 7 yards" },
+  "mozambique-drill": { lines: ["The Mozambique", "drill."], screens: log, tape: "Two body, one head", size: 76 },
+  "el-presidente": { lines: ["El", "Presidente."], screens: log, tape: "Free setup sheet" },
+  "dot-torture": { lines: ["Dot", "Torture."], screens: log, tape: "Free printable target" },
 };
 
 const toolCards: Record<string, { lines: Lines; screens: Screens; tape: string; size?: number }> = {
@@ -35,7 +40,7 @@ const toolCards: Record<string, { lines: Lines; screens: Screens; tape: string; 
 };
 
 export function guideOg(slug: string) {
-  const g = guides.find((x) => x.slug === slug)!;
+  const g = byKey(slug);
   const c = guideCards[slug];
   return shareCard({ eyebrow: g.eyebrow, lines: c.lines, titleSize: c.size ?? 84, screens: c.screens, tape: c.tape });
 }
@@ -46,5 +51,11 @@ export function toolOg(slug: string) {
   return shareCard({ eyebrow: t.eyebrow, lines: c.lines, titleSize: c.size ?? 84, screens: c.screens, tape: c.tape });
 }
 
-export const guideOgAlt = (slug: string) => `${guides.find((x) => x.slug === slug)!.h1}: a ZeroPoint guide for match shooters.`;
+/** A guide or drill by its art key (its slug, or "drills-hub" for /drills). */
+const byKey = (key: string) => allGuides.find((x) => (x.art ?? x.slug) === key)!;
+
+export const guideOgAlt = (slug: string) => {
+  const g = byKey(slug);
+  return `${g.h1}: a ZeroPoint ${g.section === "drills" ? "drill guide" : "guide for match shooters"}.`;
+};
 export const toolOgAlt = (slug: string) => `${tools.find((x) => x.slug === slug)!.h1}: a free tool from ZeroPoint.`;

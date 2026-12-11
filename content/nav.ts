@@ -1,4 +1,5 @@
-import { guides } from "./guides";
+import { drills } from "./drills";
+import { guidePath, guides } from "./guides";
 import { tools } from "./tools";
 
 export type Link = { href: string; label: string };
@@ -36,11 +37,12 @@ export const matchesNav: MenuLink[] = [
   { href: "/idpa", label: "IDPA", note: "See where your seconds went" },
 ];
 
-/** The header's Resources menu: the two hubs first, then the pages people
+/** The header's Resources menu: the hubs first, then the pages people
     search for most. Every guide and tool is also in the footer. */
 export const resourcesNav: MenuLink[] = [
   { href: "/guides", label: "All guides", note: "Targets, divisions, classes and results" },
   { href: "/tools", label: "Free calculators", note: "Hit factor, power factor, classification" },
+  { href: "/drills", label: "Pistol drills", note: "Bill Drill, El Presidente, Dot Torture, par times" },
   { href: "/guides/uspsa-target-dimensions", label: "Target dimensions", note: "USPSA and IDPA, with free to-scale PDFs" },
   { href: "/guides/practiscore-results", label: "Reading PractiScore results", note: "Hit factor, stage points and percent" },
   { href: "/guides/idpa-vs-uspsa", label: "IDPA vs USPSA", note: "Scoring, divisions and classes side by side" },
@@ -68,4 +70,5 @@ export const footerNav: Link[] = [
 export const footerGroups: { title: string; href: string; links: Link[] }[] = [
   { title: "Free tools", href: "/tools", links: tools.map((t) => ({ href: `/tools/${t.slug}`, label: t.h1 })) },
   { title: "Guides", href: "/guides", links: guides.map((g) => ({ href: `/guides/${g.slug}`, label: g.crumb })) },
+  { title: "Drills", href: "/drills", links: drills.map((g) => ({ href: guidePath(g), label: g.crumb })) },
 ];

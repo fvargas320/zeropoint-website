@@ -49,6 +49,33 @@ guide copy in `content/guides.ts` and `app/guides/*`, re-run
 | /guides/how-often-to-clean-your-gun | Glock after each firing, idle yearly (manual) / monthly (US site); SIG P320 daily or ≥ every 500 rounds; CZ each use, yearly–monthly idle; S&W, Ruger, Springfield triggers; NRA 3,000–5,000 spring cycles; NRA carry-gun advice | Maker manuals and NRA articles (URLs in facts file) |
 | /guides/best-shooting-log-apps, /guides/match-results-apps | Platforms, US prices, last-update dates, stated features | Store listings and official sites, 2026-12-10 |
 
+## Drills (/drills/*), checked 2026-12-10
+
+Raw notes with quotes: `docs/seo/facts/facts-drills.md`. Drills have no
+rulebook; each fact is from the originator's own page or published account,
+or two reputable sources that agree.
+
+| Page | Facts | Source |
+|---|---|---|
+| /drills/bill-drill | 6 rounds, 7 yd, from the holster, one IPSC/USPSA target, A zone only; ~2 s most-quoted goal; 3 s reasonable goal; credited to Bill Wilson (some say Bill Jordan or Bill Rogers); start hands at sides or surrender (sources differ) | https://pistol-training.com/drills/bill-drill ; https://www.shootingillustrated.com/content/the-bill-drill-a-history-and-how-to/ ; https://www.outdoorlife.com/guns/how-to-shoot-the-bill-drill/ ; https://ssusa.org/content/why-you-need-to-learn-the-bill-drill |
+| /drills/mozambique-drill | 2 body + 1 head; Mike Rousseau, Mozambican War of Independence (1964–74), Lourenço Marques airport; told Jeff Cooper, who named and taught it (Gunsite); "failure drill" from LAPD SWAT c. 1980; 8" body zone, ~4" head triangle; pause and assess before the head shot, not "bam-bam-bam"; no official distance or par | https://www.shootingillustrated.com/content/the-mozambique-drill-a-history-and-how-to ; https://www.americanrifleman.org/articles/2015/9/1/the-failure-drill ; https://www.americanrifleman.org/content/failure-drill-a-proven-strategy-to-stop-an-attacker |
+| /drills/el-presidente, setup PDF | Jeff Cooper; 3 targets 1 yd apart at 10 yd; back to targets, hands above shoulders; turn, draw, 2 each, reload, 2 each = 12; par 10 s all A; 12 s revolver; built to test a Latin American president's bodyguards | https://pistol-training.com/drills/el-presidente ; https://www.shootingillustrated.com/articles/2017/3/24/skills-check-el-presidente-drill ; https://www.handgunsmag.com/editorial/the-lengendary-el-presidente-shooting-drill/138137 |
+| /drills/dot-torture, target PDF | 50 rounds, ten 2" dots, start 3 yd, no time limit, pass 50/50; stage list (5/5/8/5/16/5/6); David Blinder's drill, Todd Louis Green's target; TDA version by Sean Leffler; geometry: Letter page, 2.00" dots, 1/12" outline, dot centres (4.25, 1.556), rows at 4.00/6.50/9.00, columns 1.30/4.25/7.20 in | https://pistol-training.com/drills/dot-torture ; https://pistol-training.com/drill-of-the-week-dot-torture/ ; target PDF https://pistol-training.com/wp-content/uploads/2008/04/dot-torture-target.pdf (geometry read from its drawing commands) |
+| /drills (Blake) | Ben Stoeger, *Skills and Drills*; 3 targets 1 yd apart at 7 yd; draw, 2 each = 6; goal 2.0 s; named for Blake Miguez, not invented by him; don't shoot past ~15 yd | https://www.benstoeger.com/live-fire-drill-blake-drill |
+| /drills (5x5) | Gila Hayes, *Personal Defense for Women*; 5 shots, 5" circle, 5 yd, 5 s; Claude Werner's 5-in-a-row (25 rounds) | https://www.shootingillustrated.com/content/defining-competency-the-5x5-drill/ ; https://www.activeresponsetraining.net/the-5-x-5-shooting-drill-and-some-thoughts-on-training |
+| /drills (doubles) | No single published standard, so none given | https://athlonoutdoors.com/article/doubles-drill/ (the one account found) |
+| App hand-off | ZeroPoint 1.5 ships Dot Torture, 5x5, Bill Drill, El Presidente and Failure to Stop (Mozambique) as built-in drills with personal bests; the shot timer is not released and is not mentioned | rangeai `lib/data/providers/drills_provider.dart` and `personal_bests_section.dart` at release commit 4684b27e |
+
+### Drills: left out (could not confirm)
+
+- Bill Wilson's own par time (2.0 s appears only second-hand); when and why the Bill Drill was made.
+- Mozambique: any distance or par time (none is published); the claim that the USMC officially named it "Failure to Stop" (the page lists "failure to stop" only as another name in use).
+- El Presidente: original spacing and distance (1 yd/10 yd vs 1 m/10 m; the page gives the modern setup and notes the other); the American Handgunner 1979 first-publication citation; Cooper's 5/2-point scoring with ±5 points per second (one source only); any hit-factor scoring; the claim that the name came from IPSC adopting it.
+- Dot Torture: whether dot 1 starts with a draw (sheet: slow fire; drill page: draw); the page follows the sheet and notes the difference. Whether a line-touching hit counts.
+- 5x5: the low-ready start and holster variant (one source).
+- Blake Drill: who actually devised it.
+- Doubles: any distance, round count or par.
+
 ## Left out (could not confirm)
 
 - IDPA target: bottom-edge width and shoulder width at the neckline are drawn but not dimensioned; the diagram draws them as the rulebook figure does and does not label them. Exact position of the body -0 circle is drawn, not numbered.
