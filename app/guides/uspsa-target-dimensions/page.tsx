@@ -2,7 +2,8 @@ import { GuidePage, GuideSection, GuideTable, guideMetadata } from "@/components
 import styles from "@/components/guides/guides.module.css";
 import { uspsaTargetGuide as guide } from "@/content/guides";
 import { uspsaRules } from "@/content/rules";
-import { uspsaTargetSvg } from "@/lib/diagrams";
+import { uspsaTargetWebSvg } from "@/lib/diagrams";
+import local from "./diagram.module.css";
 
 export const metadata = guideMetadata(guide);
 
@@ -33,9 +34,9 @@ export default function Page() {
       </GuideSection>
 
       <GuideSection title="USPSA target diagram">
-        <figure className={styles.diagram}>
-          <div dangerouslySetInnerHTML={{ __html: uspsaTargetSvg({ width: "100%", labels: true }) }} />
-          <figcaption>Drawn to scale from Appendix B1. The two short C-zone diagonals are drawn as in the rulebook figure, which gives them no dimension of their own. The <a href="/printables/uspsa-target-dimensions.pdf" download>PDF</a> has this diagram on Letter paper and a full-size page for a print shop.</figcaption>
+        <figure className={`${styles.diagram} ${local.fig}`}>
+          <div className={local.art} dangerouslySetInnerHTML={{ __html: uspsaTargetWebSvg() }} />
+          <figcaption>Drawn to scale from Appendix B1, labelled in inches; the table above has every dimension, with centimetres. The two short C-zone diagonals are drawn as in the rulebook figure, which gives them no dimension of their own. The <a href="/printables/uspsa-target-dimensions.pdf" download>PDF</a> has this diagram on Letter paper and a full-size page for a print shop.</figcaption>
         </figure>
       </GuideSection>
 

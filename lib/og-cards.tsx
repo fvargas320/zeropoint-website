@@ -1,61 +1,80 @@
+import artAlt from "@/assets/images/guides/alt.json";
 import { allGuides } from "@/content/guides";
 import { tools } from "@/content/tools";
-import { shareCard } from "./share-card";
+import { shareCard, type Art } from "./share-card";
 
-// Share cards for the guides and tools. A page that sets its own
-// metadata.openGraph loses the image it would inherit, so each guide and
-// tool route has an opengraph-image file that calls one of these.
+// Share cards for the guides, drills and tools. A page that sets its own
+// metadata.openGraph loses the image it would inherit, so each route has an
+// opengraph-image file that calls one of these. Guides and drills show their
+// own hero art (JPEG copies in assets/og/art); tools show a worked example
+// whose figures follow content/rules.ts.
 
-type Lines = [string, string];
-type Screens = [string, string, string];
-const uspsa: Screens = ["uspsa-match.jpg", "uspsa-live.jpg", "uspsa-class.jpg"];
-const idpa: Screens = ["idpa-match.jpg", "idpa-live.jpg", "idpa-class.jpg"];
-const log: Screens = ["session.jpg", "home.jpg", "inventory.jpg"];
-
-const guideCards: Record<string, { lines: Lines; screens: Screens; tape: string; size?: number }> = {
-  "uspsa-target-dimensions": { lines: ["USPSA target", "dimensions."], screens: uspsa, tape: "Free to-scale PDF" },
-  "idpa-target-dimensions": { lines: ["IDPA target", "dimensions."], screens: idpa, tape: "Free to-scale PDF" },
-  "practiscore-results": { lines: ["Read your", "match results."], screens: uspsa, tape: "Hit factor · stage points" },
-  "idpa-vs-uspsa": { lines: ["IDPA vs", "USPSA."], screens: ["idpa-match.jpg", "uspsa-match.jpg", "idpa-class.jpg"], tape: "Side by side" },
-  "uspsa-divisions": { lines: ["USPSA divisions,", "explained."], screens: uspsa, tape: "CO · LO · Production · PCC", size: 76 },
-  "steel-challenge": { lines: ["Steel Challenge,", "explained."], screens: uspsa, tape: "Peak times chart", size: 76 },
-  "idpa-divisions-and-classes": { lines: ["IDPA divisions", "and classes."], screens: idpa, tape: "5x5 class times" },
-  "how-often-to-clean-your-gun": { lines: ["How often to", "clean your gun."], screens: log, tape: "What the makers say", size: 76 },
-  "best-shooting-log-apps": { lines: ["Shooting log apps,", "compared."], screens: log, tape: "Dec 2026", size: 72 },
-  "match-results-apps": { lines: ["Match results", "apps, compared."], screens: uspsa, tape: "Dec 2026", size: 76 },
-  "drills-hub": { lines: ["Pistol drills,", "with par times."], screens: log, tape: "5x5 · Bill Drill · El Prez", size: 76 },
-  "bill-drill": { lines: ["The Bill", "Drill."], screens: log, tape: "6 shots · 7 yards" },
-  "mozambique-drill": { lines: ["The Mozambique", "drill."], screens: log, tape: "Two body, one head", size: 76 },
-  "el-presidente": { lines: ["El", "Presidente."], screens: log, tape: "Free setup sheet" },
-  "dot-torture": { lines: ["Dot", "Torture."], screens: log, tape: "Free printable target" },
+/** Headline lines for each guide or drill, by art key. */
+const guideLines: Record<string, string[]> = {
+  "uspsa-target-dimensions": ["USPSA target", "dimensions."],
+  "idpa-target-dimensions": ["IDPA target", "dimensions."],
+  "practiscore-results": ["Read your", "match results."],
+  "idpa-vs-uspsa": ["IDPA vs", "USPSA."],
+  "uspsa-divisions": ["USPSA divisions,", "explained."],
+  "steel-challenge": ["Steel Challenge,", "explained."],
+  "idpa-divisions-and-classes": ["IDPA divisions", "and classes."],
+  "how-often-to-clean-your-gun": ["How often to", "clean your gun."],
+  "best-shooting-log-apps": ["Shooting log", "apps, compared."],
+  "match-results-apps": ["Match results", "apps, compared."],
+  "drills-hub": ["Pistol drills,", "with par times."],
+  "bill-drill": ["The Bill", "Drill."],
+  "mozambique-drill": ["The Mozambique", "drill."],
+  "el-presidente": ["El", "Presidente."],
+  "dot-torture": ["Dot", "Torture."],
 };
 
-const toolCards: Record<string, { lines: Lines; screens: Screens; tape: string; size?: number }> = {
-  "hit-factor-calculator": { lines: ["Hit factor", "calculator."], screens: uspsa, tape: "Free · no sign-up" },
-  "uspsa-classification-calculator": { lines: ["USPSA classifier", "calculator."], screens: ["uspsa-class.jpg", "uspsa-match.jpg", "uspsa-live.jpg"], tape: "Best 6 of 8", size: 76 },
-  "power-factor-calculator": { lines: ["Power factor", "calculator."], screens: uspsa, tape: "Major · minor · IDPA" },
-  "idpa-score-calculator": { lines: ["IDPA score", "calculator."], screens: idpa, tape: "Final time, points down" },
-  "idpa-classifier-calculator": { lines: ["IDPA classifier", "calculator."], screens: ["idpa-class.jpg", "idpa-match.jpg", "idpa-live.jpg"], tape: "5x5 class times" },
-  "steel-challenge-calculator": { lines: ["Steel Challenge", "classification."], screens: uspsa, tape: "SCSA peak times", size: 76 },
+type Example = { rows: [string, string][]; result: [string, string]; says: string };
+
+const toolCards: Record<string, { lines: string[]; example: Example }> = {
+  "hit-factor-calculator": {
+    lines: ["Hit factor", "calculator."],
+    example: { rows: [["Points", "92"], ["Time", "11.20 s"]], result: ["Hit factor", "8.2143"], says: "92 points in 11.20 seconds is a hit factor of 8.2143" },
+  },
+  "uspsa-classification-calculator": {
+    lines: ["USPSA classifier", "calculator."],
+    example: { rows: [["Classifiers", "8"], ["Best 6 average", "72.50%"]], result: ["Class", "B"], says: "a best-6 average of 72.50% is B class" },
+  },
+  "power-factor-calculator": {
+    lines: ["Power factor", "calculator."],
+    example: { rows: [["Bullet", "147 gr"], ["Velocity", "900 fps"]], result: ["Power factor", "132.3"], says: "a 147-grain bullet at 900 fps makes a power factor of 132.3" },
+  },
+  "idpa-score-calculator": {
+    lines: ["IDPA score", "calculator."],
+    example: { rows: [["Raw time", "18.40 s"], ["Points down", "3"]], result: ["Final time", "21.40 s"], says: "18.40 seconds raw with 3 points down is a final time of 21.40 seconds" },
+  },
+  "idpa-classifier-calculator": {
+    lines: ["IDPA classifier", "calculator."],
+    example: { rows: [["Division", "CO"], ["5x5 time", "22.50 s"]], result: ["Class", "Expert"], says: "a 22.50-second 5x5 in Carry Optics is Expert" },
+  },
+  "steel-challenge-calculator": {
+    lines: ["Steel Challenge", "classification."],
+    example: { rows: [["Stages", "4 of 8"], ["Percent of peak", "78.20%"]], result: ["Class", "A"], says: "78.20% of peak time is A class" },
+  },
 };
 
-export function guideOg(slug: string) {
-  const g = byKey(slug);
-  const c = guideCards[slug];
-  return shareCard({ eyebrow: g.eyebrow, lines: c.lines, titleSize: c.size ?? 84, screens: c.screens, tape: c.tape });
+/** A guide or drill by its art key (its slug, or "drills-hub" for /drills). */
+const byKey = (key: string) => allGuides.find((x) => (x.art ?? x.slug) === key)!;
+const art = artAlt as Record<string, string>;
+const lowerFirst = (s: string) => s.charAt(0).toLowerCase() + s.slice(1).replace(/\.$/, "");
+
+export function guideOg(key: string) {
+  return shareCard({ eyebrow: byKey(key).eyebrow, lines: guideLines[key], art: { picture: key } });
 }
 
 export function toolOg(slug: string) {
   const t = tools.find((x) => x.slug === slug)!;
-  const c = toolCards[slug];
-  return shareCard({ eyebrow: t.eyebrow, lines: c.lines, titleSize: c.size ?? 84, screens: c.screens, tape: c.tape });
+  const { lines, example } = toolCards[slug];
+  return shareCard({ eyebrow: t.eyebrow, lines, art: { rows: example.rows, result: example.result } satisfies Art });
 }
 
-/** A guide or drill by its art key (its slug, or "drills-hub" for /drills). */
-const byKey = (key: string) => allGuides.find((x) => (x.art ?? x.slug) === key)!;
-
-export const guideOgAlt = (slug: string) => {
-  const g = byKey(slug);
-  return `${g.h1}: a ZeroPoint ${g.section === "drills" ? "drill guide" : "guide for match shooters"}.`;
+export const guideOgAlt = (key: string) => {
+  const g = byKey(key);
+  return `${g.h1}: a ZeroPoint ${g.section === "drills" ? "drill guide" : "guide for match shooters"}, shown with ${lowerFirst(art[key])}.`;
 };
-export const toolOgAlt = (slug: string) => `${tools.find((x) => x.slug === slug)!.h1}: a free tool from ZeroPoint.`;
+export const toolOgAlt = (slug: string) =>
+  `${tools.find((x) => x.slug === slug)!.h1}: a free tool from ZeroPoint, with a worked example: ${toolCards[slug].example.says}.`;

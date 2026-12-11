@@ -1,7 +1,8 @@
 import { GuidePage, GuideSection, GuideTable, guideMetadata } from "@/components/guides/guide-page";
 import styles from "@/components/guides/guides.module.css";
 import { elPresidenteDrill as guide } from "@/content/drills";
-import { elPresidenteSvg } from "@/lib/diagrams";
+import { elPresidenteWebSvg } from "@/lib/diagrams";
+import local from "./diagram.module.css";
 
 export const metadata = guideMetadata(guide);
 
@@ -25,9 +26,9 @@ export default function Page() {
       </GuideSection>
 
       <GuideSection title="El Presidente diagram">
-        <figure className={styles.diagram}>
-          <div dangerouslySetInnerHTML={{ __html: elPresidenteSvg({ width: "100%", labels: true }) }} />
-          <figcaption>Seen from above. The <a href="/printables/el-presidente-setup.pdf" download>setup sheet PDF</a> has this diagram, the steps and a log for your runs.</figcaption>
+        <figure className={`${styles.diagram} ${local.fig}`}>
+          <div className={local.art} dangerouslySetInnerHTML={{ __html: elPresidenteWebSvg() }} />
+          <figcaption>Seen from above, turned so the 10 yards run left to right. On the beep: turn, draw, 2 on each target, reload, 2 more on each. The <a href="/printables/el-presidente-setup.pdf" download>setup sheet PDF</a> has this diagram, the steps and a log for your runs.</figcaption>
         </figure>
       </GuideSection>
 

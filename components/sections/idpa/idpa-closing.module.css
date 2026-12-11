@@ -19,8 +19,6 @@
 .rise { display: flex; justify-content: center; align-items: flex-start; gap: 12px; height: 300px; margin-top: clamp(56px, 5vw, 88px); overflow: hidden; }
 .side { flex: none; width: 150px; margin-top: 50px; }
 .mid { flex: none; width: 180px; }
-.side:first-child { rotate: -4deg; }
-.side:last-child { rotate: 4deg; }
 @media (min-width: 900px) {
   .sheet { border-radius: 48px 48px 0 0; }
   .icon { width: 96px; height: 96px; border-radius: 22px; }

@@ -1,0 +1,7 @@
+.fig.fig { margin-inline: 0; }
+.layout { display: grid; gap: 20px; align-items: start; }
+@media (min-width: 760px) { .layout { grid-template-columns: 340px minmax(0, 1fr); gap: 32px; } }
+.fig .art svg { display: block; width: 100%; max-width: 420px; margin-inline: auto; }
+.steps { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.steps li { margin: 0; max-width: none; line-height: 1.4; }
+.steps b { font-weight: 800; }

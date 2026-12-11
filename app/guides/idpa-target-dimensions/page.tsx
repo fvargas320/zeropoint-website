@@ -2,7 +2,8 @@ import { GuidePage, GuideSection, GuideTable, guideMetadata } from "@/components
 import styles from "@/components/guides/guides.module.css";
 import { idpaTargetGuide as guide } from "@/content/guides";
 import { idpaRules } from "@/content/rules";
-import { idpaTargetSvg } from "@/lib/diagrams";
+import { idpaTargetWebSvg } from "@/lib/diagrams";
+import local from "./diagram.module.css";
 
 export const metadata = guideMetadata(guide);
 
@@ -31,9 +32,9 @@ export default function Page() {
       </GuideSection>
 
       <GuideSection title="IDPA target diagram">
-        <figure className={styles.diagram}>
-          <div dangerouslySetInnerHTML={{ __html: idpaTargetSvg({ width: "100%", labels: true }) }} />
-          <figcaption>Drawn to scale from the rulebook figure. Zone values in points down. The <a href="/printables/idpa-target-dimensions.pdf" download>PDF</a> has this diagram on Letter paper and a full-size page for a print shop.</figcaption>
+        <figure className={`${styles.diagram} ${local.fig}`}>
+          <div className={local.art} dangerouslySetInnerHTML={{ __html: idpaTargetWebSvg() }} />
+          <figcaption>Drawn to scale from the rulebook figure; the table above has every dimension. Zone values in points down. The <a href="/printables/idpa-target-dimensions.pdf" download>PDF</a> has this diagram on Letter paper and a full-size page for a print shop.</figcaption>
         </figure>
       </GuideSection>
 

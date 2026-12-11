@@ -70,7 +70,7 @@
 @media (prefers-reduced-motion: no-preference) {
   .word { transform: translateX(calc(var(--p) * 42%)); }
   .copy { opacity: calc(1 - var(--a) * 1.1); transform: translateX(calc(var(--p) * 26%)); }
-  .stage .phone { transform: translateX(calc(var(--p) * -12%)) rotate(calc(var(--p) * 11deg)) scale(calc(1 - var(--a) * 0.14)); }
+  .stage .phone { transform: translateX(calc(var(--p) * -12%)) scale(calc(1 - var(--a) * 0.14)); }
   .stage .prop { transform: translate(calc(var(--p) * 170%), calc(var(--a) * 50%)) rotate(calc(var(--p) * 55deg)); }
   .card[data-on] .strip { animation: slap 0.35s var(--ease-out) 0.15s backwards; }
   .card[data-on] .note { animation: slap 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s backwards; }

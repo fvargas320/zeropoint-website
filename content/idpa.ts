@@ -34,8 +34,6 @@ export const idpa = {
   closing: "Your next match, in seconds.",
 };
 
-type Crop = [number, number, number, number];
-
 /** The hero: the app first, then the flip board under it. Every figure is
     the demo match's. */
 export const idpaHero = {
@@ -60,28 +58,33 @@ export const idpaApp: { title: string; screens: { screen: ScreenName; caption: s
   ],
 };
 
-/** 02: the match page in pieces around one number. A crop is x0, y0, x1, y1
-    on the 750-wide capture. */
-export const idpaMetrics: {
-  title: string;
-  total: { value: string; unit: string; label: string };
-  pieces: { screen: ScreenName; crop: Crop; label: string }[];
-  chips: { value: string; label: string; accent?: boolean }[];
-} = {
+/** 02: the match page as three code-drawn cards round the one number. Every
+    figure is the demo match's (Tri-County IDPA, Carry Optics) and adds up the
+    IDPA way: raw time + 1 s per point down + penalty seconds = final time. */
+export type IdpaShooter = { place: number; name: string; initials: string; cls: string; raw: number; down: number; pen: number; you?: boolean };
+const final = (s: IdpaShooter) => Math.round((s.raw + s.down + s.pen) * 100) / 100;
+const you: IdpaShooter = { place: 13, name: "You", initials: "AR", cls: "EX", raw: 84.91, down: 19, pen: 3, you: true };
+const winner: IdpaShooter = { place: 1, name: "Dana K.", initials: "DK", cls: "EX", raw: 75.67, down: 8, pen: 0 };
+export const idpaMatchCard = {
+  division: "CO",
+  divisionName: "Carry Optics",
+  entrants: 30,
+  you,
+  winner,
+  final,
+  /** "Where the time went", the app's own order: the stage that cost most on top. */
+  stages: [
+    { name: "Stage 2", cost: 11.0 },
+    { name: "Stage 1", cost: 7.0 },
+    { name: "Stage 4", cost: 5.3 },
+    { name: "Stage 5", cost: 4.3 },
+  ],
+  /** Compare with the winner: the stage where Dana gained most. */
+  biggestGap: { name: "Stage 1", seconds: 7.0 },
+};
+export const idpaMetrics = {
   title: "Your IDPA stats at a glance.",
-  total: { value: "106.91", unit: "s", label: "Your match time" },
-  pieces: [
-    { screen: "idpaMatch", crop: [40, 560, 710, 1100], label: "Where the time went: 13th, 3rd with no points down, and the time each stage cost" },
-    { screen: "idpaCompare", crop: [40, 580, 710, 910], label: "You against the winner: 106.91 s against 83.67 s" },
-    { screen: "idpaFullResults", crop: [40, 804, 710, 1150], label: "Full results with your row on top: 13th, 106.91, 19 down, 3 s of penalties" },
-    { screen: "idpaCompare", crop: [40, 990, 710, 1620], label: "Dana was 23.2 s faster, and by how much on each stage" },
-  ],
-  chips: [
-    { value: "13th of 30", label: "in your division" },
-    { value: "+11.0 s", label: "on Stage 2", accent: true },
-    { value: "19", label: "points down" },
-    { value: "23.2 s", label: "behind the winner" },
-  ],
+  total: { value: final(you).toFixed(2), unit: "s", label: "Your match time" },
 };
 
 /** 03: three features, each a number, a phone and a claim. */

@@ -13,8 +13,8 @@
 /* Scoped under .fan so these win over the phone's own position: relative. */
 .fan .phone { position: absolute; }
 .fan .front { z-index: 2; left: 25%; top: 0; width: 50%; box-shadow: 0 34px 50px -18px #0009, 0 14px 24px -12px #0007; }
-.fan .left { left: -8%; top: 9cqi; width: 40%; rotate: -7deg; }
-.fan .right { right: -8%; top: 11cqi; width: 40%; rotate: 7deg; }
+.fan .left { left: -8%; top: 9cqi; width: 40%; }
+.fan .right { right: -8%; top: 11cqi; width: 40%; }
 
 /* Masking tape: torn ends, a little see-through, holding the phones to the backer. */
 .tape {

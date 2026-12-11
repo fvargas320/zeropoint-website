@@ -261,3 +261,134 @@ export function elPresidenteSvg(o: Opts) {
   body += t(0, D + 1.6, "Turn, draw, 2 on each · reload · 2 on each", 0.3, "middle", MUTED);
   return svg(vb, body, o, "El Presidente setup from above: three targets 1 yard apart, the shooter 10 yards back facing away", 0);
 }
+
+// ---------------------------------------------------------------- Web variants
+// Drawn for the page, not the PDF: fewer labels, larger type, page palette and
+// page font. The printable script keeps using the functions above, unchanged.
+// Colours are the site tokens with a hex fallback.
+
+const W_INK = "var(--ink,#161614)";
+const W_PAPER = "var(--paper,#f5f4f1)";
+const W_WHITE = "var(--surface,#fff)";
+const W_LINE = "var(--line,#dcdad4)";
+const W_MUTED = "var(--muted,#55564d)";
+const W_ORANGE = "var(--orange,#ff5a1f)";
+
+function webSvg(vb: [number, number, number, number], body: string, title: string, fontSize: number) {
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb.map(f).join(" ")}" width="100%" role="img" aria-label="${title}" font-family="inherit" font-size="${fontSize}" fill="${W_INK}"><title>${title}</title>${body}</svg>`;
+}
+
+type WDim = { font: number; tick: number; sw: number; gap: number };
+
+/** Dimension line with end ticks and one label; the label sits outside the line on `side`. */
+function wdim(x1: number, y1: number, x2: number, y2: number, label: string, side: "above" | "below" | "left" | "right", o: WDim) {
+  const vertical = x1 === x2;
+  const ticks = vertical
+    ? `<line x1="${f(x1 - o.tick)}" y1="${f(y1)}" x2="${f(x1 + o.tick)}" y2="${f(y1)}"/><line x1="${f(x2 - o.tick)}" y1="${f(y2)}" x2="${f(x2 + o.tick)}" y2="${f(y2)}"/>`
+    : `<line x1="${f(x1)}" y1="${f(y1 - o.tick)}" x2="${f(x1)}" y2="${f(y1 + o.tick)}"/><line x1="${f(x2)}" y1="${f(y2 - o.tick)}" x2="${f(x2)}" y2="${f(y2 + o.tick)}"/>`;
+  const mx = (x1 + x2) / 2;
+  const my = (y1 + y2) / 2;
+  const text = vertical
+    ? `<text x="${f(side === "left" ? x1 - o.gap : x1 + o.gap)}" y="${f(my)}" text-anchor="${side === "left" ? "end" : "start"}" dominant-baseline="central" stroke="none">${label}</text>`
+    : `<text x="${f(mx)}" y="${f(side === "below" ? y1 + o.gap + o.font * 0.8 : y1 - o.gap)}" text-anchor="middle" stroke="none">${label}</text>`;
+  return `<g stroke="${W_INK}" stroke-width="${o.sw}" fill="${W_INK}"><line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}"/>${ticks}${text}</g>`;
+}
+
+/** IDPA target for the web page. Inches. Only the overall size, the head and
+    the body circle are labelled; every other printed dimension is in the table. */
+export function idpaTargetWebSvg() {
+  const W = idpaTarget.scoringW;
+  const cx = W / 2;
+  const hx0 = cx - 3;
+  const hx1 = cx + 3;
+  const b = idpaTarget.border;
+  const outline: [number, number][] = [
+    [hx0, 0], [hx1, 0], [hx1, 6], [W - 2, 6], [W, 9], [W, 25], [cx + 6, 30], [cx - 6, 30], [0, 25], [0, 9], [2, 6], [hx0, 6],
+  ];
+  const minusOne: [number, number][] = [
+    [hx0, 6], [hx1, 6], [cx + 6, 9], [cx + 6, 19], [cx + 3, 24], [cx - 3, 24], [cx - 6, 19], [cx - 6, 9],
+  ];
+  const d: WDim = { font: 0.95, tick: 0.35, sw: 0.09, gap: 0.5 };
+  const zone = (label: string, x: number, y: number) =>
+    `<text x="${f(x)}" y="${f(y)}" text-anchor="middle" dominant-baseline="central" font-size="1.4" font-weight="800">${label}</text>`;
+  const body = `
+    <polygon points="${pts(outline)}" fill="${W_LINE}" stroke="${W_LINE}" stroke-width="${b * 2}" stroke-linejoin="miter"/>
+    <polygon points="${pts(outline)}" fill="${W_PAPER}"/>
+    <g fill="none" stroke="${W_MUTED}" stroke-width="0.09" stroke-dasharray="0.3 0.2">
+      <polygon points="${pts(outline)}"/><polygon points="${pts(minusOne)}"/><line x1="${f(hx0)}" y1="6" x2="${f(hx1)}" y2="6"/>
+    </g>
+    <g fill="none" stroke="${W_ORANGE}" stroke-width="0.16"><circle cx="${f(cx)}" cy="3" r="2"/><circle cx="${f(cx)}" cy="13" r="4"/></g>
+    ${zone("-0", cx, 3)}${zone("-1", hx1 - 0.85, 4.8)}${zone("-0", cx, 11.2)}${zone("-1", cx, 20.5)}${zone("-3", 1.35, 16)}${zone("-3", W - 1.35, 16)}${zone("-3", cx, 27.2)}
+    ${wdim(-b, -1.7, W + b, -1.7, `${inch(idpaTarget.widthIn)} wide`, "above", d)}
+    ${wdim(W + 1.2, -b, W + 1.2, 30 + b, `${inch(idpaTarget.heightIn)}`, "right", d)}
+    ${wdim(hx0 - 1.2, 0, hx0 - 1.2, 6, `6"`, "left", d)}
+    ${wdim(cx - 4, 14.6, cx + 4, 14.6, `8"`, "below", d)}`;
+  return webSvg([-0.6, -3.4, W + 0.6 + 5.6, 30 + 3.4 + 0.9], body, "IDPA target with the -0, -1 and -3 zones: 18 1/8 inches wide, 30 3/4 tall, 6 inch head, 8 inch body circle", 0.95);
+}
+
+/** USPSA target for the web page. Centimetres, labelled in inches (inches
+    govern). Five labels; the full set is in the table. */
+export function uspsaTargetWebSvg() {
+  const outline: [number, number][] = [[15, 0], [30, 0], [30, 15], [40, 15], [45, 20], [45, 60], [37.5, 75], [7.5, 75], [0, 60], [0, 20], [5, 15], [15, 15]];
+  const cZone: [number, number][] = [[15, 15], [7.5, 20], [7.5, 48], [12.5, 60], [32.5, 60], [37.5, 48], [37.5, 20], [30, 15]];
+  const d: WDim = { font: 2.85, tick: 1, sw: 0.3, gap: 1.2 };
+  const zone = (label: string, x: number, y: number) =>
+    `<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" font-size="4.6" font-weight="800">${label}</text>`;
+  const body = `
+    <polygon points="${pts(outline)}" fill="${W_PAPER}" stroke="${W_LINE}" stroke-width="1.2" stroke-linejoin="miter"/>
+    <g fill="none" stroke="${W_MUTED}" stroke-width="0.3" stroke-dasharray="1 0.7">
+      <polygon points="${pts(cZone)}"/><line x1="15" y1="15" x2="30" y2="15"/>
+    </g>
+    <g fill="none" stroke="${W_ORANGE}" stroke-width="0.6"><rect x="15" y="20" width="15" height="28"/><rect x="17.5" y="2.5" width="10" height="5"/></g>
+    ${zone("A", 22.5, 5)}${zone("C", 22.5, 11.3)}${zone("A", 22.5, 34)}${zone("C", 11.2, 34)}${zone("C", 33.8, 34)}${zone("D", 3.75, 40)}${zone("D", 41.25, 40)}${zone("C", 22.5, 54)}${zone("D", 22.5, 69)}
+    ${wdim(0, -3.5, 45, -3.5, `17.72" wide`, "above", d)}
+    ${wdim(48, 0, 48, 75, `29.53"`, "right", d)}
+    ${wdim(11.5, 0, 11.5, 15, `5.91"`, "left", d)}
+    ${wdim(-3, 20, -3, 48, `11.02"`, "left", d)}
+    ${wdim(7.5, 63, 37.5, 63, `11.81"`, "below", d)}`;
+  return webSvg([-12.5, -9, 45 + 12.5 + 14, 75 + 9 + 1.5], body, "USPSA target with A, C and D zones: 17.72 inches wide, 29.53 tall, 5.91 inch head, 11.02 inch lower A zone, 11.81 inch C zone", 2.85);
+}
+
+/** Dot Torture dot grid only, at the exact positions of the printed target.
+    The instructions are real text on the page, not in the drawing. Inches. */
+export function dotTortureGridSvg() {
+  const { widthIn: W, dots, dotIn } = dotTorture;
+  const r = dotIn / 2;
+  let body = `<rect x="0" y="0.2" width="${W}" height="10.2" rx="0.15" fill="${W_WHITE}" stroke="${W_LINE}" stroke-width="0.04"/>`;
+  dots.forEach(([x, y], i) => {
+    body += `<circle cx="${f(x)}" cy="${f(y)}" r="${r}" fill="${W_LINE}" stroke="${W_INK}" stroke-width="${f(1 / 12)}"/>`;
+    body += `<text x="${f(x)}" y="${f(y)}" text-anchor="middle" dominant-baseline="central" font-size="1.1" font-weight="800">${i + 1}</text>`;
+  });
+  return webSvg([0, 0.2, W, 10.2], body, "Dot Torture target: ten numbered 2-inch dots, dot 1 at top centre and three rows of three below", 1.1);
+}
+
+/** El Presidente seen from above, turned so the 10 yards run left to right.
+    The shooter stands at the left facing away; the three targets are the bars
+    on the right, 1 yard apart. Yards. */
+export function elPresidenteWebSvg() {
+  const { distanceYd: D, spacingYd: S } = elPresidente;
+  const tw = 0.5; // target width, yards (an IPSC/USPSA target is about 18")
+  const ys = [-(S + tw), 0, S + tw];
+  const fs = 0.6;
+  const t = (x: number, y: number, s: string, anchor = "start", weight = 400) =>
+    `<text x="${f(x)}" y="${f(y)}" text-anchor="${anchor}" dominant-baseline="central" font-weight="${weight}">${s}</text>`;
+  const ln = (x1: number, y1: number, x2: number, y2: number, w = 0.05, c = W_INK, dash = "") =>
+    `<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" stroke="${c}" stroke-width="${w}"${dash ? ` stroke-dasharray="${dash}"` : ""}/>`;
+  let body = ln(0.7, 0, D - 1.2, 0, 0.05, W_MUTED, "0.2 0.15");
+  ys.forEach((y, i) => {
+    body += `<rect x="${D - 0.15}" y="${f(y - tw / 2)}" width="0.3" height="${tw}" rx="0.04" fill="${W_ORANGE}" stroke="${W_INK}" stroke-width="0.04"/>`;
+    body += t(D - 0.5, y, `T${i + 1}`, "end", 800);
+  });
+  // 1 yard gaps between targets
+  [[ys[0] + tw / 2, ys[1] - tw / 2], [ys[1] + tw / 2, ys[2] - tw / 2]].forEach(([a, c]) => {
+    body += ln(D + 0.8, a, D + 0.8, c) + ln(D + 0.65, a, D + 0.95, a) + ln(D + 0.65, c, D + 0.95, c) + t(D + 1.15, (a + c) / 2, `${S} yd`);
+  });
+  // 10 yards, shooter to targets
+  const my = 2.5;
+  body += ln(0, my, D, my) + ln(0, my - 0.2, 0, my + 0.2) + ln(D, my - 0.2, D, my + 0.2) + t(D / 2, my + 0.75, `${D} yd`, "middle");
+  // the shooter, with an arrow away from the targets
+  body += `<circle cx="0" cy="0" r="0.38" fill="${W_INK}"/>`;
+  body += `<path d="M-0.65 0 L-1.55 0 M-1.2 -0.3 L-1.55 0 L-1.2 0.3" stroke="${W_INK}" stroke-width="0.09" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+  body += t(-1.6, -1.8, "Start: back to the targets", "start", 800) + t(-1.6, -1.1, "hands above shoulders");
+  return webSvg([-2, -2.5, D + 2 + 2.6 + 0.1, 2.5 + 2.5 + 1.5], body, "El Presidente setup from above: the shooter 10 yards from three targets 1 yard apart, back to the targets", fs);
+}
