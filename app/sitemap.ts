@@ -7,7 +7,7 @@ import { tools } from "@/content/tools";
 // Every indexable page, with the date its content last changed. Bump the
 // date when a page's copy or facts change; leave it when only styling does.
 const pages: [path: string, updated: string, priority: number][] = [
-  ["", "2026-12-10", 1],
+  ["/", "2026-12-10", 1],
   ["/idpa", "2026-12-07", 0.8],
   ["/uspsa", "2026-12-10", 0.8],
   ["/tools", "2026-12-10", 0.7],
