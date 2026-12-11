@@ -60,3 +60,10 @@
 .hub h2 { font-size: var(--fs-h3); letter-spacing: -0.015em; line-height: 1.25; }
 .tableNote { margin-top: 12px; color: var(--muted); font-size: var(--fs-small); }
 .tableNote a { color: var(--orange-text); font-weight: 700; }
+
+/* The app card under a calculator shows once the visitor has typed a value. */
+.toolCol { display: grid; gap: 16px; min-width: 0; }
+.resultCard { display: none; }
+.toolCol:has(input:not(:placeholder-shown)) .resultCard { display: block; animation: cardIn 0.35s var(--ease-out) both; }
+@keyframes cardIn { from { opacity: 0; transform: translateY(8px); } }
+@media (prefers-reduced-motion: reduce) { .toolCol:has(input:not(:placeholder-shown)) .resultCard { animation: none; } }

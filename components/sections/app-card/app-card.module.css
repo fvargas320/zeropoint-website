@@ -1,0 +1,16 @@
+/* White card, Ink buttons; the phone is a real capture. */
+.card {
+  display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 18px; align-items: center;
+  padding: 18px; border-radius: var(--radius-lg); background: var(--surface); box-shadow: var(--shadow-card);
+}
+@media (min-width: 600px) { .card { grid-template-columns: 140px minmax(0, 1fr); gap: 24px; padding: 22px 26px; } }
+.phone { width: 100%; }
+.copy { min-width: 0; }
+.eyebrow { color: var(--orange-text); font-size: 13px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
+.line { margin-top: 6px; font-size: clamp(17px, 0.5vw + 14px, 21px); font-weight: 700; line-height: 1.35; letter-spacing: -0.01em; }
+.stores { --stores-gap: 14px; }
+/* A desktop shows the QR code instead of the store buttons. */
+@media (min-width: 960px) {
+  :global(html[data-platform="desktop"]) .stores { display: none; }
+}
+.copy > div[data-track-view="qr"] { margin-top: 14px; box-shadow: none; padding: 0; background: none; }

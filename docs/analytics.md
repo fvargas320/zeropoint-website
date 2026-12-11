@@ -12,11 +12,11 @@ previews log to the console.
 | `$pageview` | Every page and route change | `$pathname`, `channel`, `landing_page`, `landing_referring_domain`, `utm_*`, `platform` |
 | `$pageleave` | The page is closed, hidden or left | `$prev_pageview_duration` (s), `$prev_pageview_max_scroll_percentage` |
 | `scroll_depth` | 25, 50, 75, 100 % of the page, once each | `depth` |
-| `section_view` | A `[data-track-view]` block reaches mid-screen | `section` (home sections, `tool_handoff`, `guide_handoff`, `guide:<heading>`) |
+| `section_view` | A `[data-track-view]` block reaches mid-screen | `section`: home sections; `tool_result_card` (app card under a calculator result) and `tool_handoff` (end of the tool page); `guide_card` (app card mid-guide) and `guide_handoff` (end of the guide); `guide:<heading>`; `qr` |
 | `tool_used` | First input in a calculator | `tool` (slug) |
 | `printable_download` | A `/printables/*.pdf` link is clicked | `file`, `placement` |
 | `link_click` | Any other link | `placement` (header, menu, footer, body or a `data-placement`), `target`, `external`, `text` |
-| `store_click` | App Store / Google Play button | `store`, `placement`, `campaign` |
+| `store_click` | App Store / Google Play button | `store`, `placement` (`tool_result_card`, `guide_card`, `tool_<slug>`, `guide_<slug>`, `hero`, …), `campaign` |
 | `web_app_click` | A link to app.zeropointlog.com | `placement`, `target` |
 | `store_redirect`, `qr_open` | `/dl` redirect (server); `qr_open` when it came from a QR code | see `app/dl/route.ts` |
 
@@ -33,8 +33,8 @@ email, paid, qr or direct (`lib/channel.ts`).
    - Trends: `$pageview` per day for `$pathname` starting with `/guides` and `/tools`.
    - Table: top `landing_page` by visitors, with store_click count beside it.
    - Funnel **Visit → app store**: `$pageview` → `store_click` (conversion window 30 min), broken down by `landing_page`. This is the main "where do we lose them" view.
-   - Funnel **Guide reader**: `$pageview` (pathname starts with `/guides/`) → `scroll_depth` = 50 → `section_view` = `guide_handoff` → `store_click`.
-   - Funnel **Calculator**: `$pageview` (`/tools/…`) → `tool_used` → `section_view` = `tool_handoff` → `store_click`.
+   - Funnel **Guide reader**: `$pageview` (pathname starts with `/guides/`) → `section_view` = `guide_card` → `scroll_depth` = 75 → `store_click` (by `placement`: `guide_card` vs `guide_<slug>`).
+   - Funnel **Calculator**: `$pageview` (`/tools/…`) → `tool_used` → `section_view` = `tool_result_card` → `store_click`. Break down `store_click` by `placement` to compare the result card with the end-of-page hand-off.
    - Funnel **Home**: `$pageview` (`/`) → `section_view` features → matches → pro → `store_click`.
    - Trends: `printable_download` by `file`.
    - Paths: starting at `/guides` or `/tools`, to see where readers go next (`link_click.target`).
@@ -45,3 +45,7 @@ email, paid, qr or direct (`lib/channel.ts`).
 - **Search Console and Bing Webmaster Tools**: the searches people typed, impressions, clicks and position per page. PostHog can't see these.
 - **App Store Connect › App Analytics › Sources**: installs by the `ct` campaign the store buttons add (campaign = the page name).
 - **Google Play Console › Acquisition**: installs by the `utm_*` referrer.
+
+## QR codes
+
+Desktop QR codes open `/dl?c=<campaign>`, which sends the phone to its store and logs `qr_open` (server). Campaigns: `home`, `tool_<slug>`, `guide_<slug>`, and `printable_<file>` for the codes printed on the PDFs.
