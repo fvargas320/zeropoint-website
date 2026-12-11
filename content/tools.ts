@@ -15,7 +15,7 @@ export type Tool = {
   lede: string;
   /** The hub card and the menu note. */
   card: string;
-  sport: "uspsa" | "idpa";
+  sport: "uspsa" | "idpa" | "scsa" | "all";
   /** Short explainer under the tool: each heading is a question people ask. */
   explain: { q: string; a: string }[];
   faq: Faq[];
@@ -50,7 +50,7 @@ export const hitFactor: Tool = {
 
 export const idpaScore: Tool = {
   slug: "idpa-score-calculator",
-  title: "IDPA score calculator: final time with points down",
+  title: "IDPA score calculator: final time, points down",
   description:
     "Work out an IDPA stage's final time: raw time plus points down, misses, PEs, hits on non-threats, flagrants and FTDRs. 2026 rulebook. Free.",
   eyebrow: "IDPA tool",
@@ -73,16 +73,17 @@ export const idpaScore: Tool = {
 
 export const idpaClassifier: Tool = {
   slug: "idpa-classifier-calculator",
-  title: "IDPA classifier calculator: 5x5 and class times",
+  title: "IDPA classifier calculator: 5x5 class times",
   description:
-    "Which IDPA class does your classifier time earn? Class times for the 5x5 and the three-stage classifier in every division, with a calculator.",
-  eyebrow: "IDPA tool",
+    "Which IDPA classification does your time earn? 5x5 class times and three-stage classifier times for every division, with a calculator.",
+  eyebrow: "IDPA classifications",
   h1: "IDPA classifier calculator",
-  lede: "Pick the classifier and your division, enter your final time, see your class.",
+  lede: "Pick the classifier and your division, enter your final time, see your IDPA classification.",
   card: "Your class from a 5x5 or three-stage classifier time, every division.",
   sport: "idpa",
   explain: [
-    { q: "What is the IDPA 5x5 classifier?", a: "A short classifier: five strings of five rounds at 10 yards. Your final time, points down included, sets your class." },
+    { q: "What are the IDPA classifications?", a: "From slowest to fastest: Novice, Marksman, Sharpshooter, Expert and Master, in each division. Distinguished Master sits above Master." },
+    { q: "What is the IDPA 5x5 classifier?", a: "A short classifier shot on one target at 10 yards: 25 rounds in 4 strings (freestyle, strong hand only, a reload string and a body-and-head string). Your final time, points down included, sets your class." },
     { q: "How do class times work?", a: "Each division has a time for Master, Expert, Sharpshooter and Marksman. A final time at or under the figure earns that class; slower than Marksman is Novice." },
     { q: "Is Distinguished Master in here?", a: "No. Distinguished Master isn't earned from a classifier time." },
   ],
@@ -92,17 +93,18 @@ export const idpaClassifier: Tool = {
     { q: "Is this an official IDPA tool?", a: "No. It's a free calculator from ZeroPoint, a match log for IDPA and USPSA shooters." },
   ],
   handoff: "Log your classifier runs in ZeroPoint and it tracks your projected class as you practise.",
+  updated: "2026-12-10",
 };
 
 export const uspsaClassification: Tool = {
   slug: "uspsa-classification-calculator",
-  title: "USPSA classification calculator: best 6 of 8",
+  title: "USPSA classifier calculator: best 6 of 8",
   description:
-    "Work out your USPSA class from your classifier percentages: best 6 of your last 8, or best 4 of 6 for a first class. Class bands included. Free.",
-  eyebrow: "USPSA tool",
-  h1: "USPSA classification calculator",
+    "USPSA classifier calculator: your classification from your classifier percentages, best 6 of your last 8. With the USPSA classes and percentages table.",
+  eyebrow: "USPSA classification calculator",
+  h1: "USPSA classifier calculator",
   lede: "Enter your classifier percentages, newest first. See the class they add up to.",
-  card: "Your class from your last 8 classifier percentages.",
+  card: "Your USPSA class from your last 8 classifier percentages.",
   sport: "uspsa",
   explain: [
     { q: "How is USPSA classification calculated?", a: "Your class comes from the average of your best 6 classifier percentages out of your most recent 8. Your first class uses the best 4 of your most recent 6." },
@@ -116,14 +118,65 @@ export const uspsaClassification: Tool = {
     { q: "Is this an official USPSA tool?", a: "No. It's a free calculator from ZeroPoint, a match log for USPSA and IDPA shooters, using the 2025 USPSA classification system." },
   ],
   handoff: "Log your classifier runs in ZeroPoint and it tracks your projected class in every division as you shoot.",
-  updated: "2026-12-08",
+  updated: "2026-12-10",
 };
 
-export const tools: Tool[] = [hitFactor, uspsaClassification, idpaScore, idpaClassifier];
+export const steelChallenge: Tool = {
+  slug: "steel-challenge-calculator",
+  title: "SCSA Steel Challenge classification calculator",
+  description:
+    "SCSA classification calculator: enter your best Steel Challenge stage times and see your classification percent and class against current peak times.",
+  eyebrow: "Steel Challenge tool",
+  h1: "Steel Challenge classification calculator",
+  lede: "Pick your division, enter your best time on each stage you've shot, see your SCSA class.",
+  card: "Your SCSA class from your best stage times, every division.",
+  sport: "scsa",
+  explain: [
+    { q: "How is Steel Challenge classification calculated?", a: "Add up the peak times for the stages you've shot, divide by the sum of your best times on those stages, and multiply by 100. It's a ratio of totals, not an average of stage percents." },
+    { q: "How many stages do I need?", a: "At least 4 of the 8 official stages (SC-101 to SC-108) in a division. Your best time on each stage counts." },
+    { q: "What are the SCSA classes?", a: "Grandmaster 95% and up, Master 85%, A 75%, B 60%, C 40%, and D under 40%." },
+  ],
+  faq: [
+    { q: "What is a stage time?", a: "Your total for the stage at one match: the best 4 of 5 strings, or the best 3 of 4 on Outer Limits. Each string is capped at 30 seconds." },
+    { q: "Can my class go down?", a: "No. Your percent can drop, but once you earn a class it stays." },
+    { q: "Which peak times are these?", a: "The peak stage times published on scsa.org, read on December 10, 2026. SCSA reviews them each year." },
+    { q: "Is this an official SCSA tool?", a: "No. It's a free calculator from ZeroPoint, a match log for Steel Challenge, USPSA and IDPA shooters. Only SCSA sets your class." },
+  ],
+  handoff: "Import your Steel Challenge results into ZeroPoint and keep every stage time in one place.",
+  updated: "2026-12-10",
+};
+
+export const powerFactorTool: Tool = {
+  slug: "power-factor-calculator",
+  title: "USPSA and IDPA power factor calculator",
+  description:
+    "Power factor = bullet weight (gr) × velocity (fps) ÷ 1000. Check your load against USPSA major and minor and every IDPA division's floor. Free.",
+  eyebrow: "USPSA and IDPA tool",
+  h1: "Power factor calculator",
+  lede: "Bullet weight and chrono velocity in. Power factor out, checked against your division.",
+  card: "Bullet weight × velocity ÷ 1000, checked against USPSA major/minor and IDPA floors.",
+  sport: "all",
+  explain: [
+    { q: "What is power factor?", a: "Power factor is bullet weight in grains times velocity in feet per second, divided by 1,000. It measures how hard a load hits, and the matches use it to set major, minor and each division's minimum." },
+    { q: "What is USPSA major and minor power factor?", a: "Minor is 125 in every division. Major is 165, in Open, Limited, Limited-10, Single-Stack and Revolver. Production, Carry Optics, Limited Optics and PCC are minor only." },
+    { q: "What is the IDPA power factor?", a: "IDPA sets a floor per division: 125 for SSP, ESP and CO, 165 for CDP, 105 for CCP, stock revolver and BUG, 155 for enhanced revolver, and 135 for PCC." },
+  ],
+  faq: [
+    { q: "Is power factor rounded?", a: "No. USPSA and IDPA both drop the decimals: 164.99 is not 165." },
+    { q: "How is it tested at a match?", a: "USPSA weighs one bullet and chronographs three rounds, then averages the velocity. If you fall short, more rounds can be fired and the best three averaged." },
+    { q: "What if I miss major at the chrono?", a: "In USPSA, you're scored minor for the whole match if you still make 125. Under 125, you can shoot but not for score." },
+    { q: "Can 9mm make major?", a: "In USPSA, only in Open (bullet at least 112 grains) and Revolver. Limited, Limited-10 and Single-Stack need .40, 10mm or .357 SIG for major." },
+    { q: "Is this an official tool?", a: "No. It's a free calculator from ZeroPoint, a match log for USPSA and IDPA shooters, using USPSA rules 2026-09 and the IDPA rulebook 2026.2." },
+  ],
+  handoff: "Log your loads in ZeroPoint's ammo inventory and see what each range day and match costs you.",
+  updated: "2026-12-10",
+};
+
+export const tools: Tool[] = [hitFactor, uspsaClassification, powerFactorTool, idpaScore, idpaClassifier, steelChallenge];
 
 export const toolsHub = {
   title: "Free IDPA and USPSA calculators",
-  description: "Free calculators for IDPA and USPSA shooters: hit factor, USPSA classification, IDPA final time with points down, and IDPA classifier class times.",
+  description: "Free calculators for USPSA, IDPA and Steel Challenge shooters: hit factor, power factor, USPSA and SCSA classification, and IDPA final time.",
   h1: "Free tools for match shooters.",
-  lede: "Quick answers for IDPA and USPSA. No sign-up.",
+  lede: "Quick answers for USPSA, IDPA and Steel Challenge. No sign-up.",
 };

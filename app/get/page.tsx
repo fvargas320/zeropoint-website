@@ -6,7 +6,7 @@ import { foundersLive, matchesLive } from "@/lib/release";
 export const metadata: Metadata = {
   title: { absolute: "Get ZeroPoint — Your range days, logged" },
   description:
-    "ZeroPoint is the shooting range log for iPhone and Android: log a session in seconds, track every firearm and round, see what you spend, and plan range days with your crew. Free to start.",
+    "ZeroPoint is the shooting range log for iPhone and Android: log sessions in seconds, track every firearm, round and dollar, and plan range days. Free.",
   alternates: { canonical: "/get" },
   openGraph: { title: "Your range days, logged.", url: "/get" },
 };

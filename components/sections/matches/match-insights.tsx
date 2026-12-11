@@ -31,6 +31,9 @@ export function MatchInsights({ live }: { live: boolean }) {
               </li>
             ))}
           </ul>
+          <p className={styles.tools}>
+            <Link href="/tools">Free calculators →</Link> hit factor, power factor, USPSA, IDPA and Steel Challenge classification. <Link href="/guides">Guides →</Link>
+          </p>
         </div>
         <Reveal className={styles.visual} delay={120}>
           <StageBreakdown />

@@ -12,12 +12,13 @@ export function AppJsonLd() {
         "@type": "Organization",
         "@id": org,
         name: site.name,
+        alternateName: ["ZeroPoint app", "ZeroPoint shooting log"],
         url: `${site.url}/`,
         logo: `${site.url}/icon.png`,
         sameAs: [stores.appStore, stores.playStore],
         contactPoint: { "@type": "ContactPoint", contactType: "customer support", email: site.email, url: `${site.url}/support` },
       },
-      { "@type": "WebSite", name: site.name, url: `${site.url}/`, publisher: { "@id": org } },
+      { "@type": "WebSite", "@id": `${site.url}/#website`, name: site.name, alternateName: "ZeroPoint app", url: `${site.url}/`, publisher: { "@id": org } },
       {
         "@type": "MobileApplication",
         name: "ZeroPoint - Shooting Range Log",
@@ -122,6 +123,55 @@ export function ToolJsonLd({ path, name, description }: { path: string; name: st
         ],
       },
     ],
+  };
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />;
+}
+
+/** schema.org for a guide: the Article (with the rules edition it was
+    checked against) and its breadcrumb (ZeroPoint › Guides › the guide). */
+export function ArticleJsonLd({ path, headline, description, published, updated, image, about }: { path: string; headline: string; description: string; published: string; updated: string; image?: string; about?: string }) {
+  const url = `${site.url}${path}`;
+  const org = { "@type": "Organization", "@id": `${site.url}/#organization`, name: site.name, url: `${site.url}/`, logo: `${site.url}/icon.png` };
+  const data = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": `${url}#article`,
+        headline,
+        description,
+        url,
+        mainEntityOfPage: url,
+        datePublished: published,
+        dateModified: updated,
+        ...(image ? { image: `${site.url}${image}` } : {}),
+        ...(about ? { about: { "@type": "Thing", name: about } } : {}),
+        inLanguage: "en-US",
+        author: org,
+        publisher: org,
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: site.name, item: `${site.url}/` },
+          { "@type": "ListItem", position: 2, name: "Guides", item: `${site.url}/guides` },
+          { "@type": "ListItem", position: 3, name: headline, item: url },
+        ],
+      },
+    ],
+  };
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />;
+}
+
+/** schema.org ItemList for a hub page (the tools or the guides). */
+export function ItemListJsonLd({ path, name, items }: { path: string; name: string; items: { name: string; path: string; description?: string }[] }) {
+  const data = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name,
+    url: `${site.url}${path}`,
+    numberOfItems: items.length,
+    itemListElement: items.map((it, i) => ({ "@type": "ListItem", position: i + 1, name: it.name, url: `${site.url}${it.path}`, ...(it.description ? { description: it.description } : {}) })),
   };
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />;
 }

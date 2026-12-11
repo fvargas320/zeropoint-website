@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { featuresNav, headerNav, matchesNav, type Link as NavLink, type MenuLink } from "@/content/nav";
+import { featuresNav, headerNav, matchesNav, resourcesNav, type Link as NavLink, type MenuLink } from "@/content/nav";
 import { site } from "@/content/site";
 import { Logo } from "./logo";
 import { MobileMenu } from "./mobile-menu";
@@ -40,6 +40,7 @@ export function SiteHeader({ minimal = false, pageNav, pageMenus, ctaHref = "#do
             <nav className={styles.nav} aria-label="Main">
               <NavMenu label="Features" items={featuresNav} />
               <NavMenu label="Matches" items={matchesNav} />
+              <NavMenu label="Resources" items={resourcesNav} />
               {headerNav.map((l) => <Link key={l.href} href={l.href}>{l.label}</Link>)}
             </nav>
             {site.appUrl && <a className={styles.login} href={`${site.appUrl}/login`}>Log in</a>}

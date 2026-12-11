@@ -17,7 +17,7 @@ export const uspsa = {
   deepLink: "zeropoint://sport/uspsa",
   title: "USPSA match log and classification tracker",
   description:
-    "ZeroPoint for USPSA shooters: share your results from PractiScore and see where you lost points, stage by stage. Track your projected class from your classifiers and your place between stages on match day. Free on iPhone and Android.",
+    "ZeroPoint for USPSA: share your PractiScore results and see where you lost points, stage by stage, plus your projected class. Free on iPhone and Android.",
   eyebrow: "For USPSA shooters",
   h1: "See exactly where you lost points.",
   lede: "Your match % tells you how you did. ZeroPoint tells you why, so you know what to practise before the next one.",

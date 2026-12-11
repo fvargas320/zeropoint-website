@@ -58,3 +58,5 @@
 .hub small { color: var(--orange-text); font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
 .hub span { color: var(--muted); }
 .hub h2 { font-size: var(--fs-h3); letter-spacing: -0.015em; line-height: 1.25; }
+.tableNote { margin-top: 12px; color: var(--muted); font-size: var(--fs-small); }
+.tableNote a { color: var(--orange-text); font-weight: 700; }

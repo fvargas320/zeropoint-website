@@ -13,7 +13,7 @@ function ClassBands() {
   return (
     <div className={styles.tableWrap}>
       <table className={styles.table}>
-        <caption>USPSA class percentages</caption>
+        <caption>USPSA classes and percentages</caption>
         <thead><tr><th scope="col">Class</th><th scope="col">Classifier average</th></tr></thead>
         <tbody>
           {bands.map(([c, min], i) => (

@@ -1,0 +1,157 @@
+// Builds the free printable PDFs in public/printables/ from the same SVG and
+// rules data the guide pages use, so the page and the PDF never disagree.
+//
+//   node scripts/printables.ts
+//
+// Needs Google Chrome (headless print to PDF). Re-run when a target
+// dimension, class band or peak time changes, and commit the PDFs.
+import { execFileSync } from "node:child_process";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { idpaTargetSvg, uspsaTargetSvg, idpaTarget, uspsaTarget } from "../lib/diagrams.ts";
+import { scsaRules, uspsaRules } from "../content/rules.ts";
+
+const CHROME = process.env.CHROME ?? "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
+const OUT = path.join(process.cwd(), "public/printables");
+const SITE = "zeropointlog.com";
+
+const css = `
+  * { box-sizing: border-box; margin: 0; }
+  body { font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; color: #161614; }
+  .sheet { position: relative; display: flex; flex-direction: column; break-after: page; }
+  .sheet:last-child { break-after: auto; }
+  h1 { font-size: 22pt; letter-spacing: -0.02em; }
+  h2 { font-size: 13pt; margin-top: 14pt; }
+  p, li, td, th { font-size: 10pt; line-height: 1.4; }
+  .muted { color: #55564d; }
+  .foot { position: absolute; left: 0.5in; right: 0.5in; bottom: 0.3in; display: flex; justify-content: space-between; font-size: 7.5pt; color: #55564d; }
+  table { border-collapse: collapse; width: 100%; margin-top: 8pt; font-variant-numeric: tabular-nums; }
+  th, td { border-bottom: 0.75pt solid #dcdad4; padding: 4pt 5pt; text-align: left; }
+  thead th { color: #55564d; }
+  svg { display: block; }
+  .tight th, .tight td { padding: 2pt 4pt; font-size: 8pt; }
+`;
+
+function html(pages: string[], pageSize: string) {
+  return `<!doctype html><html><head><meta charset="utf-8"><style>@page { size: ${pageSize}; margin: 0; } ${css}</style></head><body>${pages.join("")}</body></html>`;
+}
+
+function print(name: string, doc: string) {
+  const dir = mkdtempSync(path.join(tmpdir(), "zp-printables-"));
+  const file = path.join(dir, `${name}.html`);
+  writeFileSync(file, doc);
+  execFileSync(CHROME, ["--headless=new", "--disable-gpu", "--no-pdf-header-footer", `--print-to-pdf=${path.join(OUT, `${name}.pdf`)}`, `file://${file}`], { stdio: "ignore" });
+  rmSync(dir, { recursive: true, force: true });
+  console.log(`public/printables/${name}.pdf`);
+}
+
+const foot = (source: string) =>
+  `<div class="foot"><span>${source}</span><span>Free from ${SITE} · Not affiliated with USPSA, IDPA, SCSA or PractiScore</span></div>`;
+
+/** Page 1: the dimensioned diagram on Letter. Page 2: the target at full
+    size on a page cut to the target (print shops and plotters). Chrome
+    prints each named @page at its own size. */
+function targetPdf(name: string, title: string, intro: string, source: string, diagram: string, full: string, w: number, h: number) {
+  const doc = `<!doctype html><html><head><meta charset="utf-8"><style>
+    @page letter { size: 8.5in 11in; margin: 0; }
+    @page full { size: ${w}in ${h}in; margin: 0; }
+    ${css}
+  </style></head><body>
+    <section class="sheet" style="page:letter;width:8.5in;height:11in;padding:0.5in 0.55in 0.6in">
+      <h1>${title}</h1>
+      <p class="muted" style="margin-top:4pt">${intro} Page 2 is the target at full size.</p>
+      <div style="flex:1;display:flex;align-items:center;justify-content:center;margin-top:10pt">${diagram}</div>
+      ${foot(source)}
+    </section>
+    <section class="sheet" style="page:full;width:${w}in;height:${h}in">${full}</section>
+  </body></html>`;
+  print(name, doc);
+}
+
+mkdirSync(OUT, { recursive: true });
+
+targetPdf(
+  "uspsa-target-dimensions",
+  "USPSA target: scoring zones and dimensions",
+  `Drawn to scale from the USPSA Competition Rules, ${uspsaTarget.edition}, Appendix B. Measurements in inches (cm).`,
+  uspsaTarget.source,
+  uspsaTargetSvg({ width: "7.2in", labels: true }),
+  uspsaTargetSvg({ width: `${uspsaTarget.widthIn}in`, labels: false, actualSize: true }),
+  uspsaTarget.widthIn,
+  uspsaTarget.heightIn,
+);
+
+targetPdf(
+  "idpa-target-dimensions",
+  "IDPA target: scoring zones and dimensions",
+  `Drawn to scale from the IDPA Rulebook ${idpaTarget.edition}. Measurements in inches.`,
+  idpaTarget.source,
+  idpaTargetSvg({ width: "6.6in", labels: true }),
+  idpaTargetSvg({ width: `${idpaTarget.widthIn}in`, labels: false, actualSize: true }),
+  idpaTarget.widthIn,
+  idpaTarget.heightIn,
+);
+
+// USPSA classification chart: class bands and how the average is worked out.
+{
+  const bands = uspsaRules.classBands;
+  const c = uspsaRules.classification;
+  const rows = bands
+    .map(([k, min], i) => `<tr><td><b>${uspsaRules.classNames[k]}</b></td><td>${i === 0 ? `${min}% and up` : `${min}% to under ${bands[i - 1][1]}%`}</td></tr>`)
+    .join("");
+  print(
+    "uspsa-classification-chart",
+    html(
+      [
+        `<section class="sheet" style="width:8.5in;height:11in;padding:0.6in">
+          <h1>USPSA classification chart</h1>
+          <p class="muted" style="margin-top:4pt">Classes and classifier percentages, ${uspsaRules.classificationSource.edition}.</p>
+          <table style="margin-top:16pt"><thead><tr><th>Class</th><th>Classifier average</th></tr></thead><tbody>${rows}</tbody></table>
+          <h2>How your class is worked out</h2>
+          <ul style="margin-top:6pt;padding-left:14pt">
+            <li>Your class is the average of your best ${c.bestOf} classifier percentages out of your most recent ${c.mostRecent}.</li>
+            <li>Your first class uses the best ${c.initialBestOf} of your most recent ${c.initialMostRecent}. You need at least ${c.minValid} classifiers.</li>
+            <li>A single score counts at most ${c.ceiling}%.</li>
+            <li>A score more than ${c.flagMargin}% above your current class is held for review.</li>
+            <li>Your class never goes down.</li>
+          </ul>
+          <h2>Your classifiers</h2>
+          <table><thead><tr><th style="width:18%">Date</th><th style="width:22%">Classifier</th><th>Division</th><th style="width:16%">Hit factor</th><th style="width:16%">Percent</th></tr></thead>
+          <tbody>${Array.from({ length: 10 }, () => "<tr><td>&nbsp;</td><td></td><td></td><td></td><td></td></tr>").join("")}</tbody></table>
+          ${foot(uspsaRules.classificationSource.url)}
+        </section>`,
+      ],
+      "8.5in 11in",
+    ),
+  );
+}
+
+// Steel Challenge classification chart: peak times per division and stage.
+{
+  const head = scsaRules.stages.map((s) => `<th>${s.code.replace("SC-", "")}<br><span class="muted" style="font-weight:400">${s.name}</span></th>`).join("");
+  const rows = scsaRules.divisions
+    .map((d) => `<tr><td><b>${d.code}</b></td>${scsaRules.stages.map((s) => `<td>${scsaRules.peaks[d.code]?.[s.code]?.toFixed(2) ?? "—"}</td>`).join("")}</tr>`)
+    .join("");
+  const bands = scsaRules.classBands
+    .map(([k, min], i) => `<tr><td><b>${scsaRules.classNames[k]}</b></td><td>${i === 0 ? `${min}% and up` : `${min}% to under ${scsaRules.classBands[i - 1][1]}%`}</td></tr>`)
+    .join("");
+  print(
+    "steel-challenge-classification-chart",
+    html(
+      [
+        `<section class="sheet" style="width:11in;height:8.5in;padding:0.4in 0.45in 0.6in;font-size:8pt">
+          <h1>Steel Challenge classification chart</h1>
+          <p class="muted" style="margin-top:4pt">Peak times in seconds, effective ${scsaRules.peaksEffective}. Classification % = sum of the peak times for the stages you shot ÷ sum of your best times on those stages × 100.</p>
+          <table class="tight" style="margin-top:8pt"><thead><tr><th>Division</th>${head}</tr></thead><tbody>${rows}</tbody></table>
+          <div style="display:flex;gap:24pt;margin-top:8pt">
+            <table class="tight" style="width:40%"><thead><tr><th>Class</th><th>Classification %</th></tr></thead><tbody>${bands}</tbody></table>
+            <p class="muted" style="flex:1;font-size:8.5pt">${scsaRules.classification.summary}</p>
+          </div>
+          ${foot(scsaRules.source)}
+        </section>`,
+      ],
+      "11in 8.5in",
+    ),
+  );
+}

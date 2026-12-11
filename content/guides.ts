@@ -1,0 +1,315 @@
+import type { Faq } from "./faq";
+
+// The guides: answer-first reference pages for USPSA, IDPA and Steel
+// Challenge shooters. Every rule figure is checked against the official
+// source listed in docs/seo/fact-sources.md; the page shows the edition.
+// Plain copy, short sentences. Never "official"; not affiliated.
+
+export type Guide = {
+  slug: string;
+  /** Under 60 characters with the " — ZeroPoint" suffix. */
+  title: string;
+  /** 155 characters or fewer. */
+  description: string;
+  eyebrow: string;
+  h1: string;
+  /** Short name for breadcrumbs, the footer and "more guides". */
+  crumb: string;
+  /** The answer: the number or definition in the first two sentences. */
+  answer: string;
+  /** "Rules as of …": the edition and date the facts were checked against. */
+  rules: string;
+  /** What the Article is about (schema.org). */
+  about: string;
+  card: string;
+  published: string;
+  updated: string;
+  tool?: { href: string; label: string };
+  download?: { href: string; label: string };
+  handoff: string;
+  faq: Faq[];
+  related?: string[];
+};
+
+export const guidesHub = {
+  title: "USPSA, IDPA and Steel Challenge guides",
+  description: "Plain answers for match shooters: target dimensions, divisions, classes, power factor and how to read your PractiScore results. Free printables.",
+  h1: "Guides for match shooters.",
+  lede: "Target sizes, divisions, classes and results, answered first. Free printables.",
+};
+
+const IDPA_RULES = "the IDPA Rulebook 2026.2 (amended January 10, 2026)";
+const SCSA_RULES = "the SCSA rulebook 2026-09 (effective September 1, 2026) and scsa.org peak times read December 10, 2026";
+
+export const idpaTargetGuide: Guide = {
+  slug: "idpa-target-dimensions",
+  title: "IDPA target dimensions and scoring zones",
+  description: "The IDPA target is 18 1/8\" by 30 3/4\": an 8\" -0 body circle, a 4\" -0 head circle, a 12\" -1 zone. Full dimensions and a free printable PDF.",
+  eyebrow: "IDPA target",
+  h1: "IDPA target dimensions",
+  crumb: "IDPA target dimensions",
+  answer: "The official IDPA cardboard target is 18 1/8 inches wide and 30 3/4 inches tall, with a 17 3/8\" × 30\" scoring area inside a 3/8\" border. The -0 zones are an 8\" circle on the body and a 4\" circle in the 6\" × 6\" head.",
+  rules: IDPA_RULES,
+  about: "IDPA target",
+  card: "Every printed size on the IDPA target, the zone values, and a to-scale PDF.",
+  published: "2026-12-10",
+  updated: "2026-12-10",
+  tool: { href: "/tools/idpa-score-calculator", label: "IDPA score calculator" },
+  download: { href: "/printables/idpa-target-dimensions.pdf", label: "Download the to-scale PDF" },
+  handoff: "ZeroPoint imports your IDPA results and shows points down and penalties for every stage, so you see where your seconds went.",
+  faq: [
+    { q: "How big is an IDPA target?", a: "18 1/8 inches wide by 30 3/4 inches tall overall. The perforated scoring area is 17 3/8\" × 30\"." },
+    { q: "How big is the IDPA -0 zone?", a: "The body -0 is an 8-inch circle. The head -0 is a 4-inch circle, 1 inch in from the top and sides of the 6-inch head." },
+    { q: "How many points down is each zone?", a: "-0 is zero down, -1 is one down, -3 is three down, and a miss is five down. Each point down adds 1 second to your time." },
+    { q: "Is the border scored?", a: "No. The 3/8-inch border outside the perforation is non-scoring; a hit there is a miss." },
+    { q: "Is the head scored -3?", a: "No. The head has only -0 (the 4\" circle) and -1 (the rest of the head)." },
+  ],
+  related: ["uspsa-target-dimensions", "idpa-divisions-and-classes", "idpa-vs-uspsa"],
+};
+
+export const steelChallengeGuide: Guide = {
+  slug: "steel-challenge",
+  title: "Steel Challenge: stages, divisions and classes",
+  description: "Steel Challenge in plain terms: 8 stages of 5 steel plates, best 4 of 5 strings, 16 divisions, and how SCSA classification works. Peak times chart PDF.",
+  eyebrow: "Steel Challenge",
+  h1: "Steel Challenge explained",
+  crumb: "Steel Challenge",
+  answer: "Steel Challenge is a speed shooting sport: eight standard stages, each with five steel plates, shot five times (four on Outer Limits) with the worst run thrown out. Your time is your score and the lowest total wins.",
+  rules: SCSA_RULES,
+  about: "Steel Challenge (SCSA)",
+  card: "Stages, divisions, scoring and SCSA classification, with a peak times chart.",
+  published: "2026-12-10",
+  updated: "2026-12-10",
+  tool: { href: "/tools/steel-challenge-calculator", label: "Steel Challenge classification calculator" },
+  download: { href: "/printables/steel-challenge-classification-chart.pdf", label: "Download the classification chart" },
+  handoff: "Import your Steel Challenge results into ZeroPoint and keep every stage time, match after match.",
+  faq: [
+    { q: "How many stages are in Steel Challenge?", a: "Eight official stages, SC-101 to SC-108. A Level III match runs all eight; Level I and II matches can run fewer." },
+    { q: "How many strings do you shoot per stage?", a: "Five, and the best four count. Outer Limits is four strings with the best three counting." },
+    { q: "What is the penalty for a miss?", a: "3 seconds for each standard plate not hit before the stop plate. If you never hit the stop plate, the string scores 30 seconds." },
+    { q: "Is there a power factor in Steel Challenge?", a: "No. There is no minimum power factor or velocity. Centerfire handguns need 9×19 or .38 Special or larger; rimfire is .22 LR only." },
+    { q: "How does SCSA classification work?", a: "Sum of the peak times for the stages you've shot, divided by the sum of your best times on them, times 100. You need at least 4 stages in a division." },
+    { q: "Can my Steel Challenge class go down?", a: "No. Your percent can fall, but your class letter stays." },
+  ],
+  related: ["uspsa-divisions", "idpa-vs-uspsa", "practiscore-results"],
+};
+
+export const idpaDivisionsGuide: Guide = {
+  slug: "idpa-divisions-and-classes",
+  title: "IDPA divisions and classes, explained",
+  description: "IDPA has 8 divisions (SSP, ESP, CDP, CCP, CO, REV, BUG, PCC) and 6 classes from Novice to Distinguished Master. Capacity, weight and power factor.",
+  eyebrow: "IDPA",
+  h1: "IDPA divisions and classes",
+  crumb: "IDPA divisions and classes",
+  answer: "IDPA has 8 divisions: SSP, ESP, CDP, CCP, CO, REV, BUG and PCC, each with its own capacity, weight and power factor limits. In each division you are classed Novice, Marksman, Sharpshooter, Expert, Master or Distinguished Master.",
+  rules: `${IDPA_RULES}, Equipment Appendices 2026.2 and Match Administration Rules 2026`,
+  about: "IDPA divisions and classifications",
+  card: "All 8 divisions side by side, the classes, and how you move up.",
+  published: "2026-12-10",
+  updated: "2026-12-10",
+  tool: { href: "/tools/idpa-classifier-calculator", label: "IDPA classifier calculator" },
+  handoff: "ZeroPoint tracks your IDPA matches and classifier runs by division, with your projected class as you practise.",
+  faq: [
+    { q: "How many divisions are in IDPA?", a: "Eight: Stock Service Pistol, Enhanced Service Pistol, Custom Defensive Pistol, Compact Carry Pistol, Carry Optics, Revolver, Back-Up Gun and Pistol Caliber Carbine." },
+    { q: "How many rounds can I load in SSP?", a: "15 in the magazine, plus one in the chamber. ESP, CCP and CO are 10, CDP is 8." },
+    { q: "Is appendix carry allowed in IDPA?", a: "Yes, inside the waistband only, between 12 and 2 o'clock for a right-handed shooter (10 to 12 left-handed)." },
+    { q: "How do I get classified in IDPA?", a: "Shoot a classifier (the 5x5 or the standard classifier), or get promoted by beating enough shooters in your class at a sanctioned match." },
+    { q: "Can my IDPA class go down?", a: "No, except in rare cases such as permanent disability." },
+    { q: "What is the IDPA round limit?", a: "No string of fire may require more than 18 rounds. A stage can have more than one string." },
+  ],
+  related: ["idpa-target-dimensions", "idpa-vs-uspsa", "uspsa-divisions"],
+};
+
+const USPSA_RULES = "the USPSA Competition Rules, edition 2026-09 (effective September 1, 2026)";
+
+export const uspsaTargetGuide: Guide = {
+  slug: "uspsa-target-dimensions",
+  title: "USPSA target dimensions and A zone size",
+  description: "The USPSA target is 45 × 75 cm (17.72\" × 29.53\"). The lower A zone is 15 × 28 cm, the head A 10 × 5 cm. All zones, points and a free to-scale PDF.",
+  eyebrow: "USPSA target",
+  h1: "USPSA target dimensions",
+  crumb: "USPSA target dimensions",
+  answer: "The USPSA cardboard target is 45 × 75 cm (17.72\" × 29.53\"). The lower A zone is 15 × 28 cm (5.91\" × 11.02\"), and the head A zone is 10 × 5 cm (3.94\" × 1.97\").",
+  rules: `${USPSA_RULES}, Appendix B`,
+  about: "USPSA target",
+  card: "Every printed size on the USPSA target, A/C/D points, steel sizes and a to-scale PDF.",
+  published: "2026-12-10",
+  updated: "2026-12-10",
+  tool: { href: "/tools/hit-factor-calculator", label: "Hit factor calculator" },
+  download: { href: "/printables/uspsa-target-dimensions.pdf", label: "Download the to-scale PDF" },
+  handoff: "ZeroPoint imports your USPSA results and shows the points you dropped on every stage: C and D hits, misses and penalties.",
+  faq: [
+    { q: "How big is a USPSA target?", a: "45 × 75 cm, or 17.72\" × 29.53\". The rulebook prints both; inches govern." },
+    { q: "How big is the USPSA A zone?", a: "The lower A zone is 15 × 28 cm (5.91\" × 11.02\"). The head A zone is 10 × 5 cm (3.94\" × 1.97\"), 2.5 cm in from the top and sides of the head." },
+    { q: "How many points is an A, C and D?", a: "A is 5 points major or minor. C is 4 major, 3 minor. D is 2 major, 1 minor. Steel is 5." },
+    { q: "Is there still a B zone?", a: "Older targets have one, but a B hit now scores as a C." },
+    { q: "Does a hit on the line count?", a: "Yes. A hit touching a scoring line gets the higher value." },
+    { q: "Can a match use the octagon IPSC target?", a: "Yes. USPSA approves both the USPSA target and the IPSC target, plus half-size versions, but the two types can't be mixed in one stage." },
+  ],
+  related: ["idpa-target-dimensions", "uspsa-divisions", "practiscore-results"],
+};
+
+export const practiscoreGuide: Guide = {
+  slug: "practiscore-results",
+  title: "How to find and read PractiScore results",
+  description: "Find your match on PractiScore and read the results: overall vs division, hit factor, stage points and match percent, and IDPA final times. Plain steps.",
+  eyebrow: "PractiScore",
+  h1: "How to find and read your PractiScore results",
+  crumb: "PractiScore results",
+  answer: "Posted results live under Scores at practiscore.com/results: search for the club or match and open it. Switch the view from all shooters to your division, because USPSA ranks you within your division by stage points, and your percent depends on who you're compared with.",
+  rules: `${USPSA_RULES} (section 9.2) and ${IDPA_RULES}`,
+  about: "PractiScore match results",
+  card: "Find your match, then read hit factor, stage points, percent and IDPA final times.",
+  published: "2026-12-10",
+  updated: "2026-12-10",
+  tool: { href: "/tools/hit-factor-calculator", label: "Hit factor calculator" },
+  handoff: "Share your results from PractiScore to ZeroPoint and see, stage by stage, where your points or seconds went.",
+  faq: [
+    { q: "How do I find my match on PractiScore?", a: "Open the Scores (results) page on practiscore.com and search for the club or match name. Recent matches show first." },
+    { q: "Why isn't my match on my PractiScore dashboard?", a: "A match links to your account by the email you registered with. If you signed up at the range or the scoring tablet had a different email, it won't link. Search for it under Scores instead." },
+    { q: "Why is my percent different in Overall and in my division?", a: "Each view scores you against the best hit factor in that group. Your official USPSA result is the division view." },
+    { q: "How are stage points worked out?", a: "The best hit factor in your division gets the stage's maximum points. Everyone else gets points in proportion: your hit factor ÷ the best, times the stage maximum." },
+    { q: "What is match percent?", a: "Your total stage points as a percent of the division winner's total. It's how PractiScore shows it; the rulebook ranks by total stage points." },
+    { q: "How are IDPA results ranked?", a: "By final time: raw time plus 1 second per point down plus penalties. Lowest wins." },
+  ],
+  related: ["idpa-vs-uspsa", "match-results-apps", "uspsa-target-dimensions"],
+};
+
+export const idpaVsUspsaGuide: Guide = {
+  slug: "idpa-vs-uspsa",
+  title: "IDPA vs USPSA: scoring, divisions, classes",
+  description: "IDPA vs USPSA side by side: time-plus vs hit factor scoring, divisions, classes, targets and match style. Plus how USPSA relates to IPSC.",
+  eyebrow: "IDPA vs USPSA",
+  h1: "IDPA vs USPSA",
+  crumb: "IDPA vs USPSA",
+  answer: "IDPA scores time plus penalties, and the lowest time wins. USPSA scores points divided by time (hit factor), and the highest wins. IDPA is built around concealed carry, cover and capped magazines; USPSA is open freestyle shooting with major and minor power factor.",
+  rules: `${IDPA_RULES} and ${USPSA_RULES}`,
+  about: "IDPA and USPSA",
+  card: "Scoring, divisions, classes, targets and match style, side by side.",
+  published: "2026-12-10",
+  updated: "2026-12-10",
+  tool: { href: "/tools/hit-factor-calculator", label: "Hit factor calculator" },
+  handoff: "Shoot both? ZeroPoint imports USPSA and IDPA results and keeps each sport's stats, class and history in one app.",
+  faq: [
+    { q: "Which is better for a beginner, IDPA or USPSA?", a: "Both welcome new shooters. IDPA fits if you want to shoot your carry gun and gear. USPSA fits if you want speed and freestyle stages. Many people shoot both." },
+    { q: "Can I use the same gun in IDPA and USPSA?", a: "Often, yes. A stock 9mm can fit IDPA SSP or CO and USPSA Production or Carry Optics, but each sport has its own weight, capacity and box limits." },
+    { q: "Is USPSA the same as IPSC?", a: "USPSA is the IPSC region for the United States. It writes its own rulebook, with its own target and divisions." },
+    { q: "What does IPSC vs USPSA change for major?", a: "USPSA major is 165 in every major division. IPSC Open major is 160 and IPSC Standard is 170. Minor is 125 in both." },
+    { q: "Do I need a cover garment in USPSA?", a: "No. IDPA requires one unless the stage says otherwise; USPSA doesn't." },
+  ],
+  related: ["idpa-divisions-and-classes", "uspsa-divisions", "practiscore-results"],
+};
+
+export const uspsaDivisionsGuide: Guide = {
+  slug: "uspsa-divisions",
+  title: "USPSA divisions: Carry Optics, Production, PCC",
+  description: "All 9 USPSA divisions side by side: optics, magazines, capacity, weight and power factor. Carry Optics, Limited Optics, Production and PCC rules.",
+  eyebrow: "USPSA",
+  h1: "USPSA divisions explained",
+  crumb: "USPSA divisions",
+  answer: "USPSA has 9 divisions: Open, Limited, Limited-10, Production, Single-Stack, Revolver, Carry Optics, Limited Optics and PCC. Production, Carry Optics, Limited Optics and PCC are scored minor only; the rest allow major at a power factor of 165.",
+  rules: `${USPSA_RULES}, Appendix D`,
+  about: "USPSA divisions",
+  card: "All 9 divisions in one table, with Carry Optics, Limited Optics, Production and PCC in detail.",
+  published: "2026-12-10",
+  updated: "2026-12-10",
+  tool: { href: "/tools/power-factor-calculator", label: "Power factor calculator" },
+  handoff: "ZeroPoint keeps your USPSA results and projected class for every division you shoot.",
+  faq: [
+    { q: "How many divisions are in USPSA?", a: "Nine: Open, Limited, Limited-10, Production, Single-Stack, Revolver, Carry Optics, Pistol Caliber Carbine and Limited Optics." },
+    { q: "What is the difference between Carry Optics and Limited Optics?", a: "Both need a slide-mounted dot and are minor only. Carry Optics needs an approved-list gun, has a 59 oz limit and Production-style holsters. Limited Optics has no gun list, weight limit or holster limit." },
+    { q: "How many rounds in Production?", a: "15 rounds per magazine after the start signal, and the gun must fit the Production box." },
+    { q: "Where is the USPSA approved gun list?", a: "On uspsa.org/productionlist. It covers Production and Carry Optics." },
+    { q: "Can I shoot 9mm major?", a: "Only in Open (bullet at least 112 grains) or Revolver. Limited, Limited-10 and Single-Stack need .40, 10mm or .357 SIG for major." },
+    { q: "What happens if my ammo fails the chronograph?", a: "Under major but at least 125, you're scored minor for the whole match. Under 125, you can keep shooting but not for score." },
+  ],
+  related: ["idpa-vs-uspsa", "uspsa-target-dimensions", "steel-challenge"],
+};
+
+export const cleaningGuide: Guide = {
+  slug: "how-often-to-clean-your-gun",
+  title: "How often should you clean your gun?",
+  description: "Gun makers say clean after every time you shoot, plus after rain, dust or a drop. What Glock, SIG, CZ, S&W and Ruger manuals say, and the one round count.",
+  eyebrow: "Maintenance",
+  h1: "How often should you clean your gun?",
+  crumb: "How often to clean your gun",
+  answer: "Clean your gun after every time you shoot it, and after it gets wet, dusty or dropped: that's what Glock, SIG Sauer, CZ and Smith & Wesson manuals say. There is no universal round count; SIG's \"at least every 500 rounds\" for the P320 is the only maker number we found.",
+  rules: "manufacturer owner's manuals and NRA publications, checked December 10, 2026",
+  about: "Firearm cleaning interval",
+  card: "What the gun makers' own manuals say, and the one round count they give.",
+  published: "2026-12-10",
+  updated: "2026-12-10",
+  handoff: "ZeroPoint counts the rounds you log per gun and reminds you when it's time for maintenance.",
+  faq: [
+    { q: "Do I need to clean my gun after every range trip?", a: "That's what most makers say: Glock “after each time it is fired”, CZ each time you use it, SIG every day it's fired." },
+    { q: "How many rounds before cleaning?", a: "Only SIG Sauer gives a number we could find: for the P320, at least every 500 rounds, or every day it's fired." },
+    { q: "How often should I clean a gun I don't shoot?", a: "Glock's US site says at least monthly if unused; its printed manual says at least yearly. CZ says yearly in a mild climate, up to monthly in harsh ones." },
+    { q: "When should I replace a recoil spring?", a: "None of the manuals we checked gives a general round count. NRA publications give 3,000 to 5,000 cycles as a rule of thumb, and say failures to feed or odd ejection are the better sign." },
+    { q: "Should I clean a new gun?", a: "Yes. Glock and Smith & Wesson both say to clean it before you first fire it." },
+  ],
+  related: ["best-shooting-log-apps", "uspsa-divisions", "idpa-divisions-and-classes"],
+};
+
+const STORE_DATE = "store listings read December 10, 2026";
+
+export const logAppsGuide: Guide = {
+  slug: "best-shooting-log-apps",
+  title: "Best shooting log apps compared (2026)",
+  description: "Eight shooting log apps side by side: range sessions, ammo inventory, round counts, maintenance, drills and match results. From store listings, Dec 2026.",
+  eyebrow: "App comparison",
+  h1: "The best shooting log apps, compared",
+  crumb: "Best shooting log apps",
+  answer: "Most shooting log apps cover the basics: range sessions, round counts per gun and an ammo count that drops as you log. They differ on maintenance reminders, drills, target photos, platforms and whether they read match results.",
+  rules: STORE_DATE,
+  about: "Shooting log apps",
+  card: "Eight range log apps side by side, from their own store listings.",
+  published: "2026-12-10",
+  updated: "2026-12-10",
+  tool: { href: "/guides/match-results-apps", label: "Apps for USPSA and IDPA match results" },
+  handoff: "ZeroPoint logs range days, ammo, firearms and maintenance, and reads your USPSA, IDPA and Steel Challenge results too.",
+  faq: [
+    { q: "What should a shooting log app track?", a: "At least the date, range, firearm, ammo and rounds fired. Better ones take the rounds off your ammo stock, add them to the gun's round count, and remind you when maintenance is due." },
+    { q: "Which shooting log apps work on Android?", a: "Of the apps compared here, ZeroPoint, RoundKeep, Zeroed Log, Range Pocket, GUNTRACK and Range Buddy list Android versions. Range Stats and myArmsCache list Apple devices only." },
+    { q: "Do I need an account?", a: "It varies. Range Stats, RoundKeep and myArmsCache say none is needed. GUNTRACK's mobile and web editions use an account. ZeroPoint has limited features without one." },
+    { q: "How was this comparison made?", a: "From each app's App Store and Google Play listing and official site, read on December 10, 2026. “Not stated” means the listing doesn't say; it may still have the feature. We make ZeroPoint." },
+  ],
+  related: ["match-results-apps", "how-often-to-clean-your-gun", "practiscore-results"],
+};
+
+export const resultsAppsGuide: Guide = {
+  slug: "match-results-apps",
+  title: "Apps for USPSA and IDPA match results (2026)",
+  description: "Seven apps for USPSA and IDPA match results compared: which sports each reads, stage breakdowns, classification and price. From store listings, Dec 2026.",
+  eyebrow: "App comparison",
+  h1: "Apps for USPSA and IDPA match results",
+  crumb: "Match results apps",
+  answer: "To look up any posted match, PractiScore Competitor covers the most sports; for your official USPSA classification, the USPSA app. For stage-by-stage analysis of your own results, Alpha Charlie, GM Path, Reshoot, PewScore and ZeroPoint each take a different angle.",
+  rules: STORE_DATE,
+  about: "USPSA and IDPA match results apps",
+  card: "Seven results apps compared: sports, stage breakdowns, classification and price.",
+  published: "2026-12-10",
+  updated: "2026-12-10",
+  tool: { href: "/guides/practiscore-results", label: "How to read your PractiScore results" },
+  handoff: "ZeroPoint reads your USPSA, IDPA and Steel Challenge results and also keeps your range log, ammo and firearms in the same app.",
+  faq: [
+    { q: "Which apps show IDPA match results?", a: "PractiScore Competitor, Alpha Charlie, PewScore (per its site) and ZeroPoint state IDPA. GM Path adds IDPA place, percent and stage times. The USPSA app and Reshoot don't state IDPA." },
+    { q: "Where do I see my official USPSA classification?", a: "The USPSA app shows your current classifications. Other apps, ZeroPoint included, show an estimate or projection from your classifier scores." },
+    { q: "Is there an app for Steel Challenge results?", a: "PractiScore Competitor, the USPSA app and ZeroPoint state Steel Challenge. Steel Challenge Score Tracker is a Steel Challenge-only option." },
+    { q: "How was this comparison made?", a: "From each app's App Store and Google Play listing and official site, read on December 10, 2026. “Not stated” means the listing doesn't say; it may still have the feature. We make ZeroPoint." },
+  ],
+  related: ["best-shooting-log-apps", "practiscore-results", "idpa-vs-uspsa"],
+};
+
+// The hub's order: biggest searches first.
+export const guides: Guide[] = [
+  uspsaTargetGuide,
+  idpaTargetGuide,
+  practiscoreGuide,
+  idpaVsUspsaGuide,
+  uspsaDivisionsGuide,
+  steelChallengeGuide,
+  idpaDivisionsGuide,
+  cleaningGuide,
+  logAppsGuide,
+  resultsAppsGuide,
+];

@@ -39,6 +39,9 @@
 }
 .sports a { color: inherit; text-decoration: none; }
 .sports a:hover { color: var(--orange-on-dark); }
+.tools { margin-top: 18px; color: var(--on-dark-2); font-size: var(--fs-small); }
+.tools a { color: var(--on-dark); font-weight: 700; }
+.tools a:hover { color: var(--orange-on-dark); }
 .sportIcon { width: 18px; height: 18px; color: var(--orange-on-dark); }
 
 .visual { position: relative; display: grid; gap: 14px; }

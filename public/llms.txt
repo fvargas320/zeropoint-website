@@ -1,13 +1,13 @@
 # ZeroPoint
 
-> ZeroPoint is a shooting log app for iPhone and Android, built for IDPA and USPSA match shooters and anyone who logs range days. Free to start; ZeroPoint Pro is a paid upgrade. Not affiliated with IDPA, USPSA or PractiScore.
+> ZeroPoint is a shooting log app for iPhone and Android, built for IDPA and USPSA match shooters and anyone who logs range days. Free to start; ZeroPoint Pro is a paid upgrade. Not affiliated with USPSA, IDPA, SCSA or PractiScore.
 
 ## What it does
 
 - Range log: sessions with firearm, rounds, ammo, distance, cost and target photos; works with no signal.
 - Ammo inventory by caliber; rounds come off stock as you log, with low-stock alerts.
 - Firearms and maintenance (armory).
-- IDPA and USPSA match results: share or import results from PractiScore and see time, points down or points lost and penalties per stage, head to head with any shooter, and a projected class from classifier runs.
+- IDPA, USPSA and Steel Challenge match results: share or import results from PractiScore and see time, points down or points lost and penalties per stage, head to head with any shooter, and a projected class from classifier runs.
 - Drills with personal bests.
 - Web app at https://app.zeropointlog.com to view your log on a computer.
 
@@ -18,15 +18,41 @@
 - [ZeroPoint for USPSA](https://www.zeropointlog.com/uspsa)
 - [Shooting log app](https://www.zeropointlog.com/shooting-log-app)
 - [Ammo inventory app](https://www.zeropointlog.com/ammo-inventory-app)
-- [Support](https://www.zeropointlog.com/support)
+- [Contact and support](https://www.zeropointlog.com/support)
 - [Privacy](https://www.zeropointlog.com/privacy)
 
 ## Free tools
 
+Hub: https://www.zeropointlog.com/tools
+
 - [USPSA hit factor calculator](https://www.zeropointlog.com/tools/hit-factor-calculator): hit factor = stage points ÷ time; A 5, C 3 minor / 4 major, D 1 minor / 2 major, steel 5, −10 per miss, no-shoot and procedural, never below zero.
-- [USPSA classification calculator](https://www.zeropointlog.com/tools/uspsa-classification-calculator): class = average of the best 6 of the most recent 8 classifier percentages (first class: best 4 of the most recent 6; at least 4 classifiers); scores capped at 110%; bands GM 95%, M 85%, A 75%, B 60%, C 40%, D under 40%; a class never drops.
+- [USPSA classifier calculator](https://www.zeropointlog.com/tools/uspsa-classification-calculator): class = average of the best 6 of the most recent 8 classifier percentages (at least 4 classifiers); scores capped at 110%; bands GM 95%, M 85%, A 75%, B 60%, C 40%, D under 40%; a class never drops automatically.
+- [Power factor calculator](https://www.zeropointlog.com/tools/power-factor-calculator): PF = bullet weight (gr) × velocity (fps) ÷ 1000, decimals dropped. USPSA minor 125, major 165 (Open, Limited, Limited-10, Single-Stack, Revolver). IDPA floors: SSP/ESP/CO 125, CDP 165, CCP/stock REV/BUG 105, enhanced REV 155, PCC 135.
 - [IDPA score calculator](https://www.zeropointlog.com/tools/idpa-score-calculator): final time = raw time + 1 s per point down (miss = 5 down) + 3 s PE, 5 s HNT, 10 s FP, 20 s FTDR (rulebook 2026.2).
-- [IDPA classifier calculator](https://www.zeropointlog.com/tools/idpa-classifier-calculator): class times by division for the 5x5 and the three-stage classifier.
+- [IDPA classifier calculator](https://www.zeropointlog.com/tools/idpa-classifier-calculator): IDPA classifications by 5x5 and three-stage classifier time, every division.
+- [Steel Challenge classification calculator](https://www.zeropointlog.com/tools/steel-challenge-calculator): SCSA % = sum of peak times for stages shot ÷ sum of your best times on them × 100, at least 4 of 8 stages; GM 95, M 85, A 75, B 60, C 40.
+
+## Guides
+
+Hub: https://www.zeropointlog.com/guides. Full facts: https://www.zeropointlog.com/llms-full.txt
+
+- [USPSA target dimensions](https://www.zeropointlog.com/guides/uspsa-target-dimensions): 45 × 75 cm (17.72" × 29.53"); lower A 15 × 28 cm; head A 10 × 5 cm. Free to-scale PDF.
+- [IDPA target dimensions](https://www.zeropointlog.com/guides/idpa-target-dimensions): 18 1/8" × 30 3/4"; 8" body -0 circle; 4" head -0 circle. Free to-scale PDF.
+- [How to find and read PractiScore results](https://www.zeropointlog.com/guides/practiscore-results)
+- [IDPA vs USPSA](https://www.zeropointlog.com/guides/idpa-vs-uspsa)
+- [USPSA divisions explained](https://www.zeropointlog.com/guides/uspsa-divisions): Carry Optics, Limited Optics, Production, PCC and the rest.
+- [Steel Challenge explained](https://www.zeropointlog.com/guides/steel-challenge): stages, divisions, scoring, SCSA classification. Peak times chart PDF.
+- [IDPA divisions and classes](https://www.zeropointlog.com/guides/idpa-divisions-and-classes)
+- [How often to clean your gun](https://www.zeropointlog.com/guides/how-often-to-clean-your-gun)
+- [Best shooting log apps, compared](https://www.zeropointlog.com/guides/best-shooting-log-apps)
+- [Apps for USPSA and IDPA match results](https://www.zeropointlog.com/guides/match-results-apps)
+
+## Printables
+
+- USPSA target, to scale: https://www.zeropointlog.com/printables/uspsa-target-dimensions.pdf
+- IDPA target, to scale: https://www.zeropointlog.com/printables/idpa-target-dimensions.pdf
+- USPSA classification chart: https://www.zeropointlog.com/printables/uspsa-classification-chart.pdf
+- Steel Challenge classification chart: https://www.zeropointlog.com/printables/steel-challenge-classification-chart.pdf
 
 ## Get it
 
