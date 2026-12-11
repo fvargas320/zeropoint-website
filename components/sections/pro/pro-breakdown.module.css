@@ -115,7 +115,7 @@
   .section[data-short] .cta { margin-top: 14px; }
 }
 @media (max-width: 799px) and (prefers-reduced-motion: no-preference) {
-  .run .tile { scale: calc(1 - var(--a, 0) * 0.07); rotate: calc(var(--p, 0) * 2.5deg); }
-  .run .phone { transform: translateX(calc(var(--p, 0) * -20%)) rotate(calc(var(--p, 0) * 8deg)); }
+  .run .tile { scale: calc(1 - var(--a, 0) * 0.07); }
+  .run .phone { transform: translateX(calc(var(--p, 0) * -20%)); }
   .run .devices { transform: translateX(calc(var(--p, 0) * -16%)); }
 }

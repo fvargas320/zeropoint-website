@@ -42,7 +42,8 @@ export function PlaceCard({ className, style }: CardProps) {
         <Row s={m.winner} />
       </ol>
       <p className={styles.sum}>
-        {s2(you.raw)} s raw + {you.down} s points down + {you.pen} s penalties <b>= {s2(yourFinal)} s</b>
+        <span>Raw time + points down + penalties</span>
+        <b>{s2(you.raw)} + {you.down} + {you.pen} = {s2(yourFinal)} s</b>
       </p>
     </figure>
   );

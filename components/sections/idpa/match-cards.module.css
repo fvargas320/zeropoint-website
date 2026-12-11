@@ -49,6 +49,7 @@
 .detail { grid-column: 2 / 4; }
 .detail mark { padding: 1px 6px; border-radius: 6px; background: var(--orange); color: var(--on-orange); font-weight: 800; }
 .sum { margin: 12px 2px 0; color: var(--muted); font-size: 13px; font-weight: 600; }
+.sum { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; }
 .sum b { color: var(--ink); font-weight: 800; white-space: nowrap; }
 
 /* Where the time went: name | bar | seconds. */
