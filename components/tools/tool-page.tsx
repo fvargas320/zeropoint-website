@@ -24,8 +24,8 @@ const sportPage: Record<Tool["sport"], { href: string; label: string }> = {
   all: { href: "/guides", label: "Guides for match shooters" },
 };
 
-/** A free calculator: the tool first, a short explainer beside it, an
-    optional reference table, one hand-off to the app, then the FAQ. */
+/** A free calculator: the tool first, a short explainer beside it, a
+    worked example, an optional reference table, one hand-off to the app, then the FAQ. */
 export function ToolPage({ tool, children, table }: { tool: Tool; children: React.ReactNode; table?: React.ReactNode }) {
   const others = tools.filter((t) => t.slug !== tool.slug);
   return (
@@ -52,6 +52,13 @@ export function ToolPage({ tool, children, table }: { tool: Tool; children: Reac
               ))}
             </div>
           </div>
+          {tool.example && (
+            <section className={styles.example} aria-labelledby="worked-example">
+              <h2 id="worked-example">{tool.example.title}</h2>
+              <ol>{tool.example.steps.map((step) => <li key={step}>{step}</li>)}</ol>
+              <p><strong>{tool.example.result}</strong></p>
+            </section>
+          )}
           {table}
           <section className={styles.handoff} data-track-view="tool_handoff" aria-label="Get the app">
             <p>{tool.handoff}</p>

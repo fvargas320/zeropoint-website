@@ -46,6 +46,11 @@
 .table tr[data-on] td { background: var(--paper); font-weight: 800; }
 .tableWrap { overflow-x: auto; margin-top: clamp(40px, 6vw, 72px); padding: clamp(16px, 3vw, 28px); border-radius: var(--radius-lg); background: var(--surface); box-shadow: var(--shadow-card); }
 
+.example { margin-top: clamp(40px, 6vw, 72px); padding: clamp(24px, 4vw, 40px); border-radius: var(--radius-lg); background: var(--surface); box-shadow: var(--shadow-card); }
+.example h2 { font-size: var(--fs-h3); letter-spacing: -0.015em; line-height: 1.25; }
+.example ol { display: grid; gap: 8px; margin-top: 16px; padding-left: 1.25em; color: var(--muted); font-variant-numeric: tabular-nums; }
+.example p { margin-top: 16px; max-width: 60ch; }
+
 .handoff { display: grid; gap: 16px; margin-top: clamp(40px, 6vw, 72px); padding: clamp(24px, 4vw, 40px); border-radius: var(--radius-lg); background: var(--surface); box-shadow: var(--shadow-card); }
 .handoff p { max-width: 52ch; font-size: var(--fs-lede); line-height: 1.45; }
 .more { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 24px; font-size: var(--fs-small); }

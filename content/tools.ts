@@ -21,6 +21,9 @@ export type Tool = {
   faq: Faq[];
   /** The one line that hands off to the app. */
   handoff: string;
+  /** One worked example in plain sentences, so a reader (or an AI answer)
+      can follow the sum without running the calculator. */
+  example?: { title: string; steps: string[]; result: string };
   /** Sitemap lastmod when the page changed after launch. */
   updated?: string;
 };
@@ -45,7 +48,19 @@ export const hitFactor: Tool = {
     { q: "Does it work for Virginia Count or Fixed Time?", a: "This is Comstock, the method most stages use. Fixed Time stages are scored on points alone." },
     { q: "Is this an official USPSA tool?", a: "No. It's a free calculator from ZeroPoint, a match log for USPSA and IDPA shooters, using the 2026 USPSA scoring values." },
   ],
+  example: {
+    title: "Worked example: hit factor for one stage",
+    steps: [
+      "You shoot 12 A, 3 C and 1 D with no misses, no-shoots or procedurals, in 10.00 seconds.",
+      "Scored minor: 12 A × 5 = 60, 3 C × 3 = 9, 1 D × 1 = 1, so 70 points.",
+      "Hit factor is points ÷ time: 70 ÷ 10.00 = 7.0000.",
+      "Scored major, the C and D are worth more: 60 + 12 + 2 = 74 points, a 7.4000 hit factor.",
+      "Add one no-shoot to the minor run and it costs 10 points: 60 ÷ 10.00 = 6.0000.",
+    ],
+    result: "Minor 7.0000, major 7.4000. One penalty takes a full point off the hit factor at this time.",
+  },
   handoff: "ZeroPoint does this for every stage of your match: share your results from PractiScore and see where you lost points.",
+  updated: "2026-12-11",
 };
 
 export const idpaScore: Tool = {
@@ -68,7 +83,18 @@ export const idpaScore: Tool = {
     { q: "Is a miss counted twice?", a: "No. Enter misses on their own line; they add 5 points down each. Don't also add them to points down." },
     { q: "Is this an official IDPA tool?", a: "No. It's a free calculator from ZeroPoint, a match log for IDPA and USPSA shooters." },
   ],
+  example: {
+    title: "Worked example: an IDPA final time",
+    steps: [
+      "Your raw time on the stage is 18.42 seconds.",
+      "You have two -1 hits and one -3 hit: 5 points down, so add 5.00 seconds.",
+      "You also took one procedural error (PE): add 3.00 seconds.",
+      "Final time is 18.42 + 5.00 + 3.00 = 26.42 seconds.",
+    ],
+    result: "26.42 seconds. Here the hits and penalty cost 8 seconds, more than a third of the raw time.",
+  },
   handoff: "ZeroPoint does this for every stage of your match: import your PractiScore results and see where every second went.",
+  updated: "2026-12-11",
 };
 
 export const idpaClassifier: Tool = {
@@ -92,8 +118,18 @@ export const idpaClassifier: Tool = {
     { q: "Does this classify me?", a: "No. Only a sanctioned classifier sets your IDPA class. This shows where a time would land." },
     { q: "Is this an official IDPA tool?", a: "No. It's a free calculator from ZeroPoint, a match log for IDPA and USPSA shooters." },
   ],
+  example: {
+    title: "Worked example: a 5x5 time in Carry Optics",
+    steps: [
+      "You shoot the 5x5 in Carry Optics (CO) with a raw time of 21.60 seconds and 4 points down.",
+      "Your final time is 21.60 + 4.00 = 25.60 seconds.",
+      "The CO class times are Master 18.47, Expert 22.93, Sharpshooter 28.39 and Marksman 36.18.",
+      "25.60 is slower than Expert's 22.93 but at or under Sharpshooter's 28.39.",
+    ],
+    result: "Sharpshooter. Expert is 2.67 seconds away: about three points down cleaned up.",
+  },
   handoff: "Log your classifier runs in ZeroPoint and it tracks your projected class as you practise.",
-  updated: "2026-12-10",
+  updated: "2026-12-11",
 };
 
 export const uspsaClassification: Tool = {
@@ -117,8 +153,18 @@ export const uspsaClassification: Tool = {
     { q: "Why is a score held for review?", a: "A score more than 20 points above the top of your current class is held for review (flag A) and doesn't count until USPSA clears it." },
     { q: "Is this an official USPSA tool?", a: "No. It's a free calculator from ZeroPoint, a match log for USPSA and IDPA shooters, using the 2025 USPSA classification system." },
   ],
+  example: {
+    title: "Worked example: best 6 of your last 8",
+    steps: [
+      "Your last 8 classifier percentages, newest first: 72.5, 68.1, 80.2, 65.0, 74.3, 59.8, 70.0 and 77.6.",
+      "Drop the two lowest, 65.0 and 59.8, and keep the best 6.",
+      "Add them: 80.2 + 77.6 + 74.3 + 72.5 + 70.0 + 68.1 = 442.7.",
+      "Divide by 6: 442.7 ÷ 6 = 73.78%.",
+    ],
+    result: "73.78% is B class (60% to under 75%). A is 75%, so 1.22 points away.",
+  },
   handoff: "Log your classifier runs in ZeroPoint and it tracks your projected class in every division as you shoot.",
-  updated: "2026-12-10",
+  updated: "2026-12-11",
 };
 
 export const steelChallenge: Tool = {
