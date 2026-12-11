@@ -32,7 +32,6 @@
 .k { color: var(--on-dark); font-size: clamp(19px, 1.7vw, 26px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; }
 .k small { display: block; max-width: 52ch; margin-top: 6px; color: var(--on-dark-2); font-size: clamp(14px, 1.1vw, 16px); font-weight: 500; letter-spacing: 0; line-height: 1.45; }
 
-@media (min-width: 380px) { .board li { --tile-w: 44px; } }
 @media (min-width: 900px) {
   .top { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 72px); }
   .art { height: clamp(560px, 50vw, 700px); }
@@ -43,29 +42,28 @@
   .lcd { font-size: clamp(64px, 6.8vw, 112px); }
   .board li { flex-direction: row; align-items: center; justify-content: space-between; gap: 24px; --tile-w: clamp(34px, 3.6vw, 58px); --tile-h: clamp(48px, 5vw, 80px); --tile-fs: clamp(24px, 2.6vw, 44px); }
 }
-@media (max-width: 340px) { .board li { --tile-w: 36px; --tile-h: 48px; --tile-fs: 24px; } }
 
-/* Phones: a shorter opening. The board turns into compact rows (label left,
-   tiles right, no blank tiles) so the whole match fits on one screen. */
+/* Phones (the email visitor): h1, one line, one store button and the real
+   match screen all fit on a 375x667 first screen. The timer card and the
+   flip board stay on wide screens; the five screens and 02 below say the same. */
 @media (max-width: 899px) {
-  .hero { padding: 32px 0 40px; }
-  .id { margin-bottom: 22px; }
-  .hero :global(a[data-deep-link]) { font-size: 15px; }
-  .art { height: 470px; }
-  .art .phone { width: 58%; right: 10%; }
-  .timer { width: 78%; padding: 10px 14px; border-radius: 22px; }
-  .bar { font-size: 11px; }
-  .lcd { font-size: min(15vw, 64px); }
-  .boardTitle { margin-top: 32px; }
-  .board { margin-top: 12px; }
-  .board li { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; padding: 10px 0; --tile-w: 26px; --tile-h: 36px; --tile-fs: 19px; --tile-gap: 4px; }
-  .board li i[data-off] { display: none; }
-  /* The sentences need the width: tiles go under them. */
-  .board li { flex-direction: column; align-items: flex-start; gap: 12px; padding: 16px 0; }
-  .k { min-width: 0; font-size: 18px; }
-  .k small { margin-top: 4px; font-size: 14px; }
+  .hero { padding: 20px 0 0; }
+  .top { gap: 24px; }
+  .id { margin-bottom: 18px; }
+  .hero h1 { font-size: clamp(38px, 11.4vw, 52px); }
+  .lede { margin-top: 12px; font-size: 17px; }
+  .stores { --stores-gap: 20px; }
+  .hero :global([data-placement="idpa-hero"] a[data-store]) { min-height: 56px; }
+  .hero :global(a[data-deep-link]) { min-height: 44px; font-size: 15px; }
+  .top :global(p:has(> a[data-deep-link])) { margin-top: 8px; }
+  /* The top of the match page: photo, 106.91 s, 13th of 30, behind the winner. */
+  .art { height: min(78vw, 340px); overflow: hidden; margin-inline: calc(-1 * var(--gutter)); }
+  .art .phone { left: 0; right: 0; width: min(70%, 300px); margin-inline: auto; rotate: 0deg; }
+  .disc { right: auto; left: 50%; top: 8%; width: 120%; translate: -50% 0; }
+  .timer, .boardTitle, .board { display: none; }
+  /* Fade the cut edge into the next dark section. */
+  .art::after { content: ""; position: absolute; inset: auto 0 0; height: 72px; background: linear-gradient(transparent, var(--night)); z-index: 2; }
 }
-@media (max-width: 359px) { .board li { --tile-w: 23px; --tile-h: 32px; --tile-fs: 17px; --tile-gap: 3px; } .k { font-size: 15px; } }
 
 /* The shot timer counts up on load (CountUp); until it starts, hide the
    final number so it doesn't flash first. No JS or reduced motion: shown. */

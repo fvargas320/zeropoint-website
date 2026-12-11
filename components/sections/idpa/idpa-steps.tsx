@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import appIcon from "@/assets/images/app-icon.webp";
 import { idpaSteps, idpaStepsHead } from "@/content/idpa";
 import { IdpaFilm } from "./idpa-film";
@@ -33,6 +34,7 @@ export function IdpaSteps() {
             </li>
           ))}
         </ol>
+        <p className={styles.more}>Can’t find the results? <Link href="/guides/practiscore-results">Where PractiScore posts them</Link></p>
       </div>
     </section>
   );

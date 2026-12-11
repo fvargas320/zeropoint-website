@@ -1,24 +1,15 @@
 import { Phone } from "@/components/media/phone";
-import { StoreButtons } from "@/components/ui/store-buttons";
-import { idpa, idpaApp } from "@/content/idpa";
-import { AppIdentity } from "./app-identity";
+import { idpaApp } from "@/content/idpa";
 import styles from "./app-screens.module.css";
 
 /** 01, the end of the dark opening: five real screens fanned out like a
-    store listing, next to the app's name and the stores. */
+    store listing. */
 export function AppScreens() {
   return (
     <section className={styles.section} id="app" aria-labelledby="app-title">
       <div className="wrap">
-        <div className={styles.head}>
-          <div>
-            <h2 id="app-title">{idpaApp.title}</h2>
-          </div>
-          <div>
-            <AppIdentity />
-            <StoreButtons placement="idpa-app" campaign={idpa.campaign} className={styles.stores} />
-          </div>
-        </div>
+        {/* The hero right above has the stores and the rating: no repeat here. */}
+        <h2 id="app-title" className={styles.head}>{idpaApp.title}</h2>
         <ul className={styles.fan}>
           {idpaApp.screens.map((s, i) => (
             <li key={s.screen} data-at={i}>

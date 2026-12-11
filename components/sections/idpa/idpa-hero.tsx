@@ -10,8 +10,10 @@ import { idpa, idpaHero } from "@/content/idpa";
 import { AppIdentity } from "./app-identity";
 import styles from "./idpa-hero.module.css";
 
-/** The dark opening: the app (icon, rating, a big phone with the shot timer
-    over its screen), then what the app does, a row per feature with the demo match's figure on flip tiles. */
+/** The dark opening: the app (icon, rating, a big phone with the match time
+    over its screen), then what the app does, a row per feature with the demo
+    match's figure on flip tiles. Phones show only the first part, with the
+    top of the real match screen under the store button. */
 export async function IdpaHero() {
   const { timer, boardTitle, board } = idpaHero;
   // Every row gets as many tiles as the longest figure, so none starts on a blank.
@@ -33,7 +35,7 @@ export async function IdpaHero() {
           </div>
           <div className={styles.art} aria-hidden="true">
             <TargetDisc className={styles.disc} />
-            <Phone screen="idpaMatch" sizes="(min-width: 900px) 340px, 64vw" priority className={styles.phone} />
+            <Phone screen="idpaMatch" sizes="(min-width: 900px) 340px, min(70vw, 300px)" priority className={styles.phone} />
             <div className={styles.timer}>
               <p className={styles.bar}><span>{timer.label}</span><b>{timer.match}</b></p>
               <p className={styles.lcd}><CountUp value={Number(timer.value)} decimals={2} durationMs={900} delayMs={300} /></p>

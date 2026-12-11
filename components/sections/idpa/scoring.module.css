@@ -22,14 +22,25 @@
   .sum { gap: clamp(10px, 1.4vw, 22px); --tile-w: clamp(34px, 3.6vw, 58px); --tile-h: clamp(48px, 5vw, 80px); --tile-fs: clamp(24px, 2.6vw, 44px); --tile-gap: 6px; }
   .costs { --tile-w: clamp(40px, 3.6vw, 58px); --tile-h: clamp(48px, 5vw, 80px); --tile-fs: clamp(24px, 2.6vw, 44px); }
 }
-@media (max-width: 360px) { .sum { --tile-w: 26px; --tile-h: 38px; --tile-fs: 19px; } }
+@media (max-width: 360px) { .sum { --tile-w: 22px; --tile-h: 32px; --tile-fs: 16px; } }
 
-/* Phones: penalty names on one line where they fit, no blank tiles. */
+.more { display: flex; flex-wrap: wrap; gap: 4px 28px; margin-top: 20px; font-size: var(--fs-small); font-weight: 700; }
+.more a { display: inline-flex; align-items: center; min-height: 44px; color: var(--orange-text); text-underline-offset: 4px; }
+.more a::after { content: " →"; white-space: pre; }
+
+/* Phones: the worked sum on one or two lines, penalty names on one line
+   where they fit, no blank tiles. */
 @media (max-width: 899px) {
   .section { padding: 56px 0; }
+  .lede { font-size: 17px; }
+  .card { margin-top: 24px; }
+  .sum { gap: 18px 8px; --tile-w: 24px; --tile-h: 34px; --tile-fs: 18px; --tile-gap: 3px; }
+  .part { gap: 8px; }
+  .op { padding-top: 4px; font-size: 22px; }
+  .cap { max-width: 9ch; font-size: 13px; letter-spacing: 0.1em; line-height: 1.25; }
   .costs { --tile-w: 32px; --tile-h: 42px; --tile-fs: 21px; --tile-gap: 4px; }
-  .costs th { padding-right: 12px; font-size: 16px; }
-  .costs th span { font-size: 13px; }
+  .costs th { padding-right: 12px; font-size: 17px; }
+  .costs th span { font-size: 15px; }
   .costs td i[data-off] { display: none; }
   .unit { font-size: 18px; }
 }

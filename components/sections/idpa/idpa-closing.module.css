@@ -32,4 +32,4 @@
 .rating.rating { color: var(--on-dark-2); }
 .rating.rating b { color: var(--on-dark); }
 .rating span:first-child { color: var(--orange); }
-@media (max-width: 899px) { .sheet { padding-top: 56px; } .sheet h2 { font-size: clamp(44px, 12vw, 64px); } }
+@media (max-width: 899px) { .sheet { padding-top: 56px; } .sheet h2 { font-size: clamp(44px, 12vw, 64px); } .icon { margin-bottom: 24px; } .rise { height: 220px; margin-top: 40px; } }

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { FlipIn } from "@/components/motion/flip-in";
 import { FlipTiles } from "@/components/ui/flip-tiles";
 import { idpaScoring } from "@/content/idpa";
@@ -49,6 +50,10 @@ export function Scoring() {
             </tbody>
           </table>
         </div>
+        <p className={styles.more}>
+          <Link href="/tools/idpa-score-calculator">Score a stage in the IDPA calculator</Link>
+          <Link href="/guides/idpa-target-dimensions">See the IDPA target zones</Link>
+        </p>
       </div>
     </section>
   );
