@@ -29,7 +29,8 @@ export async function GET(request: NextRequest) {
   const ppid = query.get("ppid") ?? (tags.source === "idpa" ? appStorePpids.idpa : null);
   const appStore = ppid && (Object.values(appStorePpids) as string[]).includes(ppid) ? `${stores.appStore}?ppid=${ppid}` : stores.appStore;
   if (store) return NextResponse.redirect(tagStoreUrl(store === "app_store" ? appStore : stores.playStore, store, tags), 302);
-  const page = new URL("/get", request.url);
+  // Computers: IDPA traffic goes to the IDPA page (QR code + IDPA pitch); everything else to /get.
+  const page = new URL(tags.source === "idpa" ? "/idpa" : "/get", request.url);
   if (tagged) for (const [key, value] of Object.entries(tags)) page.searchParams.set(`utm_${key}`, value);
   return NextResponse.redirect(page, 302);
 }
