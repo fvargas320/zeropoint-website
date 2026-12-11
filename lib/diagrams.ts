@@ -168,3 +168,96 @@ export function uspsaTargetSvg(o: Opts) {
   }
   return svg(vb, `<g font-size="1.55">${body}</g>`, o, "USPSA target with A, C and D scoring zones and dimensions", uspsaTarget.widthIn);
 }
+
+// ---------------------------------------------------------------- Drills
+
+/** Dot Torture, on US Letter. Geometry measured from the drawing commands of
+    the original target PDF on pistol-training.com (Todd Louis Green, adapted
+    from David Blinder): ten 2" dots, light grey with a 1/12" black outline;
+    dot 1 alone at top centre; three rows of three below, columns 2.95" apart
+    and rows 2.5" apart. Stage text is ours, from the same sheet. Inches. */
+export const dotTorture = {
+  source: "Dot Torture by David Blinder; target layout by Todd Louis Green, pistol-training.com",
+  widthIn: 8.5,
+  heightIn: 11,
+  dotIn: 2,
+  dots: [
+    [4.25, 1.556], [1.3, 4], [4.25, 4], [7.2, 4], [1.3, 6.5], [4.25, 6.5], [7.2, 6.5], [1.3, 9], [4.25, 9], [7.2, 9],
+  ] as [number, number][],
+  /** Under each dot; a pair's text sits under its first dot. Total 50 rounds. */
+  stages: [
+    "5 shots, slow fire",
+    "Draw, 1 shot. Do it 5 times",
+    "Draw, 1 on 3, 1 on 4. Do it 4 times",
+    "With dot 3",
+    "Draw, 5 shots, strong hand only",
+    "Draw, 2 on 6, 2 on 7. Do it 4 times",
+    "With dot 6",
+    "From ready, 5 shots, weak hand only",
+    "Draw, 1 on 9, speed reload, 1 on 10. Do it 3 times",
+    "With dot 9",
+  ],
+};
+
+export function dotTortureSvg(o: Opts) {
+  const { widthIn: W, heightIn: H, dots, stages } = dotTorture;
+  const r = dotTorture.dotIn / 2;
+  const label = (x: number, y: number, t: string, size = 0.125, anchor = "middle", weight = 400) =>
+    `<text x="${f(x)}" y="${f(y)}" text-anchor="${anchor}" font-size="${size}" font-weight="${weight}" fill="${INK}">${t}</text>`;
+  let body = `<rect width="${W}" height="${H}" fill="#fff"/>`;
+  body += label(0.4, 0.62, "Dot Torture", 0.36, "start", 800);
+  body += `<g font-size="0.12" fill="${MUTED}"><text x="0.4" y="0.9">50 rounds · start at 3 yards</text><text x="0.4" y="1.08">Pass: all 50 in the dots, no time limit</text></g>`;
+  body += `<g font-size="0.13" fill="${INK}">${["Date", "Distance", "Score"].map((t, i) => `<text x="5.75" y="${f(0.55 + i * 0.3)}">${t}</text><line x1="6.45" y1="${f(0.58 + i * 0.3)}" x2="${i === 2 ? 7.45 : 8.1}" y2="${f(0.58 + i * 0.3)}" stroke="${INK}" stroke-width="0.01"/>`).join("")}<text x="7.52" y="1.15">/ 50</text></g>`;
+  dots.forEach(([x, y], i) => {
+    body += `<circle cx="${f(x)}" cy="${f(y)}" r="${r}" fill="#ccc" stroke="${INK}" stroke-width="${f(1 / 12)}"/>`;
+    body += `<text x="${f(x)}" y="${f(y + 0.42)}" text-anchor="middle" font-size="1.2" font-weight="800" fill="none" stroke="${INK}" stroke-width="0.012">${i + 1}</text>`;
+    body += label(x, y + r + 0.3, stages[i], 0.125);
+  });
+  body += `<text x="${W / 2}" y="${H - 0.3}" text-anchor="middle" font-size="0.09" fill="${MUTED}">${dotTorture.source}. Dots are 2" across: print at 100% (actual size). Free from zeropointlog.com.</text>`;
+  const vb: [number, number, number, number] = [0, 0, W, H];
+  return svg(vb, body, o, "Dot Torture target: ten numbered 2-inch dots with the stage for each", W);
+}
+
+/** El Presidente, seen from above. Three targets 1 yard apart at 10 yards;
+    the shooter starts facing away. Yards. */
+export const elPresidente = {
+  source: "Jeff Cooper's El Presidente; setup per pistol-training.com and Shooting Illustrated",
+  distanceYd: 10,
+  spacingYd: 1,
+  rounds: 12,
+  parSeconds: 10,
+};
+
+export function elPresidenteSvg(o: Opts) {
+  const { distanceYd: D, spacingYd: S } = elPresidente;
+  const tw = 0.5; // target width drawn, yards (an IPSC/USPSA target is about 18")
+  const xs = [-(S + tw), 0, S + tw];
+  const vb: [number, number, number, number] = [-4.6, -1.1, 9.2, D + 2.9];
+  const t = (x: number, y: number, s: string, size = 0.36, anchor = "middle", fill = INK, weight = 400) =>
+    `<text x="${f(x)}" y="${f(y)}" text-anchor="${anchor}" font-size="${size}" font-weight="${weight}" fill="${fill}">${s}</text>`;
+  const line = (x1: number, y1: number, x2: number, y2: number, w = 0.04, c = INK, dash = "") =>
+    `<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" stroke="${c}" stroke-width="${w}"${dash ? ` stroke-dasharray="${dash}"` : ""}/>`;
+  /** A small dimension: the line, short end ticks, a label. */
+  const dimH = (x1: number, x2: number, y: number, label: string) =>
+    line(x1, y, x2, y) + line(x1, y - 0.12, x1, y + 0.12) + line(x2, y - 0.12, x2, y + 0.12) + t((x1 + x2) / 2, y + 0.45, label, 0.3);
+  let body = "";
+  xs.forEach((x, i) => {
+    body += `<rect x="${f(x - tw / 2)}" y="-0.08" width="${tw}" height="0.16" rx="0.03" fill="${CARD}" stroke="${LINE}" stroke-width="0.03"/>`;
+    body += t(x, -0.35, `T${i + 1}`, 0.34, "middle", INK, 800);
+  });
+  body += dimH(xs[0] + tw / 2, xs[1] - tw / 2, 0.45, `${S} yd`);
+  body += dimH(xs[1] + tw / 2, xs[2] - tw / 2, 0.45, `${S} yd`);
+  // 10-yard dimension on the left
+  const dx = -3.2;
+  body += line(dx, 0, dx, D) + line(dx - 0.12, 0, dx + 0.12, 0) + line(dx - 0.12, D, dx + 0.12, D);
+  body += t(dx - 0.2, D / 2, `${D} yd`, 0.34, "end");
+  body += line(-3.2, D, 3.2, D, 0.03, MUTED, "0.15 0.12");
+  body += line(-3.2, 0, xs[0] - tw / 2, 0, 0.03, MUTED, "0.15 0.12");
+  // the shooter, facing away from the targets
+  body += `<circle cx="0" cy="${D}" r="0.3" fill="${INK}"/>`;
+  body += `<path d="M0 ${f(D + 0.38)} L0 ${f(D + 1.05)} M-0.2 ${f(D + 0.83)} L0 ${f(D + 1.07)} L0.2 ${f(D + 0.83)}" stroke="${INK}" stroke-width="0.07" fill="none" stroke-linecap="round"/>`;
+  body += t(0.5, D - 0.75, "Start here: back to the targets,", 0.3, "start");
+  body += t(0.5, D - 0.38, "hands above your shoulders", 0.3, "start");
+  body += t(0, D + 1.6, "Turn, draw, 2 on each · reload · 2 on each", 0.3, "middle", MUTED);
+  return svg(vb, body, o, "El Presidente setup from above: three targets 1 yard apart, the shooter 10 yards back facing away", 0);
+}

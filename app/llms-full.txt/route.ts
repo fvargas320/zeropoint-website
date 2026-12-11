@@ -1,4 +1,5 @@
-import { guides } from "@/content/guides";
+import { drills, drillsHub } from "@/content/drills";
+import { guidePath, guides } from "@/content/guides";
 import { idpaRules, powerFactorRules, scsaRules, uspsaRules } from "@/content/rules";
 import { site } from "@/content/site";
 import { tools } from "@/content/tools";
@@ -12,11 +13,19 @@ const text = (a: unknown) => (typeof a === "string" ? a : "");
 export function GET() {
   const out: string[] = [];
   out.push("# ZeroPoint: guides and tools, full facts", "");
-  out.push(`> ZeroPoint is a shooting log app for iPhone and Android (${site.url}) for range days and USPSA, IDPA and Steel Challenge match shooters. These are the facts from its free guides and calculators, each checked against the current rulebook named with it. Not affiliated with USPSA, IDPA, SCSA or PractiScore.`, "");
+  out.push(`> ZeroPoint is a shooting log app for iPhone and Android (${site.url}) for range days and USPSA, IDPA and Steel Challenge match shooters. These are the facts from its free guides, drill pages and calculators, each checked against the source named with it. Not affiliated with USPSA, IDPA, SCSA or PractiScore.`, "");
 
   out.push("## Guides", "");
   for (const g of guides) {
     out.push(`### ${g.h1}`, `URL: ${site.url}/guides/${g.slug}`, `Rules as of: ${g.rules}. Updated ${g.updated}.`, "", g.answer, "");
+    for (const f of g.faq) out.push(`- Q: ${f.q}`, `  A: ${text(f.a)}`);
+    if (g.download) out.push(`- Printable: ${site.url}${g.download.href}`);
+    out.push("");
+  }
+
+  out.push("## Pistol drills", "");
+  for (const g of [drillsHub, ...drills]) {
+    out.push(`### ${g.h1}`, `URL: ${site.url}${guidePath(g)}`, `Sources as of: ${g.rules}. Updated ${g.updated}.`, "", g.answer, "");
     for (const f of g.faq) out.push(`- Q: ${f.q}`, `  A: ${text(f.a)}`);
     if (g.download) out.push(`- Printable: ${site.url}${g.download.href}`);
     out.push("");

@@ -47,12 +47,23 @@ Hub: https://www.zeropointlog.com/guides. Full facts: https://www.zeropointlog.c
 - [Best shooting log apps, compared](https://www.zeropointlog.com/guides/best-shooting-log-apps)
 - [Apps for USPSA and IDPA match results](https://www.zeropointlog.com/guides/match-results-apps)
 
+## Pistol drills
+
+Hub: https://www.zeropointlog.com/drills (5x5, Blake Drill and doubles are sections there)
+
+- [Mozambique drill (failure drill)](https://www.zeropointlog.com/drills/mozambique-drill): two to the body, one to the head; no official distance or par.
+- [Bill Drill](https://www.zeropointlog.com/drills/bill-drill): 6 shots from the holster, one target, 7 yards, A zone only; about 2 s is the common goal.
+- [El Presidente](https://www.zeropointlog.com/drills/el-presidente): 3 targets 1 yd apart at 10 yd, start facing away, 12 rounds with a reload; par 10 s. Free setup sheet.
+- [Dot Torture](https://www.zeropointlog.com/drills/dot-torture): 50 rounds on ten 2" dots at 3 yards, no time limit; pass = 50/50. Free printable target.
+
 ## Printables
 
 - USPSA target, to scale: https://www.zeropointlog.com/printables/uspsa-target-dimensions.pdf
 - IDPA target, to scale: https://www.zeropointlog.com/printables/idpa-target-dimensions.pdf
 - USPSA classification chart: https://www.zeropointlog.com/printables/uspsa-classification-chart.pdf
 - Steel Challenge classification chart: https://www.zeropointlog.com/printables/steel-challenge-classification-chart.pdf
+- Dot Torture target: https://www.zeropointlog.com/printables/dot-torture-target.pdf
+- El Presidente setup sheet: https://www.zeropointlog.com/printables/el-presidente-setup.pdf
 
 ## Get it
 

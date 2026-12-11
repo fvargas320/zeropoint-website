@@ -1,7 +1,8 @@
 // Builds the free printable PDFs in public/printables/ from the same SVG and
 // rules data the guide pages use, so the page and the PDF never disagree.
 //
-//   node scripts/printables.ts
+//   node scripts/printables.ts            (all)
+//   node scripts/printables.ts dot-torture-target   (just that one)
 //
 // Needs Google Chrome (headless print to PDF). Re-run when a target
 // dimension, class band or peak time changes, and commit the PDFs.
@@ -9,7 +10,7 @@ import { execFileSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { idpaTargetSvg, uspsaTargetSvg, idpaTarget, uspsaTarget } from "../lib/diagrams.ts";
+import { idpaTargetSvg, uspsaTargetSvg, idpaTarget, uspsaTarget, dotTorture, dotTortureSvg, elPresidente, elPresidenteSvg } from "../lib/diagrams.ts";
 import { scsaRules, uspsaRules } from "../content/rules.ts";
 
 const CHROME = process.env.CHROME ?? "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
@@ -37,11 +38,23 @@ function html(pages: string[], pageSize: string) {
   return `<!doctype html><html><head><meta charset="utf-8"><style>@page { size: ${pageSize}; margin: 0; } ${css}</style></head><body>${pages.join("")}</body></html>`;
 }
 
+/** Names given on the command line print only those PDFs. */
+const only = process.argv.slice(2);
+
 function print(name: string, doc: string) {
+  if (only.length && !only.includes(name)) return;
   const dir = mkdtempSync(path.join(tmpdir(), "zp-printables-"));
   const file = path.join(dir, `${name}.html`);
   writeFileSync(file, doc);
-  execFileSync(CHROME, ["--headless=new", "--disable-gpu", "--no-pdf-header-footer", `--print-to-pdf=${path.join(OUT, `${name}.pdf`)}`, `file://${file}`], { stdio: "ignore" });
+  // Headless Chrome sometimes exits 2 when another Chrome is busy; retry.
+  for (let attempt = 1; ; attempt++) {
+    try {
+      execFileSync(CHROME, ["--headless=new", `--user-data-dir=${path.join(dir, "profile")}`, "--disable-gpu", "--no-pdf-header-footer", `--print-to-pdf=${path.join(OUT, `${name}.pdf`)}`, `file://${file}`], { stdio: "ignore" });
+      break;
+    } catch (e) {
+      if (attempt >= 4) throw e;
+    }
+  }
   rmSync(dir, { recursive: true, force: true });
   console.log(`public/printables/${name}.pdf`);
 }
@@ -152,6 +165,41 @@ targetPdf(
         </section>`,
       ],
       "11in 8.5in",
+    ),
+  );
+}
+
+// Dot Torture: the target itself, one US Letter page at actual size (dots 2").
+print(
+  "dot-torture-target",
+  html([`<section class="sheet" style="width:${dotTorture.widthIn}in;height:${dotTorture.heightIn}in">${dotTortureSvg({ width: `${dotTorture.widthIn}in`, labels: true, actualSize: true })}</section>`], "8.5in 11in"),
+);
+
+// El Presidente: the setup from above, the steps, and a log for runs.
+{
+  const e = elPresidente;
+  print(
+    "el-presidente-setup",
+    html(
+      [
+        `<section class="sheet" style="width:8.5in;height:11in;padding:0.5in 0.6in 0.6in">
+          <h1>El Presidente: setup sheet</h1>
+          <p class="muted" style="margin-top:4pt">${e.rounds} rounds · 3 targets ${e.spacingYd} yd apart at ${e.distanceYd} yd · par ${e.parSeconds} s with every hit in the A zone (12 s revolver).</p>
+          <div style="display:flex;justify-content:center;margin-top:10pt">${elPresidenteSvg({ width: "3.9in", labels: true })}</div>
+          <h2>Steps</h2>
+          <ol style="margin-top:4pt;padding-left:14pt">
+            <li>Stand ${e.distanceYd} yards from the targets, facing away. Gun holstered, hands above your shoulders.</li>
+            <li>On the beep, turn, draw, and fire 2 shots on each target.</li>
+            <li>Reload, then fire 2 more on each target. Stop the time on the 12th shot.</li>
+            <li>Clean run: all ${e.rounds} hits in the A zone, under ${e.parSeconds} seconds.</li>
+          </ol>
+          <h2>Your runs</h2>
+          <table><thead><tr><th style="width:18%">Date</th><th style="width:16%">Time (s)</th><th style="width:16%">A hits / 12</th><th style="width:14%">Clean?</th><th>Notes</th></tr></thead>
+          <tbody>${Array.from({ length: 10 }, () => "<tr><td>&nbsp;</td><td></td><td></td><td></td><td></td></tr>").join("")}</tbody></table>
+          ${foot(e.source)}
+        </section>`,
+      ],
+      "8.5in 11in",
     ),
   );
 }

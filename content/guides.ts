@@ -1,3 +1,4 @@
+import { drills, drillsHub } from "./drills";
 import type { Faq } from "./faq";
 
 // The guides: answer-first reference pages for USPSA, IDPA and Steel
@@ -6,7 +7,12 @@ import type { Faq } from "./faq";
 // Plain copy, short sentences. Never "official"; not affiliated.
 
 export type Guide = {
+  /** "" for a section's hub page (e.g. /drills). */
   slug: string;
+  /** Where the page lives; guides by default. Drill pages say "Sources as of". */
+  section?: "guides" | "drills";
+  /** Key in guideArt and og-cards when the slug can't be (a hub's empty slug). */
+  art?: string;
   /** Under 60 characters with the " — ZeroPoint" suffix. */
   title: string;
   /** 155 characters or fewer. */
@@ -17,7 +23,7 @@ export type Guide = {
   crumb: string;
   /** The answer: the number or definition in the first two sentences. */
   answer: string;
-  /** "Rules as of …": the edition and date the facts were checked against. */
+  /** "Rules as of …" ("Sources as of …" for drills): the edition and date the facts were checked against. */
   rules: string;
   /** What the Article is about (schema.org). */
   about: string;
@@ -313,3 +319,9 @@ export const guides: Guide[] = [
   logAppsGuide,
   resultsAppsGuide,
 ];
+
+/** A guide's URL path: /guides/<slug>, /drills/<slug>, or /drills for a hub. */
+export const guidePath = (g: Guide) => `/${g.section ?? "guides"}${g.slug ? `/${g.slug}` : ""}`;
+
+/** Every page built on GuidePage: the guides, the drills hub and the drills. */
+export const allGuides: Guide[] = [...guides, drillsHub, ...drills];
