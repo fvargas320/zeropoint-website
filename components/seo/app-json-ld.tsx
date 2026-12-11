@@ -36,33 +36,39 @@ export function AppJsonLd() {
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />;
 }
 
-/** schema.org data for a landing page: the page, its breadcrumb and the app
-    it is about, with the real store rating. */
+/** schema.org data for a landing page: the app it is about (a top-level
+    MobileApplication, the SoftwareApplication type Google reads for app rich
+    results, with the real store rating), the page and its breadcrumb. */
 export function LandingJsonLd({ path, name, crumb, description, features }: { path: string; name: string; crumb: string; description: string; features?: string[] }) {
   const url = `${site.url}${path}`;
+  const app = `${url}#app`;
   const data = {
     "@context": "https://schema.org",
     "@graph": [
+      {
+        "@type": "MobileApplication",
+        "@id": app,
+        name: "ZeroPoint - Shooting Range Log",
+        operatingSystem: "iOS, Android",
+        applicationCategory: "SportsApplication",
+        description,
+        url,
+        installUrl: stores.appStore,
+        downloadUrl: [stores.appStore, stores.playStore],
+        ...(features?.length ? { featureList: features.join(", ") } : {}),
+        offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+        aggregateRating: { "@type": "AggregateRating", ratingValue: rating.value, ratingCount: String(rating.count), bestRating: "5" },
+        publisher: { "@type": "Organization", "@id": `${site.url}/#organization`, name: site.name, url: `${site.url}/` },
+      },
       {
         "@type": "WebPage",
         "@id": `${url}#webpage`,
         url,
         name,
         description,
-        isPartOf: { "@type": "WebSite", name: site.name, url: `${site.url}/` },
+        isPartOf: { "@type": "WebSite", "@id": `${site.url}/#website`, name: site.name, url: `${site.url}/` },
         breadcrumb: { "@id": `${url}#breadcrumb` },
-        about: {
-          "@type": "MobileApplication",
-          name: "ZeroPoint - Shooting Range Log",
-          operatingSystem: "iOS, Android",
-          applicationCategory: "SportsApplication",
-          description,
-          url,
-          installUrl: stores.appStore,
-          ...(features?.length ? { featureList: features.join(", ") } : {}),
-          offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-          aggregateRating: { "@type": "AggregateRating", ratingValue: rating.value, ratingCount: String(rating.count), bestRating: "5" },
-        },
+        about: { "@id": app },
       },
       {
         "@type": "BreadcrumbList",
@@ -95,27 +101,30 @@ export function FaqJsonLd({ items }: { items: Faq[] }) {
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />;
 }
 
-/** schema.org for a free calculator page: the tool as a WebApplication and
-    its breadcrumb (ZeroPoint › Tools › the tool). */
+/** schema.org for a free calculator page: the page and its breadcrumb
+    (ZeroPoint › Tools › the tool). Not a WebApplication: Google reads that as
+    a SoftwareApplication, which must carry a rating or reviews, and a free web
+    calculator has neither (the Semrush "@graph/0" error). */
 export function ToolJsonLd({ path, name, description }: { path: string; name: string; description: string }) {
   const url = `${site.url}${path}`;
   const data = {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "WebApplication",
-        "@id": `${url}#app`,
-        name,
+        "@type": "WebPage",
+        "@id": `${url}#webpage`,
         url,
+        name,
         description,
-        applicationCategory: "SportsApplication",
-        operatingSystem: "Any (web browser)",
         isAccessibleForFree: true,
-        offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-        publisher: { "@type": "Organization", name: site.name, url: `${site.url}/` },
+        inLanguage: "en-US",
+        isPartOf: { "@type": "WebSite", "@id": `${site.url}/#website`, name: site.name, url: `${site.url}/` },
+        publisher: { "@type": "Organization", "@id": `${site.url}/#organization`, name: site.name, url: `${site.url}/` },
+        breadcrumb: { "@id": `${url}#breadcrumb` },
       },
       {
         "@type": "BreadcrumbList",
+        "@id": `${url}#breadcrumb`,
         itemListElement: [
           { "@type": "ListItem", position: 1, name: site.name, item: `${site.url}/` },
           { "@type": "ListItem", position: 2, name: "Tools", item: `${site.url}/tools` },

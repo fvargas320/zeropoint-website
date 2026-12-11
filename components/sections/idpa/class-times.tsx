@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { idpaClassTimes } from "@/content/idpa";
 import styles from "./class-times.module.css";
 
@@ -30,6 +31,10 @@ export function ClassTimes() {
           </table>
           <p className={styles.note}>{idpaClassTimes.note}</p>
         </div>
+        <p className={styles.more}>
+          <Link href="/tools/idpa-classifier-calculator">Find your class from a 5x5 time</Link>
+          <Link href="/guides/idpa-divisions-and-classes">IDPA divisions and classes, explained</Link>
+        </p>
       </div>
     </section>
   );

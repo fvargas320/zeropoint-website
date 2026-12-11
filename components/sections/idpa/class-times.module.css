@@ -26,4 +26,7 @@
   .table td { font-size: clamp(17px, 1.5vw, 22px); }
   .note { padding: clamp(16px, 1.6vw, 24px) clamp(14px, 1.8vw, 30px); }
 }
-@media (max-width: 899px) { .section { padding: 56px 0; } }
+.more { display: flex; flex-wrap: wrap; gap: 4px 28px; margin-top: 20px; font-size: var(--fs-small); font-weight: 700; }
+.more a { display: inline-flex; align-items: center; min-height: 44px; color: var(--orange-text); text-underline-offset: 4px; }
+.more a::after { content: " →"; white-space: pre; }
+@media (max-width: 899px) { .section { padding: 56px 0; } .lede { font-size: 17px; } .card { margin-top: 24px; } }
