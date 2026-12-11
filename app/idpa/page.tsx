@@ -38,7 +38,7 @@ export const revalidate = 3600;
 // get the short cut (about 9 screens): no flip board, no 03 (its figures sit
 // in 02), compact steps; see docs/design/idpa-email/findings.md.
 // Each section opens on its heading alone. The App Store link
-// carries ct=idpa; phones also get "Open in the app" (zeropoint://sport/idpa).
+// carries ct=idpa and the custom product page (ppid); phones also get "Open in the app" (zeropoint://sport/idpa).
 export default async function IdpaPage() {
   const faq = idpaFaq(await matchesLive());
   return (
@@ -59,9 +59,9 @@ export default async function IdpaPage() {
         <IdpaClosing />
       </main>
       <SiteFooter dark />
-      <StickyStoreBar watchId="idpa-stores" campaign={idpa.campaign} top />
+      <StickyStoreBar watchId="idpa-stores" campaign={idpa.campaign} ppid={idpa.appStorePpid} top />
       {/* 24 of 31 visitors from the idpa.com tile were on a computer: keep a QR in reach. */}
-      <DesktopQrDock watchId="idpa-stores" hideNearId="download"><QrInstall campaign={idpa.campaign} /></DesktopQrDock>
+      <DesktopQrDock watchId="idpa-stores" hideNearId="download"><QrInstall campaign={idpa.campaign} ppid={idpa.appStorePpid} /></DesktopQrDock>
       <FaqJsonLd items={faq} />
       <LandingJsonLd path="/idpa" name={idpa.title} crumb="IDPA" description={idpa.description} features={idpaHero.board.map((b) => b.label)} />
     </>

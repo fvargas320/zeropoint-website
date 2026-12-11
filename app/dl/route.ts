@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { stores } from "@/content/site";
+import { appStorePpids, stores } from "@/content/site";
 import { captureServer, tagStoreUrl } from "@/lib/analytics";
 
 // One link for every device: a phone goes straight to its own store with the
@@ -24,7 +24,10 @@ export async function GET(request: NextRequest) {
     store: store ?? "none", campaign: tags.campaign, placement, page: "dl",
     ...(tagged && { utm_source: tags.source, utm_medium: tags.medium, utm_campaign: tags.campaign }),
   });
-  if (store) return NextResponse.redirect(tagStoreUrl(store === "app_store" ? stores.appStore : stores.playStore, store, tags), 302);
+  // A page's custom product page (?ppid=, from its QR code), only if it is one of ours.
+  const ppid = query.get("ppid");
+  const appStore = ppid && (Object.values(appStorePpids) as string[]).includes(ppid) ? `${stores.appStore}?ppid=${ppid}` : stores.appStore;
+  if (store) return NextResponse.redirect(tagStoreUrl(store === "app_store" ? appStore : stores.playStore, store, tags), 302);
   const page = new URL("/get", request.url);
   if (tagged) for (const [key, value] of Object.entries(tags)) page.searchParams.set(`utm_${key}`, value);
   return NextResponse.redirect(page, 302);

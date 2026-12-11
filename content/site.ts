@@ -23,12 +23,21 @@ export const stores = {
   playStore: "https://play.google.com/store/apps/details?id=com.zeropoint.zeropoint",
 };
 
-/** The App Store link with a campaign token (`ct`), keeping any params it
-    already has. Used by landing pages an ad points at, e.g. /idpa. */
-export function appStoreLink(campaign?: string): string {
-  if (!campaign) return stores.appStore;
+/** App Store custom product pages (ppid) a page may send people to. /dl
+    only adds a ppid that is listed here. */
+export const appStorePpids = {
+  /** The approved custom product page used by /idpa (swap for an IDPA-only page later). */
+  idpa: "e801fc94-262b-4eb7-9161-92087af8ea5c",
+} as const;
+
+/** The App Store link with a campaign token (`ct`) and, for a landing page
+    with its own custom product page, its `ppid`; Apple reads both. Used by
+    landing pages an ad or email points at, e.g. /idpa. */
+export function appStoreLink(campaign?: string, ppid?: string): string {
+  if (!campaign && !ppid) return stores.appStore;
   const url = new URL(stores.appStore);
-  url.searchParams.set("ct", campaign);
+  if (ppid) url.searchParams.set("ppid", ppid);
+  if (campaign) url.searchParams.set("ct", campaign);
   return url.toString();
 }
 

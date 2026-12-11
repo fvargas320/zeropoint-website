@@ -26,11 +26,11 @@ export async function IdpaHero() {
             <h1 id="hero-title">{idpa.h1}</h1>
             <p className={`lede ${styles.lede}`}>{idpa.lede}</p>
             <div id="idpa-stores">
-              <StoreButtons placement="idpa-hero" campaign={idpa.campaign} className={styles.stores} ownStore />
+              <StoreButtons placement="idpa-hero" campaign={idpa.campaign} ppid={idpa.appStorePpid} className={styles.stores} ownStore />
             </div>
             <OpenInApp href={idpa.deepLink} />
             {/* Most visitors from the idpa.com tile are at a desk: the QR sits beside the store buttons. */}
-            <QrInstall campaign={idpa.campaign} />
+            <QrInstall campaign={idpa.campaign} ppid={idpa.appStorePpid} />
           </div>
           <div className={styles.art} aria-hidden="true">
             <TargetDisc className={styles.disc} />

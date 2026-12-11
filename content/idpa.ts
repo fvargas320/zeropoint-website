@@ -1,7 +1,7 @@
 import type { Step } from "@/components/sections/steps";
 import type { Faq } from "./faq";
 import type { ScreenName } from "./images";
-import { money, pricing } from "./site";
+import { appStorePpids, money, pricing } from "./site";
 
 // The /idpa landing page: the target of the idpa.com ad (IDPA journey step 1,
 // option C). Every claim was checked against the app code on 2026-11-03
@@ -15,6 +15,8 @@ import { money, pricing } from "./site";
 
 export const idpa = {
   campaign: "idpa",
+  /** Every App Store link on /idpa (buttons, sticky bar, QR via /dl) opens this custom product page. */
+  appStorePpid: appStorePpids.idpa,
   deepLink: "zeropoint://sport/idpa",
   /** Under 60 characters with the " — ZeroPoint" suffix; leads with the
       search people make ("IDPA app") and the match words they add to it. */
