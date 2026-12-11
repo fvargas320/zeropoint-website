@@ -1,28 +1,31 @@
 import type { AppCardContent } from "@/components/sections/app-card/app-card";
 
 // The app hand-off card for each calculator and guide: a real 1.5 screen
-// that does the same job automatically, and one short line. Only released
-// features (no shot timer). Guides also say which body section the card
-// follows (0 = after the first section).
+// that does the same job automatically, a headline (10 words at most) and
+// one short line. Only released features (no shot timer). Guides also say
+// which body section the card follows (0 = after the first section).
+
+const everyStage = { title: "Every stage, scored for you.", line: "Import your match and see where the points went." };
+const stageTimes = { title: "Every stage time, in one place.", line: "Import your Steel Challenge results from PractiScore." };
 
 export const toolCards: Record<string, AppCardContent> = {
-  "hit-factor-calculator": { screen: "uspsaMatch", line: "This is one stage. Import your match and ZeroPoint scores all of them, and shows where the points went." },
-  "idpa-score-calculator": { screen: "idpaMatch", line: "This is one stage. Import your match and ZeroPoint shows the time every stage cost you." },
-  "uspsa-classification-calculator": { screen: "uspsaClass", line: "Log your classifiers and ZeroPoint keeps your projected class up to date, with the runs that get you to the next one." },
-  "idpa-classifier-calculator": { screen: "idpaClass", line: "Log your 5x5 runs and ZeroPoint projects your class and the time you need for the next one." },
-  "steel-challenge-calculator": { screen: "uspsaImport", line: "Import your Steel Challenge results from PractiScore and keep every stage time, match after match." },
-  "power-factor-calculator": { screen: "inventory", line: "Keep your ammo and guns in ZeroPoint. Rounds come off your stock as you log, with an alert before you run low." },
+  "hit-factor-calculator": { screen: "uspsaMatch", ...everyStage },
+  "idpa-score-calculator": { screen: "idpaMatch", title: "Every stage, scored for you.", line: "Import your match and see the time each stage cost." },
+  "uspsa-classification-calculator": { screen: "uspsaClass", title: "Your class, kept up to date.", line: "Log classifiers and see the runs that get you to the next class." },
+  "idpa-classifier-calculator": { screen: "idpaClass", title: "Your IDPA class, kept up to date.", line: "Log your 5x5 runs and see the time you need next." },
+  "steel-challenge-calculator": { screen: "uspsaImport", ...stageTimes },
+  "power-factor-calculator": { screen: "inventory", title: "Never run out of ammo.", line: "Rounds come off your stock as you log, with a low-stock alert." },
 };
 
 export const guideCards: Record<string, AppCardContent & { after: number }> = {
-  "uspsa-target-dimensions": { screen: "uspsaMatch", line: "Import your match and ZeroPoint shows where every C, D and miss cost you, stage by stage.", after: 2 },
-  "idpa-target-dimensions": { screen: "idpaStage", line: "Import your match and ZeroPoint shows the points down and seconds each stage cost you.", after: 2 },
-  "practiscore-results": { screen: "uspsaImport", line: "Share your results from PractiScore to ZeroPoint in three taps and get the stage-by-stage breakdown.", after: 1 },
-  "idpa-vs-uspsa": { screen: "idpaMatch", line: "Shoot both? ZeroPoint imports USPSA and IDPA results and keeps each sport's class and history.", after: 1 },
-  "uspsa-divisions": { screen: "uspsaClass", line: "ZeroPoint projects your USPSA class in every division you shoot, from your classifier runs.", after: 0 },
-  "steel-challenge": { screen: "uspsaImport", line: "Import your Steel Challenge results from PractiScore and keep every stage time in one place.", after: 2 },
-  "idpa-divisions-and-classes": { screen: "idpaClass", line: "Log your 5x5 runs and ZeroPoint projects your IDPA class and the time you need for the next one.", after: 3 },
-  "how-often-to-clean-your-gun": { screen: "lowstock", line: "Log your range days and ZeroPoint counts the rounds per gun and reminds you when maintenance is due.", after: 0 },
-  "best-shooting-log-apps": { screen: "session", line: "A session in ZeroPoint: rounds, cost, firearm and target photos, logged in seconds, even with no signal.", after: 0 },
-  "match-results-apps": { screen: "uspsaMatch", line: "Import a match and ZeroPoint shows your biggest costs: time, penalties and hits, stage by stage.", after: 0 },
+  "uspsa-target-dimensions": { screen: "uspsaMatch", title: "See what every hit cost you.", line: "Import your match for a stage-by-stage breakdown.", after: 2 },
+  "idpa-target-dimensions": { screen: "idpaStage", title: "See what every point down cost.", line: "Import your match for a stage-by-stage breakdown.", after: 2 },
+  "practiscore-results": { screen: "uspsaImport", title: "Your results, in three taps.", line: "Share from PractiScore to ZeroPoint for the full breakdown.", after: 1 },
+  "idpa-vs-uspsa": { screen: "idpaMatch", title: "Shoot both? Keep both.", line: "USPSA and IDPA results, classes and history in one app.", after: 1 },
+  "uspsa-divisions": { screen: "uspsaClass", title: "Your class in every division.", line: "Projected from your classifier runs.", after: 0 },
+  "steel-challenge": { screen: "uspsaImport", ...stageTimes, after: 2 },
+  "idpa-divisions-and-classes": { screen: "idpaClass", title: "Your IDPA class, projected.", line: "Log your 5x5 runs and see the time you need next.", after: 3 },
+  "how-often-to-clean-your-gun": { screen: "lowstock", title: "Cleaning reminders by round count.", line: "Log range days and ZeroPoint counts the rounds per gun.", after: 0 },
+  "best-shooting-log-apps": { screen: "session", title: "Log a session in seconds.", line: "Rounds, cost, firearm and target photos, even with no signal.", after: 0 },
+  "match-results-apps": { screen: "uspsaMatch", ...everyStage, after: 0 },
 };
