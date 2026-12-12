@@ -2,7 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
-import { capture, page, utm, WEB_APP_HOST, withCampaign, withWebAppSource } from "@/lib/analytics";
+import { capture, storeTags, WEB_APP_HOST, withCampaign, withWebAppSource } from "@/lib/analytics";
 
 /**
  * Cookieless events to PostHog (lib/analytics.ts):
@@ -108,7 +108,7 @@ export function Analytics() {
       const store = link.dataset.store!;
       link.href = withCampaign(link.href, store);
       const placement = link.closest<HTMLElement>("[data-placement]")?.dataset.placement ?? "page";
-      capture("store_click", { store, placement, campaign: utm().utm_campaign || page() });
+      capture("store_click", { store, placement, campaign: storeTags(link.href, store).campaign });
     };
     document.addEventListener("click", onClick, { capture: true });
     return () => document.removeEventListener("click", onClick, { capture: true });

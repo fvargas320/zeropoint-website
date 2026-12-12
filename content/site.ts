@@ -21,23 +21,37 @@ export const stores = {
   appStoreId: "6757300865",
   appStore: "https://apps.apple.com/us/app/zeropoint-shooting-range-log/id6757300865",
   playStore: "https://play.google.com/store/apps/details?id=com.zeropoint.zeropoint",
+  /** Apple's provider token (`pt`), shown in App Store Connect › App Analytics ›
+      Campaigns. App Analytics only counts a campaign (`ct`) that comes with it. */
+  appleProviderToken: "128412466",
 };
 
 /** App Store custom product pages (ppid) a page may send people to. /dl
     only adds a ppid that is listed here. */
 export const appStorePpids = {
-  /** The approved custom product page used by /idpa (swap for an IDPA-only page later). */
-  idpa: "e801fc94-262b-4eb7-9161-92087af8ea5c",
+  /** The IDPA page (IDPA screens and promo text): /idpa, the IDPA guides and
+      calculators, and /dl for IDPA traffic. */
+  idpa: "00d52416-a23d-4705-8cc8-a1ba87cbedfb",
+  /** The Competition page: /uspsa and the USPSA, Steel Challenge and
+      both-sport guides, calculators and drills. */
+  competition: "e801fc94-262b-4eb7-9161-92087af8ea5c",
 } as const;
+export type ProductPage = keyof typeof appStorePpids;
 
-/** The App Store link with a campaign token (`ct`) and, for a landing page
-    with its own custom product page, its `ppid`; Apple reads both. Used by
-    landing pages an ad or email points at, e.g. /idpa. */
+/** The App Store link with a campaign and, for a page with its own custom
+    product page, its `ppid`. A campaign is the token (`ct`) plus the provider
+    token (`pt`) and `mt=8`, the form App Analytics counts. The click handler
+    (lib/analytics.ts withCampaign) keeps this campaign unless the visit came
+    with its own utm_campaign. */
 export function appStoreLink(campaign?: string, ppid?: string): string {
   if (!campaign && !ppid) return stores.appStore;
   const url = new URL(stores.appStore);
   if (ppid) url.searchParams.set("ppid", ppid);
-  if (campaign) url.searchParams.set("ct", campaign);
+  if (campaign) {
+    url.searchParams.set("pt", stores.appleProviderToken);
+    url.searchParams.set("ct", campaign.slice(0, 40));
+    url.searchParams.set("mt", "8");
+  }
   return url.toString();
 }
 

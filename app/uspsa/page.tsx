@@ -43,6 +43,7 @@ export default async function UspsaPage() {
           placement="uspsa-hero"
           storesId="uspsa-stores"
           campaign={uspsa.campaign}
+          ppid={uspsa.appStorePpid}
           afterStores={<OpenInApp href={uspsa.deepLink} />}
           art={<BenchArt back="target" front="casings" screens={["uspsaMatch", "uspsaLive", "uspsaCompete"]} />}
         />
@@ -56,10 +57,11 @@ export default async function UspsaPage() {
           lede={<>Free to start on iPhone and Android. <a href="/">See everything ZeroPoint does</a>.</>}
           prop="target"
           campaign={uspsa.campaign}
+          ppid={uspsa.appStorePpid}
         />
       </main>
       <SiteFooter />
-      <StickyStoreBar watchId="uspsa-stores" campaign={uspsa.campaign} />
+      <StickyStoreBar watchId="uspsa-stores" campaign={uspsa.campaign} ppid={uspsa.appStorePpid} />
       <FaqJsonLd items={faq} />
       <LandingJsonLd path="/uspsa" name={uspsa.title} crumb="USPSA" description={uspsa.description} features={uspsaCompare.zeropoint} />
     </>
