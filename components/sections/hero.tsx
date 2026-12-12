@@ -1,4 +1,3 @@
-import { Rating } from "@/components/ui/rating";
 import { StoreButtons } from "@/components/ui/store-buttons";
 import styles from "./hero.module.css";
 
@@ -34,7 +33,6 @@ export function Hero({ announcement, eyebrow, eyebrowInTitle = false, title, led
           <StoreButtons placement={placement} layout={stackedStores ? "stacked" : "row"} campaign={campaign} />
         </div>
         {afterStores}
-        <Rating />
       </div>
       <div className={styles.art}>{art}</div>
     </section>

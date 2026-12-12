@@ -1,8 +1,10 @@
 import { isValidElement, type ReactNode } from "react";
 import type { Faq } from "@/content/faq";
-import { rating, site, stores } from "@/content/site";
+import { site, stores } from "@/content/site";
 
-/** schema.org ZeroPoint as an organization, a site and an app with the real store rating. */
+/** schema.org ZeroPoint as an organization, a site and an app. No store
+    rating: the site shows none while the app has under ~50 ratings, and
+    Google wants review markup to come from reviews on our own site. */
 export function AppJsonLd() {
   const org = `${site.url}/#organization`;
   const data = {
@@ -29,7 +31,6 @@ export function AppJsonLd() {
         installUrl: stores.appStore,
         publisher: { "@id": org },
         offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-        aggregateRating: { "@type": "AggregateRating", ratingValue: rating.value, ratingCount: String(rating.count), bestRating: "5" },
       },
     ],
   };
@@ -37,8 +38,8 @@ export function AppJsonLd() {
 }
 
 /** schema.org data for a landing page: the app it is about (a top-level
-    MobileApplication, the SoftwareApplication type Google reads for app rich
-    results, with the real store rating), the page and its breadcrumb. */
+    MobileApplication, without a store rating; see AppJsonLd), the page and
+    its breadcrumb. */
 export function LandingJsonLd({ path, name, crumb, description, features }: { path: string; name: string; crumb: string; description: string; features?: string[] }) {
   const url = `${site.url}${path}`;
   const app = `${url}#app`;
@@ -57,7 +58,6 @@ export function LandingJsonLd({ path, name, crumb, description, features }: { pa
         downloadUrl: [stores.appStore, stores.playStore],
         ...(features?.length ? { featureList: features.join(", ") } : {}),
         offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-        aggregateRating: { "@type": "AggregateRating", ratingValue: rating.value, ratingCount: String(rating.count), bestRating: "5" },
         publisher: { "@type": "Organization", "@id": `${site.url}/#organization`, name: site.name, url: `${site.url}/` },
       },
       {
