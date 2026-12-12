@@ -9,13 +9,7 @@ export const webApp = {
   sample: `${site.appUrl ?? "https://app.zeropointlog.com"}/sample`,
   eyebrow: "On every screen",
   title: "Your whole log on the big screen.",
-  lede: "Log at the range on your phone, then pick it up on your computer. One account, always in sync, with room to dig into every match and metric.",
-  points: [
-    "Your whole match season on one board, with bulk results import",
-    "Cost per round, spend by caliber and group-size trends",
-    "Every session with its target photos and video",
-    "Export your sessions to a spreadsheet",
-  ],
+  lede: "Log at the range, then open the same log on your computer.",
   note: "Included with ZeroPoint Pro.",
   /** Under every download band's store buttons. */
   signIn: "Already on Pro? Open your log on the web",

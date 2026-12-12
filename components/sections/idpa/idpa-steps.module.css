@@ -18,7 +18,7 @@
   .n { font-size: clamp(110px, 11vw, 180px); }
 }
 
-.more { margin-top: 20px; color: var(--muted); font-size: var(--fs-small); }
+.more { margin-top: 12px; color: var(--muted); font-size: var(--fs-small); }
 .more a { color: var(--orange-text); font-weight: 700; text-underline-offset: 4px; }
 
 /* Phones: the film shows the steps, so they become three short rows (number,

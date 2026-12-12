@@ -6,7 +6,7 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { FaqList } from "@/components/sections/faq-list";
 import { ArticleJsonLd, FaqJsonLd } from "@/components/seo/app-json-ld";
 import { AppCard } from "@/components/sections/app-card/app-card";
-import { StoreButtons } from "@/components/ui/store-buttons";
+import { HandoffCard } from "@/components/sections/handoff-card/handoff-card";
 import { guideCards } from "@/content/app-cards";
 import { guideArt } from "@/content/guide-art";
 import { allGuides, guidePath, type Guide } from "@/content/guides";
@@ -74,10 +74,7 @@ export function GuidePage({ guide, children }: { guide: Guide; children: React.R
             )}
           </header>
           <div className={styles.body}>{withCard(children, guide.section === "drills" ? `drills/${guide.slug || "hub"}` : guide.slug, store)}</div>
-          <section className={styles.handoff} data-track-view="guide_handoff" aria-label="Get the app">
-            <p>{guide.handoff}</p>
-            <StoreButtons placement={`${drill ? "drill" : "guide"}_${guide.slug || "hub"}`} label="free" ownStore {...store} />
-          </section>
+          <HandoffCard content={guide.handoff} placement={`${drill ? "drill" : "guide"}_${guide.slug || "hub"}`} track="guide_handoff" {...store} />
           {related.length > 0 && (
             <nav className={styles.more} aria-label={drill ? "More drills" : "More guides"}>
               {related.map((g) => <a key={guidePath(g)} href={guidePath(g)}>{g.crumb}</a>)}

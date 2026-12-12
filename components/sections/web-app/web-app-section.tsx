@@ -15,9 +15,6 @@ export function WebAppSection() {
           <p className="eyebrow">{webApp.eyebrow}</p>
           <h2 id="web-app-title">{webApp.title}</h2>
           <p className="lede">{webApp.lede}</p>
-          <ul className={styles.points}>
-            {webApp.points.map((p) => <li key={p}>{p}</li>)}
-          </ul>
           <div className={styles.actions}>
             <a className={styles.primary} href={webApp.sample}>See a sample season <span aria-hidden="true">→</span></a>
             <a className={styles.secondary} href={`${webApp.url}/login`}>Log in on your computer</a>

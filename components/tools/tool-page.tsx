@@ -4,7 +4,7 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { FaqList } from "@/components/sections/faq-list";
 import { FaqJsonLd, ToolJsonLd } from "@/components/seo/app-json-ld";
 import { AppCard } from "@/components/sections/app-card/app-card";
-import { StoreButtons } from "@/components/ui/store-buttons";
+import { HandoffCard } from "@/components/sections/handoff-card/handoff-card";
 import { toolCards } from "@/content/app-cards";
 import { appStorePpids } from "@/content/site";
 import { tools, type Tool } from "@/content/tools";
@@ -73,10 +73,7 @@ export function ToolPage({ tool, children, table }: { tool: Tool; children: Reac
             </section>
           )}
           {table}
-          <section className={styles.handoff} data-track-view="tool_handoff" aria-label="Get the app">
-            <p>{tool.handoff}</p>
-            <StoreButtons placement={`tool_${tool.slug}`} label="free" ownStore {...store} />
-          </section>
+          <HandoffCard content={tool.handoff} placement={`tool_${tool.slug}`} track="tool_handoff" {...store} />
           <nav className={styles.more} aria-label="More tools">
             {others.map((t) => <a key={t.slug} href={`/tools/${t.slug}`}>{t.h1}</a>)}
             <a href={sportPage[tool.sport].href}>{sportPage[tool.sport].label}</a>

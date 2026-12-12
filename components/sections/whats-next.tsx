@@ -14,7 +14,6 @@ export function WhatsNext({ ask = true, swipe = false }: { ask?: boolean; swipe?
       <Reveal delay={swipe ? 0 : i * 70} className={styles.item}>
         <Icon name={item.icon} className={styles.icon} />
         <h3>{item.title}</h3>
-        <p>{item.body}</p>
       </Reveal>
     </li>
   ));

@@ -46,8 +46,6 @@
 .diagram svg { width: 100%; max-width: 420px; height: auto; justify-self: center; }
 .diagram figcaption { color: var(--muted); font-size: var(--fs-small); }
 
-.handoff { display: grid; gap: 16px; margin-top: clamp(40px, 6vw, 72px); padding: clamp(24px, 4vw, 40px); border-radius: var(--radius-lg); background: var(--surface); box-shadow: var(--shadow-card); }
-.handoff p { max-width: 52ch; font-size: var(--fs-lede); line-height: 1.45; }
 .more { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 24px; font-size: var(--fs-small); }
 .more a { color: var(--orange-text); font-weight: 700; }
 .disclaimer { margin-top: 20px; color: var(--muted); font-size: var(--fs-small); }
