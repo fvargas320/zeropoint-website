@@ -74,10 +74,7 @@ export function ToolPage({ tool, children, table }: { tool: Tool; children: Reac
           )}
           {table}
           <section className={styles.handoff} data-track-view="tool_handoff" aria-label="Get the app">
-            <p>
-              {tool.handoff}
-              {(tool.sport === "uspsa" || tool.sport === "idpa") && <> See <a href={sportPage[tool.sport].href}>{sportPage[tool.sport].label}</a>.</>}
-            </p>
+            <p>{tool.handoff}</p>
             <StoreButtons placement={`tool_${tool.slug}`} label="free" ownStore {...store} />
           </section>
           <nav className={styles.more} aria-label="More tools">

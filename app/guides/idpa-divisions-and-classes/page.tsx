@@ -54,7 +54,6 @@ export default function Page() {
           note="IDPA Match Administration Rules 2026, M-18. You have a separate class in each division."
         />
         <p>Three things move you up: a classifier, a promotion at a sanctioned match, or an equity promotion (your semi-auto divisions can be at most one class apart). At a sanctioned match, the class winner moves up after beating 10 shooters in their class or higher; second place needs 20, third 30, and so on. Your class does not go down.</p>
-        <p><a href="/idpa">ZeroPoint for IDPA</a> tracks your classifier runs by division and shows the 5x5 time you need for the next class.</p>
       </GuideSection>
 
       <GuideSection title="IDPA 5x5 classifier times">

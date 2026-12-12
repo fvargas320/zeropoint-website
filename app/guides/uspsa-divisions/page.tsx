@@ -63,7 +63,6 @@ export default function Page() {
 
       <GuideSection title="Major and minor">
         <p>Major scores 4 for a C and 2 for a D; minor scores 3 and 1. An A is 5 either way. If your ammo misses major at the chronograph but makes 125, the whole match is rescored as minor. Under 125, you can keep shooting but not for score.</p>
-        <p><a href="/uspsa">ZeroPoint for USPSA</a> keeps your results and projected class for each division you shoot.</p>
       </GuideSection>
     </GuidePage>
   );

@@ -35,7 +35,6 @@ export default function Page() {
           {apps.map((a) => <li key={a.name}><b>{a.name}:</b> {a.bestFor} <span>Last updated {a.updated}.</span></li>)}
         </ul>
         <p>Only shoot Steel Challenge? Steel Challenge Score Tracker covers SCSA match history and the times you need for the next class.</p>
-        <p>What ZeroPoint shows for each sport: <a href="/uspsa">USPSA</a> · <a href="/idpa">IDPA</a>.</p>
       </GuideSection>
 
       <GuideSection title="Results apps vs the scoring app">

@@ -65,7 +65,6 @@ export default function Page() {
 
       <GuideSection title="See where you lost points">
         <p>The results page shows what happened, not what cost you the most. Add up the points you dropped on C and D hits, misses and penalties stage by stage, or share your results from PractiScore to ZeroPoint and it does that for you.</p>
-        <p>ZeroPoint imports the match and shows the points per stage: <a href="/uspsa">USPSA</a> · <a href="/idpa">IDPA</a>.</p>
       </GuideSection>
     </GuidePage>
   );
