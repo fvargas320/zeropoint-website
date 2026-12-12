@@ -137,10 +137,12 @@ export function ToolJsonLd({ path, name, description }: { path: string; name: st
 }
 
 /** schema.org for a guide: the Article (with the rules edition it was
-    checked against) and its breadcrumb (ZeroPoint › Guides › the guide). */
+    checked against) and its breadcrumb (ZeroPoint › Guides › the guide, or
+    ZeroPoint › Drills › the drill for /drills/*, as the page shows it). */
 export function ArticleJsonLd({ path, headline, description, published, updated, image, about }: { path: string; headline: string; description: string; published: string; updated: string; image?: string; about?: string }) {
   const url = `${site.url}${path}`;
   const org = { "@type": "Organization", "@id": `${site.url}/#organization`, name: site.name, url: `${site.url}/`, logo: `${site.url}/icon.png` };
+  const section = path.startsWith("/drills/") ? { name: "Drills", path: "/drills" } : { name: "Guides", path: "/guides" };
   const data = {
     "@context": "https://schema.org",
     "@graph": [
@@ -163,7 +165,7 @@ export function ArticleJsonLd({ path, headline, description, published, updated,
         "@type": "BreadcrumbList",
         itemListElement: [
           { "@type": "ListItem", position: 1, name: site.name, item: `${site.url}/` },
-          { "@type": "ListItem", position: 2, name: "Guides", item: `${site.url}/guides` },
+          { "@type": "ListItem", position: 2, name: section.name, item: `${site.url}${section.path}` },
           { "@type": "ListItem", position: 3, name: headline, item: url },
         ],
       },

@@ -54,6 +54,7 @@ export default function Page() {
           note="Appendix B1 scoring table; penalties from rules 9.4 and 10.1.2. A hit touching a line scores the higher value."
         />
         <p>Points minus penalties, divided by time, is your hit factor. Try it with the <a href="/tools/hit-factor-calculator">hit factor calculator</a>.</p>
+        <p>To see what your C and D hits cost at a match, <a href="/uspsa">ZeroPoint for USPSA</a> shows the points you dropped on each stage.</p>
       </GuideSection>
 
       <GuideSection title="Other USPSA targets">

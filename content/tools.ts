@@ -194,7 +194,7 @@ export const steelChallenge: Tool = {
 
 export const powerFactorTool: Tool = {
   slug: "power-factor-calculator",
-  title: "USPSA and IDPA power factor calculator",
+  title: "USPSA power factor calculator: major and minor",
   description:
     "Power factor = bullet weight (gr) × velocity (fps) ÷ 1000. Check your load against USPSA major and minor and every IDPA division's floor. Free.",
   eyebrow: "USPSA and IDPA tool",

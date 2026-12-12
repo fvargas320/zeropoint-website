@@ -42,6 +42,7 @@ export default function Page() {
 
       <GuideSection title="Which should you shoot first?">
         <p>Shoot what&apos;s near you and fits your gun. If you carry, IDPA lets you compete with that gun and holster. If you want to shoot fast and plan your own way through a stage, start with USPSA. Both run local matches most weekends, and plenty of shooters do both.</p>
+        <p>If you shoot both, ZeroPoint keeps each sport&apos;s results and class in one app: <a href="/uspsa">USPSA</a> · <a href="/idpa">IDPA</a>.</p>
       </GuideSection>
     </GuidePage>
   );

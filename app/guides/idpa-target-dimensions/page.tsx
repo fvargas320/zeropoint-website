@@ -52,6 +52,7 @@ export default function Page() {
           note="IDPA Rulebook 2026.2, rules 4.12.1.1 and 4.11.2. Each point down adds 1 second."
         />
         <p>The head has no -3 zone. A shot the stage calls for in the head has to land above the neckline, and a body shot below it, or it counts as a miss.</p>
+        <p>To see what your points down cost at a match, <a href="/idpa">ZeroPoint for IDPA</a> shows them stage by stage, with penalties.</p>
       </GuideSection>
 
       <GuideSection title="IDPA steel targets">
