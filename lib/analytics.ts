@@ -81,6 +81,9 @@ export function capture(event: string, props: Record<string, unknown> = {}) {
     $pathname: location.pathname,
     $referrer: document.referrer || "$direct",
     $referring_domain: domain || "$direct",
+    // Our events skip the PostHog SDK, so PostHog only sees our endpoint's
+    // user agent; the browser's own lets its bot filter tell people from bots.
+    $raw_user_agent: navigator.userAgent,
     page: page(),
     platform: document.documentElement.dataset.platform,
     ...firstTouch(),
@@ -146,7 +149,8 @@ export function tagStoreUrl(href: string, store: string, tags: { source: string;
   return url.toString();
 }
 
-/** PostHog's capture call from the server (the /dl redirect), same key. */
+/** PostHog's capture call from the server (the /dl redirect), same key.
+    Pass the request's user agent as `$raw_user_agent` for bot filtering. */
 export async function captureServer(event: string, properties: Record<string, unknown>) {
   const body = JSON.stringify({ api_key: KEY, event, distinct_id: crypto.randomUUID(), properties: { $process_person_profile: false, ...properties } });
   await fetch(ENDPOINT, { method: "POST", body, signal: AbortSignal.timeout(800) }).catch(() => {});
