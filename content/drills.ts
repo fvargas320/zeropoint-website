@@ -27,6 +27,7 @@ export const drillsHub: Guide = {
   updated: D,
   download: { href: "/printables/dot-torture-target.pdf", label: "Free Dot Torture target" },
   handoff: "ZeroPoint has the 5x5, Bill Drill, El Presidente, Dot Torture and the Mozambique built in. Log a run and your personal best updates itself.",
+  productPage: "competition",
   faq: [
     { q: "What are the best pistol drills for beginners?", a: "Start with the 5x5 (5 shots, 5\" circle, 5 yards, 5 seconds) and Dot Torture (50 rounds on 2\" dots at 3 yards, no time limit). Both reward clean hits over speed." },
     { q: "What is a par time?", a: "The time limit, or goal, for a drill. A run counts as clean only if every hit is in the zone and it's at or under par." },
@@ -52,6 +53,7 @@ export const billDrill: Guide = {
   updated: D,
   tool: { href: "/guides/uspsa-target-dimensions", label: "USPSA target and A-zone size" },
   handoff: "ZeroPoint has the Bill Drill built in. Log each run's time and hits, and your personal best updates itself.",
+  productPage: "competition",
   faq: [
     { q: "What is a good Bill Drill time?", a: "About 2 seconds, all A hits, is the most-quoted goal and a mark of a fast shooter. 3 seconds clean is a reasonable goal for most people." },
     { q: "How far is the Bill Drill?", a: "7 yards, on one IPSC or USPSA target." },
@@ -78,6 +80,7 @@ export const mozambiqueDrill: Guide = {
   updated: D,
   tool: { href: "/guides/uspsa-target-dimensions", label: "USPSA target zone sizes" },
   handoff: "ZeroPoint has the Mozambique built in as Failure to Stop. Log your time and hits on each run, and your personal best updates itself.",
+  productPage: "competition",
   faq: [
     { q: "Is the Mozambique drill the same as the failure drill?", a: "Yes. Same drill, two names. \"Failure drill\" came from LAPD SWAT officers around 1980." },
     { q: "Why is it called the Mozambique drill?", a: "Mercenary Mike Rousseau used it in Mozambique's war of independence, at the airport in Lourenço Marques (now Maputo), and told Jeff Cooper about it. Cooper named it and taught it at his school." },
@@ -104,6 +107,7 @@ export const elPresidenteDrill: Guide = {
   updated: D,
   download: { href: "/printables/el-presidente-setup.pdf", label: "Download the setup sheet" },
   handoff: "ZeroPoint has El Presidente built in. Log each run's time and hits, and your personal best updates itself.",
+  productPage: "competition",
   faq: [
     { q: "What is the par time for El Presidente?", a: "10 seconds with all 12 hits in the A zone. Shooting Illustrated and Handguns give 12 seconds for revolvers." },
     { q: "How far apart are the El Presidente targets?", a: "1 yard apart at 10 yards in the common modern setup. Some accounts of Cooper's original say 1 meter and 10 meters." },
@@ -130,6 +134,7 @@ export const dotTortureDrill: Guide = {
   updated: D,
   download: { href: "/printables/dot-torture-target.pdf", label: "Download the target (PDF)" },
   handoff: "ZeroPoint has Dot Torture built in. Log your score out of 50 and the distance, and your personal best updates itself.",
+  productPage: "competition",
   faq: [
     { q: "How many rounds is Dot Torture?", a: "50: 5 on dot 1, 5 on dot 2, 8 on dots 3 and 4, 5 on dot 5, 16 on dots 6 and 7, 5 on dot 8, and 6 on dots 9 and 10." },
     { q: "What distance is Dot Torture shot at?", a: "It starts at 3 yards." },

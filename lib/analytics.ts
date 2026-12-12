@@ -2,12 +2,11 @@
 // no cookies, no recordings. The visit (one tab) keeps a random id and its
 // first touch in sessionStorage, which the browser drops when the tab closes.
 
+import { stores } from "@/content/site";
 import { channelFor, isOwnDomain, referringDomain, type Channel } from "./channel";
 
 const KEY = "phc_vQ69py6Bu5g4xZ2S7tszh8TpXt7ZrhfyyFVZHwYRt8pH";
 const ENDPOINT = "https://us.i.posthog.com/i/v0/e/";
-// App Store Connect › App Analytics › Campaigns shows the provider token.
-const APPLE_PROVIDER_TOKEN = "128412466";
 const UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"] as const;
 export const WEB_APP_HOST = "app.zeropointlog.com";
 
@@ -82,6 +81,9 @@ export function capture(event: string, props: Record<string, unknown> = {}) {
     $pathname: location.pathname,
     $referrer: document.referrer || "$direct",
     $referring_domain: domain || "$direct",
+    // Our events skip the PostHog SDK, so PostHog only sees our endpoint's
+    // user agent; the browser's own lets its bot filter tell people from bots.
+    $raw_user_agent: navigator.userAgent,
     page: page(),
     platform: document.documentElement.dataset.platform,
     ...firstTouch(),
@@ -97,13 +99,25 @@ export function capture(event: string, props: Record<string, unknown> = {}) {
   if (!sent) fetch(ENDPOINT, { method: "POST", body, keepalive: true }).catch(() => {});
 }
 
-/** The store URL with this visit's campaign attached. */
+/** The campaign a store URL already carries: the one its page set at build
+    time (StoreButtons), read from the App Store `ct` or the Play referrer. */
+export function storeTags(href: string, store: string): { source?: string; medium?: string; campaign?: string } {
+  const url = new URL(href);
+  if (store !== "google_play") return { campaign: url.searchParams.get("ct") || undefined };
+  const referrer = new URLSearchParams(url.searchParams.get("referrer") ?? "");
+  return { source: referrer.get("utm_source") || undefined, medium: referrer.get("utm_medium") || undefined, campaign: referrer.get("utm_campaign") || undefined };
+}
+
+/** The store URL with a campaign attached: the visit's own tags (an ad,
+    email or partner link) first, then the link's own (the page's campaign),
+    then the site and the page name. */
 export function withCampaign(href: string, store: string): string {
   const tags = utm();
+  const own = storeTags(href, store);
   return tagStoreUrl(href, store, {
-    source: tags.utm_source || "zeropointlog.com",
-    medium: tags.utm_medium || "website",
-    campaign: tags.utm_campaign || page(),
+    source: tags.utm_source || own.source || "zeropointlog.com",
+    medium: tags.utm_medium || own.medium || "website",
+    campaign: tags.utm_campaign || own.campaign || page(),
   });
 }
 
@@ -127,15 +141,16 @@ export function tagStoreUrl(href: string, store: string, tags: { source: string;
   if (store === "google_play") {
     const referrer = new URLSearchParams({ utm_source: tags.source, utm_medium: tags.medium, utm_campaign: tags.campaign });
     url.searchParams.set("referrer", referrer.toString());
-  } else if (APPLE_PROVIDER_TOKEN) {
-    url.searchParams.set("pt", APPLE_PROVIDER_TOKEN);
+  } else {
+    url.searchParams.set("pt", stores.appleProviderToken);
     url.searchParams.set("ct", tags.campaign.slice(0, 40));
     url.searchParams.set("mt", "8");
   }
   return url.toString();
 }
 
-/** PostHog's capture call from the server (the /dl redirect), same key. */
+/** PostHog's capture call from the server (the /dl redirect), same key.
+    Pass the request's user agent as `$raw_user_agent` for bot filtering. */
 export async function captureServer(event: string, properties: Record<string, unknown>) {
   const body = JSON.stringify({ api_key: KEY, event, distinct_id: crypto.randomUUID(), properties: { $process_person_profile: false, ...properties } });
   await fetch(ENDPOINT, { method: "POST", body, signal: AbortSignal.timeout(800) }).catch(() => {});

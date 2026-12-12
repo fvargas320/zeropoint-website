@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { Logo } from "@/components/layout/logo";
 import { appStoreLink, site, stores } from "@/content/site";
 import { AppleIcon, PlayIcon } from "@/components/ui/store-icons";
+import { tagStoreUrl } from "@/lib/analytics";
 import styles from "./sticky-store-bar.module.css";
 
 /**
@@ -24,13 +25,16 @@ export function StickyStoreBar({ watchId, campaign, ppid, top = false, login = f
     return () => io.disconnect();
   }, [watchId]);
 
+  // Same campaign on Google Play as on the App Store (see StoreButtons).
+  const play = campaign ? tagStoreUrl(stores.playStore, "google_play", { source: "zeropointlog.com", medium: "website", campaign }) : stores.playStore;
+
   if (top) {
     return (
       <div className={styles.top} data-show={show || undefined} data-placement="sticky">
         <Logo />
         {login && site.appUrl && <a className={styles.login} href={`${site.appUrl}/login`}>Log in</a>}
         <a className={`${styles.pill} ${styles.apple}`} href={appStoreLink(campaign, ppid)} data-store="app_store"><AppleIcon />App Store</a>
-        <a className={`${styles.pill} ${styles.play}`} href={stores.playStore} data-store="google_play"><PlayIcon />Google Play</a>
+        <a className={`${styles.pill} ${styles.play}`} href={play} data-store="google_play"><PlayIcon />Google Play</a>
       </div>
     );
   }
@@ -41,7 +45,7 @@ export function StickyStoreBar({ watchId, campaign, ppid, top = false, login = f
         <AppleIcon />
         <strong>Get it free on the App Store</strong>
       </a>
-      <a className={`${styles.store} ${styles.play}`} href={stores.playStore} data-store="google_play">
+      <a className={`${styles.store} ${styles.play}`} href={play} data-store="google_play">
         <PlayIcon />
         <strong>Get it free on Google Play</strong>
       </a>

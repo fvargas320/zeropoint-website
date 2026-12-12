@@ -21,7 +21,7 @@ export async function GET(request: NextRequest) {
   };
   const placement = tags.medium === "qr" ? "qr" : "link";
   await captureServer(placement === "qr" ? "qr_open" : "store_redirect", {
-    store: store ?? "none", campaign: tags.campaign, placement, page: "dl",
+    store: store ?? "none", campaign: tags.campaign, placement, page: "dl", $raw_user_agent: ua,
     ...(tagged && { utm_source: tags.source, utm_medium: tags.medium, utm_campaign: tags.campaign }),
   });
   // A page's custom product page (?ppid=, from its QR code), only if it is one of ours.

@@ -1,7 +1,9 @@
 import { rating } from "@/content/site";
 import styles from "./rating.module.css";
 
-/** The real store rating plus "Free to start"; `note={null}` leaves that off. */
+/** The real store rating plus "Free to start"; `note={null}` leaves that off.
+    Not rendered anywhere while the app has under ~50 ratings (no ratings
+    panels until then); kept for when it does. */
 export function Rating({ className, note = "Free to start" }: { className?: string; note?: string | null }) {
   return (
     <p className={[styles.proof, className].filter(Boolean).join(" ")}>

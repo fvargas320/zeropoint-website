@@ -1,7 +1,7 @@
 import type { Step } from "@/components/sections/steps";
 import type { Faq } from "./faq";
 import type { Feature } from "./features";
-import { money, pricing } from "./site";
+import { appStorePpids, money, pricing } from "./site";
 
 // The /uspsa landing page, a sibling of /idpa: a page a USPSA club or
 // uspsa.org could link to. Claims were checked against the app code on
@@ -14,6 +14,8 @@ import { money, pricing } from "./site";
 export const uspsa = {
   placement: "uspsa",
   campaign: "uspsa",
+  /** Its App Store links (buttons and sticky bar) open the Competition custom product page. */
+  appStorePpid: appStorePpids.competition,
   deepLink: "zeropoint://sport/uspsa",
   title: "USPSA match log and classification tracker",
   description:

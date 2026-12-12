@@ -43,7 +43,7 @@ Hub: https://www.zeropointlog.com/guides. Full facts: https://www.zeropointlog.c
 - [USPSA divisions explained](https://www.zeropointlog.com/guides/uspsa-divisions): Carry Optics, Limited Optics, Production, PCC and the rest.
 - [Steel Challenge explained](https://www.zeropointlog.com/guides/steel-challenge): stages, divisions, scoring, SCSA classification. Peak times chart PDF.
 - [IDPA divisions and classes](https://www.zeropointlog.com/guides/idpa-divisions-and-classes)
-- [How often to clean your gun](https://www.zeropointlog.com/guides/how-often-to-clean-your-gun)
+- [How often to clean your gun](https://www.zeropointlog.com/guides/how-often-to-clean-your-gun): makers say after every range day and after rain, dust or a drop; SIG P320 at least every 500 rounds. ZeroPoint's default reminders: handgun 300, rifle 500, shotgun 250, rimfire 750 rounds.
 - [Best shooting log apps, compared](https://www.zeropointlog.com/guides/best-shooting-log-apps)
 - [Apps for USPSA and IDPA match results](https://www.zeropointlog.com/guides/match-results-apps)
 

@@ -16,8 +16,10 @@ export type AppCardContent = {
 /** The app hand-off on calculators (under the result) and guides (mid-page):
     a real app screen, a short headline and line, the store button on phones
     and a QR code on a desktop. `placement` goes with every store_click;
-    `section` is the section_view it reports when it comes into view. */
-export function AppCard({ content, placement, section, campaign }: { content: AppCardContent; placement: string; section: string; campaign: string }) {
+    `section` is the section_view it reports when it comes into view.
+    `campaign`, `medium` and `ppid` (the page's custom product page) go on the
+    store links and the QR code, so installs can be traced to the page. */
+export function AppCard({ content, placement, section, campaign, medium, ppid }: { content: AppCardContent; placement: string; section: string; campaign: string; medium: string; ppid?: string }) {
   return (
     <aside className={styles.card} data-track-view={section} data-placement={placement} aria-label="ZeroPoint app">
       <Phone screen={content.screen} sizes="(min-width: 600px) 132px, 34vw" className={styles.phone} />
@@ -25,9 +27,9 @@ export function AppCard({ content, placement, section, campaign }: { content: Ap
         <p className={styles.eyebrow}>In the ZeroPoint app</p>
         <p className={styles.title}>{content.title}</p>
         <p className={styles.line}>{content.line}</p>
-        <QrInstall campaign={campaign} />
+        <QrInstall campaign={campaign} ppid={ppid} />
       </div>
-      <StoreButtons placement={placement} label="free" ownStore className={styles.stores} />
+      <StoreButtons placement={placement} label="free" ownStore className={styles.stores} campaign={campaign} medium={medium} ppid={ppid} />
     </aside>
   );
 }

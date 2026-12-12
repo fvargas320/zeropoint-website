@@ -3,6 +3,9 @@ import { cleaningGuide as guide } from "@/content/guides";
 
 export const metadata = guideMetadata(guide);
 
+// The round counts in "Track it by round count" are the app's defaults, from
+// lib/data/constants/maintenance_intervals.dart at the 1.5 release (96fc401d).
+
 export default function Page() {
   return (
     <GuidePage guide={guide}>
@@ -17,6 +20,7 @@ export default function Page() {
             ["Smith & Wesson (M&P M2.0)", "Before first use, after firing, and after sand, dust, humidity or water", "M&P M2.0 manual"],
             ["Ruger (American Pistol)", "At regular intervals, and after sand, dust, humidity or water", "Ruger American Pistol manual"],
             ["Springfield (Hellcat)", "Keep it clean; magazines every 3 to 4 months", "Hellcat manual"],
+            ["AR-15 (any maker)", "After every range day, and after rain, dust or a drop", "Your rifle's manual"],
           ]}
           note="Manuals read December 10, 2026. Your own gun's manual wins."
         />
@@ -37,7 +41,7 @@ export default function Page() {
       </GuideSection>
 
       <GuideSection title="Track it by round count">
-        <p>The easy way to know when a gun is due: count the rounds. Log each range day in ZeroPoint and it adds the rounds to that gun and alerts you when maintenance is due.</p>
+        <p>The easy way to know when a gun is due: count the rounds. Log each range day in ZeroPoint and it adds the rounds to that gun and alerts you when maintenance is due. Its defaults: handgun 300 rounds, rifle 500, shotgun 250, rimfire 750.</p>
       </GuideSection>
     </GuidePage>
   );

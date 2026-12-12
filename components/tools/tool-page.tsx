@@ -6,6 +6,7 @@ import { FaqJsonLd, ToolJsonLd } from "@/components/seo/app-json-ld";
 import { AppCard } from "@/components/sections/app-card/app-card";
 import { StoreButtons } from "@/components/ui/store-buttons";
 import { toolCards } from "@/content/app-cards";
+import { appStorePpids } from "@/content/site";
 import { tools, type Tool } from "@/content/tools";
 import styles from "./tools.module.css";
 
@@ -30,6 +31,9 @@ const sportPage: Record<Tool["sport"], { href: string; label: string }> = {
     worked example, an optional reference table, one hand-off to the app, then the FAQ. */
 export function ToolPage({ tool, children, table }: { tool: Tool; children: React.ReactNode; table?: React.ReactNode }) {
   const others = tools.filter((t) => t.slug !== tool.slug);
+  // Store links carry the tool as their campaign and open the IDPA custom
+  // product page on IDPA tools, the Competition one on the rest.
+  const store = { campaign: `tool-${tool.slug}`, medium: "tool", ppid: appStorePpids[tool.sport === "idpa" ? "idpa" : "competition"] };
   return (
     <>
       <SiteHeader />
@@ -48,7 +52,7 @@ export function ToolPage({ tool, children, table }: { tool: Tool; children: Reac
               {children}
               {toolCards[tool.slug] && (
                 <div className={styles.resultCard}>
-                  <AppCard content={toolCards[tool.slug]} placement="tool_result_card" section="tool_result_card" campaign={`tool_${tool.slug}`} />
+                  <AppCard content={toolCards[tool.slug]} placement="tool_result_card" section="tool_result_card" {...store} />
                 </div>
               )}
             </div>
@@ -71,7 +75,7 @@ export function ToolPage({ tool, children, table }: { tool: Tool; children: Reac
           {table}
           <section className={styles.handoff} data-track-view="tool_handoff" aria-label="Get the app">
             <p>{tool.handoff}</p>
-            <StoreButtons placement={`tool_${tool.slug}`} label="free" ownStore />
+            <StoreButtons placement={`tool_${tool.slug}`} label="free" ownStore {...store} />
           </section>
           <nav className={styles.more} aria-label="More tools">
             {others.map((t) => <a key={t.slug} href={`/tools/${t.slug}`}>{t.h1}</a>)}

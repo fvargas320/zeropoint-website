@@ -13,7 +13,6 @@ import { StickyStoreBar } from "@/components/sections/sticky-store-bar";
 import { TargetHero } from "@/components/sections/target-hero";
 import { WhatsNext } from "@/components/sections/whats-next";
 import { QrInstall } from "@/components/ui/qr-install";
-import { Rating } from "@/components/ui/rating";
 import { getFaq } from "@/content/faq";
 import { getMenus, getNav, getRail, type GetVariant } from "@/content/get";
 import { pricing, salePhase } from "@/content/site";
@@ -43,7 +42,7 @@ export function GetPage({ variant, live, founders }: { variant: GetVariant; live
           art={<TargetHero screens={[variant.screens[0], variant.screens[1]]} stats={variant.stats} />}
           storesId="get-stores"
           qr={<QrInstall campaign={variant.slug} />}
-          proof={<Rating note={null} />}
+          proof={null}
         />
         <div id="features" data-track-view="rail"><FeatureRun title={railTitle} items={getRail} wide={<ScreenRail title={railTitle} items={getRail} />} /></div>
         <div id="matches"><div className="not-phone"><MatchTeaser live={live} more={false} screens={idpa ? ["idpaMatch", "idpaCompete"] : ["uspsaMatch", "uspsaClass"]} /></div></div>

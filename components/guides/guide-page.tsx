@@ -10,6 +10,7 @@ import { StoreButtons } from "@/components/ui/store-buttons";
 import { guideCards } from "@/content/app-cards";
 import { guideArt } from "@/content/guide-art";
 import { allGuides, guidePath, type Guide } from "@/content/guides";
+import { appStorePpids } from "@/content/site";
 import styles from "./guides.module.css";
 
 export function guideMetadata(guide: Guide): Metadata {
@@ -31,6 +32,13 @@ export function GuidePage({ guide, children }: { guide: Guide; children: React.R
   const art = guideArt[guide.art ?? guide.slug];
   const path = guidePath(guide);
   const drill = guide.section === "drills";
+  // Store links carry the page as their campaign (App Store ct, Play referrer)
+  // and open the page's custom product page, if it has one.
+  const store = {
+    campaign: drill ? (guide.slug ? `drill-${guide.slug}` : "drills") : `guide-${guide.slug}`,
+    medium: drill ? "drill" : "guide",
+    ppid: guide.productPage && appStorePpids[guide.productPage],
+  };
   const related = (guide.related ?? []).map((s) => allGuides.find((g) => (g.art ?? g.slug) === s)).filter((g): g is Guide => Boolean(g));
   return (
     <>
@@ -65,10 +73,10 @@ export function GuidePage({ guide, children }: { guide: Guide; children: React.R
               </div>
             )}
           </header>
-          <div className={styles.body}>{withCard(children, guide.section === "drills" ? `drills/${guide.slug || "hub"}` : guide.slug)}</div>
+          <div className={styles.body}>{withCard(children, guide.section === "drills" ? `drills/${guide.slug || "hub"}` : guide.slug, store)}</div>
           <section className={styles.handoff} data-track-view="guide_handoff" aria-label="Get the app">
             <p>{guide.handoff}</p>
-            <StoreButtons placement={`${drill ? "drill" : "guide"}_${guide.slug || "hub"}`} label="free" ownStore />
+            <StoreButtons placement={`${drill ? "drill" : "guide"}_${guide.slug || "hub"}`} label="free" ownStore {...store} />
           </section>
           {related.length > 0 && (
             <nav className={styles.more} aria-label={drill ? "More drills" : "More guides"}>
@@ -88,12 +96,12 @@ export function GuidePage({ guide, children }: { guide: Guide; children: React.R
 }
 
 /** The guide's children with the app card placed after its section. */
-function withCard(children: React.ReactNode, slug: string) {
+function withCard(children: React.ReactNode, slug: string, store: { campaign: string; medium: string; ppid?: string }) {
   const card = guideCards[slug];
   if (!card) return children;
   const list = Children.toArray(children);
   const at = Math.min(card.after + 1, list.length);
-  list.splice(at, 0, <AppCard key="app-card" content={card} placement="guide_card" section="guide_card" campaign={`guide_${slug.replace("/", "_")}`} />);
+  list.splice(at, 0, <AppCard key="app-card" content={card} placement="guide_card" section="guide_card" {...store} />);
   return list;
 }
 

@@ -43,9 +43,10 @@ email, paid, qr or direct (`lib/channel.ts`).
 ## Elsewhere
 
 - **Search Console and Bing Webmaster Tools**: the searches people typed, impressions, clicks and position per page. PostHog can't see these.
-- **App Store Connect › App Analytics › Sources**: installs by the `ct` campaign the store buttons add (campaign = the page name).
-- **Google Play Console › Acquisition**: installs by the `utm_*` referrer.
+- **App Store Connect › App Analytics › Sources › Campaigns**: installs by the `ct` campaign the store buttons add, with the provider token `pt=128412466` and `mt=8` (App Analytics only counts a `ct` with its `pt`). Guides, calculators and drills set their own campaign (`guide-<slug>`, `tool-<slug>`, `drill-<slug>`, `drills`); landing pages use the page name (`idpa`, `uspsa`); anything else gets the page name when clicked. A visit that arrived with its own `utm_campaign` (an ad or email) keeps that campaign instead.
+- **Google Play Console › Acquisition**: installs by the `utm_*` referrer: source `zeropointlog.com`, medium `guide`, `tool`, `drill` or `website`, and the same campaign as the App Store.
+- **Custom product pages**: competition pages (`/uspsa`, USPSA, Steel Challenge and both-sport guides, every calculator but the IDPA ones, drills) open the Competition page; `/idpa` and the IDPA guides and calculators open the IDPA page (`appStorePpids` in `content/site.ts`).
 
 ## QR codes
 
-Desktop QR codes open `/dl?c=<campaign>`, which sends the phone to its store and logs `qr_open` (server). Campaigns: `home`, `tool_<slug>`, `guide_<slug>`, and `printable_<file>` for the codes printed on the PDFs.
+Desktop QR codes open `/dl?c=<campaign>`, which sends the phone to its store and logs `qr_open` (server). Campaigns: `home`, `tool-<slug>`, `guide-<slug>`, `drill-<slug>`, `drills`, and `printable_<file>` for the codes printed on the PDFs. Codes on pages with a custom product page also send its `ppid`.

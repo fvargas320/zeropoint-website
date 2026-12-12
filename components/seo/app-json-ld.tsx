@@ -1,8 +1,10 @@
 import { isValidElement, type ReactNode } from "react";
 import type { Faq } from "@/content/faq";
-import { rating, site, stores } from "@/content/site";
+import { site, stores } from "@/content/site";
 
-/** schema.org ZeroPoint as an organization, a site and an app with the real store rating. */
+/** schema.org ZeroPoint as an organization, a site and an app. No store
+    rating: the site shows none while the app has under ~50 ratings, and
+    Google wants review markup to come from reviews on our own site. */
 export function AppJsonLd() {
   const org = `${site.url}/#organization`;
   const data = {
@@ -29,7 +31,6 @@ export function AppJsonLd() {
         installUrl: stores.appStore,
         publisher: { "@id": org },
         offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-        aggregateRating: { "@type": "AggregateRating", ratingValue: rating.value, ratingCount: String(rating.count), bestRating: "5" },
       },
     ],
   };
@@ -37,8 +38,8 @@ export function AppJsonLd() {
 }
 
 /** schema.org data for a landing page: the app it is about (a top-level
-    MobileApplication, the SoftwareApplication type Google reads for app rich
-    results, with the real store rating), the page and its breadcrumb. */
+    MobileApplication, without a store rating; see AppJsonLd), the page and
+    its breadcrumb. */
 export function LandingJsonLd({ path, name, crumb, description, features }: { path: string; name: string; crumb: string; description: string; features?: string[] }) {
   const url = `${site.url}${path}`;
   const app = `${url}#app`;
@@ -57,7 +58,6 @@ export function LandingJsonLd({ path, name, crumb, description, features }: { pa
         downloadUrl: [stores.appStore, stores.playStore],
         ...(features?.length ? { featureList: features.join(", ") } : {}),
         offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-        aggregateRating: { "@type": "AggregateRating", ratingValue: rating.value, ratingCount: String(rating.count), bestRating: "5" },
         publisher: { "@type": "Organization", "@id": `${site.url}/#organization`, name: site.name, url: `${site.url}/` },
       },
       {
@@ -137,10 +137,12 @@ export function ToolJsonLd({ path, name, description }: { path: string; name: st
 }
 
 /** schema.org for a guide: the Article (with the rules edition it was
-    checked against) and its breadcrumb (ZeroPoint › Guides › the guide). */
+    checked against) and its breadcrumb (ZeroPoint › Guides › the guide, or
+    ZeroPoint › Drills › the drill for /drills/*, as the page shows it). */
 export function ArticleJsonLd({ path, headline, description, published, updated, image, about }: { path: string; headline: string; description: string; published: string; updated: string; image?: string; about?: string }) {
   const url = `${site.url}${path}`;
   const org = { "@type": "Organization", "@id": `${site.url}/#organization`, name: site.name, url: `${site.url}/`, logo: `${site.url}/icon.png` };
+  const section = path.startsWith("/drills/") ? { name: "Drills", path: "/drills" } : { name: "Guides", path: "/guides" };
   const data = {
     "@context": "https://schema.org",
     "@graph": [
@@ -163,7 +165,7 @@ export function ArticleJsonLd({ path, headline, description, published, updated,
         "@type": "BreadcrumbList",
         itemListElement: [
           { "@type": "ListItem", position: 1, name: site.name, item: `${site.url}/` },
-          { "@type": "ListItem", position: 2, name: "Guides", item: `${site.url}/guides` },
+          { "@type": "ListItem", position: 2, name: section.name, item: `${site.url}${section.path}` },
           { "@type": "ListItem", position: 3, name: headline, item: url },
         ],
       },
