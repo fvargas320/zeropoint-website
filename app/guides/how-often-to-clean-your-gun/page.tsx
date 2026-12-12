@@ -3,6 +3,13 @@ import { cleaningGuide as guide } from "@/content/guides";
 
 export const metadata = guideMetadata(guide);
 
+// Sources: docs/seo/facts/facts-practiscore-cleaning.md (maker manuals, read
+// 2026-12-10). The interval table is the app's own defaults, from
+// lib/data/constants/maintenance_intervals.dart at the 1.5 release (96fc401d).
+const GLOCK_MANUAL = "https://eu-assets.contentstack.com/v3/assets/bltf7171cc1cfc1a31f/blt20f0aed102bfffd5/69f4e966d8e9145f380aab42/51959_Instructions-for-use_Relaunch_Standard_Gen6_14102025-EN-low.pdf";
+const GLOCK_US = "https://us.glock.com/owners-resources/education/caring-for-your-pistol";
+const SIG_P320_MANUAL = "https://www.sigsauer.com/media/sigsauer/resources/OPERATORS_MANUAL_P320_8501909-01_REV15_WEB.pdf";
+
 export default function Page() {
   return (
     <GuidePage guide={guide}>
@@ -22,6 +29,24 @@ export default function Page() {
         />
       </GuideSection>
 
+      <GuideSection title="How often to clean a pistol">
+        <p>Clean a pistol after every range day, and the same day if it gets wet, dusty or dropped. Glock, SIG Sauer, CZ and Smith &amp; Wesson all say so in their manuals.</p>
+        <p>If you shoot a lot in one day, the only maker round count we found is SIG&apos;s for the P320: clean it every day it&apos;s fired, or at least every 500 rounds (<a href={SIG_P320_MANUAL}>P320 manual</a>).</p>
+        <p>A carry pistol needs cleaning even when you don&apos;t shoot it, because sweat and lint get in. ZeroPoint reminds you every 30 days for a carry gun.</p>
+      </GuideSection>
+
+      <GuideSection title="How often to clean a Glock">
+        <p>Glock says to clean the pistol before you first fire it, after each time it&apos;s fired, and after rain, snow, sweat, salt water, dirt, dust or lint, or a drop (<a href={GLOCK_MANUAL}>Glock manual</a>).</p>
+        <p>A Glock you don&apos;t shoot needs a clean at least once a year by the printed manual, or at least once a month by <a href={GLOCK_US}>Glock&apos;s US website</a>.</p>
+        <p>Glock gives no round count, for cleaning or for the recoil spring. Its manual suggests a Glock armorer inspect a duty or heavy-use pistol about once a year.</p>
+      </GuideSection>
+
+      <GuideSection title="How often to clean an AR-15">
+        <p>Clean an AR-15 after a range day, and after rain, dust or a drop. Dozens of companies build AR-15s, so there is no single maker rule: check your rifle&apos;s own manual.</p>
+        <p>Most AR-15s are direct impingement: gas from the barrel is piped back into the bolt carrier. Carbon builds up on the bolt, the carrier and inside the upper receiver, so those are the parts to clean and lube each time.</p>
+        <p>ZeroPoint&apos;s default reminder for a rifle is every 500 rounds. With a suppressor it&apos;s every 250, because a suppressor blows more carbon back into the action.</p>
+      </GuideSection>
+
       <GuideSection title="A simple schedule">
         <ul>
           <li><b>After every range day:</b> field strip, clean and lube. That&apos;s what most makers ask for.</li>
@@ -36,8 +61,20 @@ export default function Page() {
         <p>None of the manuals we checked gives a general round count. NRA publications say a good spring should last at least 3,000 to 5,000 cycles, and that the better sign is how the gun runs: brass landing in a new place, or failures to feed or go into battery.</p>
       </GuideSection>
 
-      <GuideSection title="Track it by round count">
-        <p>The easy way to know when a gun is due: count the rounds. Log each range day in ZeroPoint and it adds the rounds to that gun and alerts you when maintenance is due.</p>
+      <GuideSection title="Cleaning intervals by round count">
+        <p>The easy way to know when a gun is due: count the rounds. Log each range day in ZeroPoint and it adds the rounds to that gun and alerts you when maintenance is due. These are its default intervals.</p>
+        <GuideTable
+          caption="ZeroPoint's default cleaning reminders"
+          head={["Firearm", "Reminder"]}
+          rows={[
+            ["Handgun", "Every 300 rounds"],
+            ["Rifle", "Every 500 rounds"],
+            ["Shotgun", "Every 250 rounds"],
+            ["Rimfire (.22 LR, .22 WMR, .17 HMR)", "Every 750 rounds, rifle or handgun"],
+            ["Other", "Every 500 rounds"],
+          ]}
+          note="Carry guns: three quarters of the interval (225 rounds for a handgun) plus a reminder every 30 days. Suppressed: half the interval. Hunting: an extra reminder every 6 months. You can set your own interval for any gun."
+        />
       </GuideSection>
     </GuidePage>
   );

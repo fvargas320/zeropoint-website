@@ -255,7 +255,7 @@ export const cleaningGuide: Guide = {
   about: "Firearm cleaning interval",
   card: "What the gun makers' own manuals say, and the one round count they give.",
   published: "2026-12-10",
-  updated: "2026-12-10",
+  updated: "2026-12-12",
   handoff: "ZeroPoint counts the rounds you log per gun and reminds you when it's time for maintenance.",
   faq: [
     { q: "Do I need to clean my gun after every range trip?", a: "That's what most makers say: Glock “after each time it is fired”, CZ each time you use it, SIG every day it's fired." },
