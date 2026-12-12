@@ -34,7 +34,7 @@ export function ProBreakdown({ matchScreen, lifetime, phase, placement, swipe = 
           <div className={styles.tileCopy}>
             <p className={styles.label}>{b.label}</p>
             <h3>{b.title}</h3>
-            <ul>{b.points.map((p) => <li key={p}>{p}</li>)}</ul>
+            <p className={styles.line}>{b.line}</p>
           </div>
           <Phone screen={b.screen} sizes="(min-width: 800px) 240px, 46vw" decorative className={styles.phone} />
         </Reveal>
@@ -43,7 +43,7 @@ export function ProBreakdown({ matchScreen, lifetime, phase, placement, swipe = 
         <div className={styles.tileCopy}>
           <p className={styles.label}>{sync.label}</p>
           <h3>{sync.title}</h3>
-          <ul>{sync.points.map((p) => <li key={p}>{p}</li>)}</ul>
+          <p className={styles.line}>{sync.line}</p>
         </div>
         <div className={styles.devices}>
           <Laptop src={webSample} sizes="(min-width: 800px) 44vw, 80vw" className={styles.laptop} />

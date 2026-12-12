@@ -1,22 +1,22 @@
 
 // The Pro breakdown, in the words of pro_benefits.dart, where each line is
 // pinned to the feature behind it. Only what free users don't get.
-type BigBenefit = { label: string; title: string; points: string[] };
+type BigBenefit = { label: string; title: string; line: string };
 export const proBenefits: { matches: BigBenefit; analytics: BigBenefit; sync: BigBenefit; more: { label: string; title: string; body: string }[] } = {
   matches: {
     label: "Matches",
     title: "Match analysis",
-    points: ["What if: replay a stage, see your new place", "Your place in the field and your rival record", "Each stage: what it cost, splits, a clip of the run"],
+    line: "What if, your place, what each stage cost.",
   },
   analytics: {
     label: "Stats",
     title: "Spending and training stats",
-    points: ["Cost per round, range fees, ammo spend", "Low-ammo alerts before you run out", "Drill, position and distance breakdowns"],
+    line: "Cost per round, ammo spend, low-ammo alerts.",
   },
   sync: {
     label: "Sync",
     title: "Your log on phone and computer",
-    points: ["The same log in the app and on the web", "Auto backup of sessions and photos", "Unlimited target photos and 25 GB of video"],
+    line: "On the web too, with auto backup.",
   },
   more: [
     { label: "Armory", title: "Unlimited armory", body: "Every gun, past the 3-firearm cap, with usage and service stats." },

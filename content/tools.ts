@@ -1,3 +1,4 @@
+import type { Handoff } from "@/components/sections/handoff-card/handoff-card";
 import type { Faq } from "./faq";
 
 // The free calculators: search pages for what IDPA and USPSA shooters look
@@ -20,7 +21,8 @@ export type Tool = {
   explain: { q: string; a: string }[];
   faq: Faq[];
   /** The one line that hands off to the app. */
-  handoff: string;
+  /** The "get the app" card that closes the page. */
+  handoff: Handoff;
   /** One worked example in plain sentences, so a reader (or an AI answer)
       can follow the sum without running the calculator. */
   example?: { title: string; steps: string[]; result: string };
@@ -59,7 +61,7 @@ export const hitFactor: Tool = {
     ],
     result: "Minor 7.0000, major 7.4000. One penalty takes a full point off the hit factor at this time.",
   },
-  handoff: "ZeroPoint does this for every stage of your match: share your results from PractiScore and see where you lost points.",
+  handoff: { title: "See how you ", accent: "stack up.", line: "Your row on top of the full results.", screen: "uspsaResults" },
   updated: "2026-12-11",
 };
 
@@ -93,7 +95,7 @@ export const idpaScore: Tool = {
     ],
     result: "26.42 seconds. Here the hits and penalty cost 8 seconds, more than a third of the raw time.",
   },
-  handoff: "ZeroPoint does this for every stage of your match: import your PractiScore results and see where every second went.",
+  handoff: { title: "You vs ", accent: "the winner.", line: "Every stage compared, free in the app.", screen: "idpaCompare" },
   updated: "2026-12-11",
 };
 
@@ -128,7 +130,7 @@ export const idpaClassifier: Tool = {
     ],
     result: "Sharpshooter. Expert is 2.67 seconds away: about three points down cleaned up.",
   },
-  handoff: "Log your classifier runs in ZeroPoint and it tracks your projected class as you practise.",
+  handoff: { title: "Know the time for ", accent: "next class.", line: "Your 5x5 target, on the Compete tab.", screen: "idpaCompete" },
   updated: "2026-12-11",
 };
 
@@ -163,7 +165,7 @@ export const uspsaClassification: Tool = {
     ],
     result: "73.78% is B class (60% to under 75%). A is 75%, so 1.22 points away.",
   },
-  handoff: "Log your classifier runs in ZeroPoint and it tracks your projected class in every division as you shoot.",
+  handoff: { title: "Run a classifier, ", accent: "see your class.", line: "Start one from the Compete tab.", screen: "uspsaCompete" },
   updated: "2026-12-11",
 };
 
@@ -188,7 +190,7 @@ export const steelChallenge: Tool = {
     { q: "Which peak times are these?", a: "The peak stage times published on scsa.org, read on December 10, 2026. SCSA reviews them each year." },
     { q: "Is this an official SCSA tool?", a: "No. It's a free calculator from ZeroPoint, a match log for Steel Challenge, USPSA and IDPA shooters. Only SCSA sets your class." },
   ],
-  handoff: "Import your Steel Challenge results into ZeroPoint and keep every stage time in one place.",
+  handoff: { title: "All your shooting, ", accent: "one app.", line: "Matches, range days, ammo and gear.", screen: "home" },
   updated: "2026-12-10",
 };
 
@@ -214,7 +216,7 @@ export const powerFactorTool: Tool = {
     { q: "Can 9mm make major?", a: "In USPSA, only in Open (bullet at least 112 grains) and Revolver. Limited, Limited-10 and Single-Stack need .40, 10mm or .357 SIG for major." },
     { q: "Is this an official tool?", a: "No. It's a free calculator from ZeroPoint, a match log for USPSA and IDPA shooters, using USPSA rules 2026-09 and the IDPA rulebook 2026.2." },
   ],
-  handoff: "Log your loads in ZeroPoint's ammo inventory and see what each range day and match costs you.",
+  handoff: { title: "Know every gun's ", accent: "round count.", line: "Updated each time you log a session.", screen: "session" },
   updated: "2026-12-10",
 };
 

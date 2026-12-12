@@ -1,9 +1,6 @@
 .section { padding: var(--section-y) 0; overflow: hidden; }
 .grid { display: grid; gap: clamp(40px, 5vw, 80px); align-items: center; }
 .copy { max-width: 620px; }
-.points { display: grid; gap: 12px; margin: 26px 0 0; padding: 0; list-style: none; font-size: var(--fs-body); }
-.points li { display: flex; align-items: baseline; gap: 10px; }
-.points li::before { content: ""; flex: 0 0 8px; height: 8px; border-radius: 50%; background: var(--orange); translate: 0 -2px; }
 
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin-top: clamp(28px, 2.6vw, 40px); }
 .primary {

@@ -21,7 +21,6 @@
   box-shadow: inset 0 0 0 1px #ffffff1a;
 }
 .item h3 { margin-top: 14px; font-size: var(--fs-h3); }
-.item p { margin-top: 8px; color: var(--on-dark-2); font-size: var(--fs-body); line-height: 1.45; }
 .icon { display: block; width: 28px; height: 28px; color: var(--orange-on-dark); }
 .ask { position: relative; margin-top: 22px; font-weight: 700; }
 .ask a { color: var(--orange-on-dark); }
@@ -63,5 +62,5 @@
     clip-path: polygon(0 0, 100% 0, 98.5% 14%, 100% 28%, 98% 43%, 100% 58%, 98.5% 72%, 100% 86%, 98.5% 100%, 0 100%, 1.5% 86%, 0 72%, 2% 57%, 0 43%, 1.5% 28%, 0 14%);
   }
   .run .item h3 { margin: 0; font-family: var(--font-marker), var(--font-jakarta), sans-serif; font-size: 19px; font-weight: 400; letter-spacing: 0.01em; line-height: 1.2; white-space: nowrap; }
-  .run .item p, .run .icon { display: none; }
+  .run .icon { display: none; }
 }

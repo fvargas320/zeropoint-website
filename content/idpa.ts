@@ -87,37 +87,6 @@ export const idpaMetrics = {
   total: { value: final(you).toFixed(2), unit: "s", label: "Your match time" },
 };
 
-/** 03: three features, each a number, a phone and a claim. */
-export const idpaChapters: {
-  title: string;
-  items: { tag: string; stat: string; unit: string; title: string; screen: ScreenName; notes: { title: string; body: string }[] }[];
-} = {
-  title: "Your IDPA score, place and gap.",
-  items: [
-    {
-      tag: "Your time", stat: "106.91", unit: "s", title: "Your score is your time.", screen: "idpaMatch",
-      notes: [
-        { title: "Stage by stage", body: "Time + 1 s per point down + penalties." },
-        { title: "Costliest stage", body: "The stage that cost most, on top." },
-      ],
-    },
-    {
-      tag: "Your place", stat: "13th", unit: "of 30", title: "Your place in your division.", screen: "idpaFullResults",
-      notes: [
-        { title: "Full results", body: "Your row on top of the PractiScore results." },
-        { title: "Division or overall", body: "Switch with one tap." },
-      ],
-    },
-    {
-      tag: "Head to head", stat: "23.2", unit: "s", title: "The gap to the winner.", screen: "idpaCompare",
-      notes: [
-        { title: "Anyone in the results", body: "Every stage: who was faster, by how much." },
-        { title: "What if (Pro)", body: "Replay a stage and see your new place." },
-      ],
-    },
-  ],
-};
-
 /** 04: from posted results to the match page. */
 export const idpaStepsHead = { title: "Import IDPA results in three steps." };
 export const idpaSteps: Step[] = [
@@ -125,26 +94,6 @@ export const idpaSteps: Step[] = [
   { title: "Share to ZeroPoint", body: "Tap Share, then ZeroPoint." },
   { title: "See where the time went", body: "Time, points down and penalties per stage." },
 ];
-
-/** How a stage score adds up. The sum is the app's own example
-    (term_examples.dart, idpaFinal): 14.21 + 4 + 3 = 21.21. */
-export const idpaScoring = {
-  title: "How IDPA scoring works.",
-  lede: "Lowest time wins. Time + 1 s per point down + penalties.",
-  sum: [
-    { value: "14.21 s", label: "on the timer" },
-    { value: "4 s", label: "4 points down" },
-    { value: "3 s", label: "1 procedural" },
-  ],
-  total: { value: "21.21 s", label: "stage score" },
-  costs: [
-    { name: "Point down", cost: "1 s", note: "-1 zone: 1. -3 zone: 3. Miss: 5." },
-    { name: "Procedural error (PE)", cost: "3 s", note: "Broke a stage procedure or cover." },
-    { name: "Hit on a non-threat (HNT)", cost: "5 s", note: "Hit a target you shouldn’t shoot." },
-    { name: "Flagrant penalty (FP)", cost: "10 s", note: "An infraction that gained over 3 s." },
-    { name: "Failure to do right (FTDR)", cost: "20 s", note: "Gross unsportsmanlike conduct." },
-  ],
-};
 
 /** 5x5 classifier times by division: the time, with points down added, at or
     under which you make each class. From the app's rules data (in effect

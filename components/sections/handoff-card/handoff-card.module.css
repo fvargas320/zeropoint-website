@@ -1,0 +1,24 @@
+/* White card, Ink button, a real app screen cropped at the bottom edge.
+   Phones: copy, full-width button, then the phone's top half. Wider: copy
+   beside the phone. The orange is the large-text tone (3:1 on white). */
+.card {
+  position: relative; overflow: hidden; display: grid;
+  margin-top: clamp(40px, 6vw, 72px); padding: 28px 24px 0;
+  border-radius: var(--radius-lg); background: var(--surface); box-shadow: var(--shadow-card);
+}
+.copy { min-width: 0; }
+.title { font-size: clamp(28px, 1.1vw + 22px, 40px); font-weight: 800; line-height: 1.08; letter-spacing: -0.03em; text-wrap: balance; overflow-wrap: anywhere; }
+.title span { color: var(--orange-large); }
+.line { margin-top: 10px; color: var(--ink-2); font-size: var(--fs-body); line-height: 1.4; }
+.stores { --stores-gap: 20px; }
+.stores > a { flex: 1 1 100%; }
+.peek { display: flex; justify-content: center; height: 190px; margin-top: 24px; overflow: hidden; }
+.peek > div { flex: none; width: 230px; }
+
+@media (min-width: 700px) {
+  .card { grid-template-columns: minmax(0, 1fr) 250px; align-items: end; gap: 32px; padding: 40px 40px 0; }
+  .copy { align-self: center; padding-bottom: 40px; }
+  .stores > a { flex: 0 0 auto; }
+  .peek { height: 250px; margin-top: 0; }
+  .peek > div { width: 250px; }
+}

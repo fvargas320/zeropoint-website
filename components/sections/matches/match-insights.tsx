@@ -6,7 +6,6 @@ import { Icon } from "@/components/ui/icon";
 import { TornEdge } from "@/components/ui/torn-edge";
 import { exampleStats, matchesCopy } from "@/content/matches";
 import { ImportFlow } from "./flow/import-flow";
-import { InsightList } from "./insight-list";
 import { StageBreakdown } from "./stage-breakdown";
 import styles from "./match-insights.module.css";
 
@@ -31,9 +30,6 @@ export function MatchInsights({ live }: { live: boolean }) {
               </li>
             ))}
           </ul>
-          <p className={styles.tools}>
-            <Link href="/tools">Free calculators →</Link> hit factor, power factor, USPSA, IDPA and Steel Challenge classification. <Link href="/guides">Guides →</Link>
-          </p>
         </div>
         <Reveal className={styles.visual} delay={120}>
           <StageBreakdown />
@@ -49,7 +45,6 @@ export function MatchInsights({ live }: { live: boolean }) {
       </div>
       <div className="wrap">
         <div className="not-phone"><ImportFlow /></div>
-        <InsightList />
       </div>
       <TornEdge edge="bottom" color="var(--night)" seed={8} />
     </section>

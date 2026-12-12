@@ -1,3 +1,4 @@
+import type { Handoff } from "@/components/sections/handoff-card/handoff-card";
 import { drills, drillsHub } from "./drills";
 import type { Faq } from "./faq";
 import type { ProductPage } from "./site";
@@ -33,7 +34,8 @@ export type Guide = {
   updated: string;
   tool?: { href: string; label: string };
   download?: { href: string; label: string };
-  handoff: string;
+  /** The "get the app" card that closes the page. */
+  handoff: Handoff;
   /** The App Store custom product page its store links open (content/site.ts
       appStorePpids); none for the default page. */
   productPage?: ProductPage;
@@ -66,7 +68,7 @@ export const idpaTargetGuide: Guide = {
   updated: "2026-12-10",
   tool: { href: "/tools/idpa-score-calculator", label: "IDPA score calculator" },
   download: { href: "/printables/idpa-target-dimensions.pdf", label: "Download the to-scale PDF" },
-  handoff: "ZeroPoint imports your IDPA results and shows points down and penalties for every stage, so you see where your seconds went.",
+  handoff: { title: "See where every ", accent: "second went.", line: "Import your IDPA match. Free to start.", screen: "idpaMatch" },
   productPage: "idpa",
   faq: [
     { q: "How big is an IDPA target?", a: "18 1/8 inches wide by 30 3/4 inches tall overall. The perforated scoring area is 17 3/8\" × 30\"." },
@@ -93,7 +95,7 @@ export const steelChallengeGuide: Guide = {
   updated: "2026-12-10",
   tool: { href: "/tools/steel-challenge-calculator", label: "Steel Challenge classification calculator" },
   download: { href: "/printables/steel-challenge-classification-chart.pdf", label: "Download the classification chart" },
-  handoff: "Import your Steel Challenge results into ZeroPoint and keep every stage time, match after match.",
+  handoff: { title: "All your shooting, ", accent: "one app.", line: "Matches, range days, ammo and gear.", screen: "home" },
   productPage: "competition",
   faq: [
     { q: "How many stages are in Steel Challenge?", a: "Eight official stages, SC-101 to SC-108. A Level III match runs all eight; Level I and II matches can run fewer." },
@@ -120,7 +122,7 @@ export const idpaDivisionsGuide: Guide = {
   published: "2026-12-10",
   updated: "2026-12-10",
   tool: { href: "/tools/idpa-classifier-calculator", label: "IDPA classifier calculator" },
-  handoff: "ZeroPoint tracks your IDPA matches and classifier runs by division, with your projected class as you practise.",
+  handoff: { title: "Know the time for ", accent: "next class.", line: "Your 5x5 target, on the Compete tab.", screen: "idpaCompete" },
   productPage: "idpa",
   faq: [
     { q: "How many divisions are in IDPA?", a: "Eight: Stock Service Pistol, Enhanced Service Pistol, Custom Defensive Pistol, Compact Carry Pistol, Carry Optics, Revolver, Back-Up Gun and Pistol Caliber Carbine." },
@@ -150,7 +152,7 @@ export const uspsaTargetGuide: Guide = {
   updated: "2026-12-10",
   tool: { href: "/tools/hit-factor-calculator", label: "Hit factor calculator" },
   download: { href: "/printables/uspsa-target-dimensions.pdf", label: "Download the to-scale PDF" },
-  handoff: "ZeroPoint imports your USPSA results and shows the points you dropped on every stage: C and D hits, misses and penalties.",
+  handoff: { title: "Every match, ", accent: "broken down.", line: "Import from PractiScore. Free to start.", screen: "uspsaResults" },
   productPage: "competition",
   faq: [
     { q: "How big is a USPSA target?", a: "45 × 75 cm, or 17.72\" × 29.53\". The rulebook prints both; inches govern." },
@@ -177,7 +179,7 @@ export const practiscoreGuide: Guide = {
   published: "2026-12-10",
   updated: "2026-12-10",
   tool: { href: "/tools/hit-factor-calculator", label: "Hit factor calculator" },
-  handoff: "Share your results from PractiScore to ZeroPoint and see, stage by stage, where your points or seconds went.",
+  handoff: { title: "You vs ", accent: "the winner.", line: "Every stage compared, free in the app.", screen: "idpaCompare" },
   productPage: "competition",
   faq: [
     { q: "How do I find my match on PractiScore?", a: "Open the Scores (results) page on practiscore.com and search for the club or match name. Recent matches show first." },
@@ -204,7 +206,7 @@ export const idpaVsUspsaGuide: Guide = {
   published: "2026-12-10",
   updated: "2026-12-10",
   tool: { href: "/tools/hit-factor-calculator", label: "Hit factor calculator" },
-  handoff: "Shoot both? ZeroPoint imports USPSA and IDPA results and keeps each sport's stats, class and history in one app.",
+  handoff: { title: "Shoot both? ", accent: "One app.", line: "Each sport's results and class, in one place.", screen: "uspsaCompete" },
   productPage: "competition",
   faq: [
     { q: "Which is better for a beginner, IDPA or USPSA?", a: "Both welcome new shooters. IDPA fits if you want to shoot your carry gun and gear. USPSA fits if you want speed and freestyle stages. Many people shoot both." },
@@ -230,7 +232,7 @@ export const uspsaDivisionsGuide: Guide = {
   published: "2026-12-10",
   updated: "2026-12-10",
   tool: { href: "/tools/power-factor-calculator", label: "Power factor calculator" },
-  handoff: "ZeroPoint keeps your USPSA results and projected class for every division you shoot.",
+  handoff: { title: "Find yourself in ", accent: "any field.", line: "Your row pinned on top of the results.", screen: "uspsaResults" },
   productPage: "competition",
   faq: [
     { q: "How many divisions are in USPSA?", a: "Nine: Open, Limited, Limited-10, Production, Single-Stack, Revolver, Carry Optics, Pistol Caliber Carbine and Limited Optics." },
@@ -256,7 +258,7 @@ export const cleaningGuide: Guide = {
   card: "What the gun makers' own manuals say, and the one round count they give.",
   published: "2026-12-10",
   updated: "2026-12-12",
-  handoff: "ZeroPoint counts the rounds you log per gun and reminds you when it's time for maintenance.",
+  handoff: { title: "Never miss a ", accent: "cleaning.", line: "ZeroPoint counts every round for you.", screen: "inventory" },
   faq: [
     { q: "Do I need to clean my gun after every range trip?", a: "That's what most makers say: Glock “after each time it is fired”, CZ each time you use it, SIG every day it's fired." },
     { q: "How many rounds before cleaning?", a: "Only SIG Sauer gives a number we could find: for the P320, at least every 500 rounds, or every day it's fired." },
@@ -283,7 +285,7 @@ export const logAppsGuide: Guide = {
   published: "2026-12-10",
   updated: "2026-12-10",
   tool: { href: "/guides/match-results-apps", label: "Apps for USPSA and IDPA match results" },
-  handoff: "ZeroPoint logs range days, ammo, firearms and maintenance, and reads your USPSA, IDPA and Steel Challenge results too.",
+  handoff: { title: "Your range log, ", accent: "counted for you.", line: "Rounds, ammo and gear, logged in seconds.", screen: "home" },
   faq: [
     { q: "What should a shooting log app track?", a: "At least the date, range, firearm, ammo and rounds fired. Better ones take the rounds off your ammo stock, add them to the gun's round count, and remind you when maintenance is due." },
     { q: "Which shooting log apps work on Android?", a: "Of the apps compared here, ZeroPoint, RoundKeep, Zeroed Log, Range Pocket, GUNTRACK and Range Buddy list Android versions. Range Stats and myArmsCache list Apple devices only." },
@@ -307,7 +309,7 @@ export const resultsAppsGuide: Guide = {
   published: "2026-12-10",
   updated: "2026-12-10",
   tool: { href: "/guides/practiscore-results", label: "How to read your PractiScore results" },
-  handoff: "ZeroPoint reads your USPSA, IDPA and Steel Challenge results and also keeps your range log, ammo and firearms in the same app.",
+  handoff: { title: "Matches and range days, ", accent: "one app.", line: "Import results free and keep your whole log.", screen: "uspsaResults" },
   productPage: "competition",
   faq: [
     { q: "Which apps show IDPA match results?", a: "PractiScore Competitor, Alpha Charlie, PewScore (per its site) and ZeroPoint state IDPA. GM Path adds IDPA place, percent and stage times. The USPSA app and Reshoot don't state IDPA." },

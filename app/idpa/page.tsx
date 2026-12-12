@@ -4,14 +4,11 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { FaqJsonLd, LandingJsonLd } from "@/components/seo/app-json-ld";
 import { FaqList } from "@/components/sections/faq-list";
 import { AppScreens } from "@/components/sections/idpa/app-screens";
-import { ClassTimes } from "@/components/sections/idpa/class-times";
 import { ExplodedMetrics } from "@/components/sections/idpa/exploded-metrics";
 import { FreePro } from "@/components/sections/idpa/free-pro";
 import { IdpaClosing } from "@/components/sections/idpa/idpa-closing";
 import { IdpaHero } from "@/components/sections/idpa/idpa-hero";
 import { IdpaSteps } from "@/components/sections/idpa/idpa-steps";
-import { MatchFeatures } from "@/components/sections/idpa/match-features";
-import { Scoring } from "@/components/sections/idpa/scoring";
 import { StickyStoreBar } from "@/components/sections/sticky-store-bar";
 import { DesktopQrDock } from "@/components/ui/desktop-qr-dock";
 import { QrInstall } from "@/components/ui/qr-install";
@@ -33,10 +30,10 @@ export const revalidate = 3600;
 
 // Where the idpa.com ad and the IDPA email land. Two acts: a dark opening
 // (the app, the flip board, five real screens), then a paper sheet rising
-// over it (02 metrics, 03 score/place/gap, 04 steps, 05 scoring, 06 class
-// times, 07 pricing, 08 questions), and a dark sheet for the close. Phones
-// get the short cut (about 9 screens): no flip board, no 03 (its figures sit
-// in 02), compact steps; see docs/design/idpa-email/findings.md.
+// over it (02 metrics, 03 steps, 04 pricing, 05 questions), and a dark sheet
+// for the close. Scoring and the 5x5 class times live on the IDPA calculators,
+// linked under the steps (owner, Dec 12: less text on sales pages). Phones get
+// the short cut: no flip board, compact steps; see docs/design/idpa-email/findings.md.
 // Each section opens on its heading alone. The App Store link
 // carries ct=idpa and the custom product page (ppid); phones also get "Open in the app" (zeropoint://sport/idpa).
 export default async function IdpaPage() {
@@ -50,10 +47,7 @@ export default async function IdpaPage() {
         <IdpaHero />
         <AppScreens />
         <ExplodedMetrics />
-        <MatchFeatures />
         <IdpaSteps />
-        <Scoring />
-        <ClassTimes />
         <FreePro />
         <FaqList items={faq} title="IDPA questions, answered." eyebrow="" />
         <IdpaClosing />

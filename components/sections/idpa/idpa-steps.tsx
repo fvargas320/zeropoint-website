@@ -35,6 +35,7 @@ export function IdpaSteps() {
           ))}
         </ol>
         <p className={styles.more}>Can’t find the results? <Link href="/guides/practiscore-results">Where PractiScore posts them</Link></p>
+        <p className={styles.more}><Link href="/tools/idpa-score-calculator">How IDPA scoring works</Link> · <Link href="/tools/idpa-classifier-calculator">5x5 classifier times</Link></p>
       </div>
     </section>
   );
