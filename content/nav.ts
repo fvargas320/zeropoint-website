@@ -35,6 +35,7 @@ export const matchesNav: MenuLink[] = [
   { href: "/#matches", label: "Match analysis", note: "Import results, see where points went" },
   { href: "/uspsa", label: "USPSA", note: "See exactly where you lost points" },
   { href: "/idpa", label: "IDPA", note: "See where your seconds went" },
+  { href: "/tools", label: "Free tools", note: "Hit factor, IDPA score and class calculators" },
 ];
 
 /** The header's Resources menu: the hubs first, then the pages people
