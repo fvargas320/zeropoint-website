@@ -139,8 +139,8 @@ const USPSA_RULES = "the USPSA Competition Rules, edition 2026-09 (effective Sep
 
 export const uspsaTargetGuide: Guide = {
   slug: "uspsa-target-dimensions",
-  title: "USPSA target dimensions and A zone size",
-  description: "The USPSA target is 45 × 75 cm (17.72\" × 29.53\"). The lower A zone is 15 × 28 cm, the head A 10 × 5 cm. All zones, points and a free to-scale PDF.",
+  title: "USPSA target dimensions: every zone in inches",
+  description: "The USPSA target is 17.72 × 29.53 inches and the lower A zone 5.91 × 11.02, with every zone in inches and cm, A/C/D points and a free to-scale PDF.",
   eyebrow: "USPSA target",
   h1: "USPSA target dimensions",
   crumb: "USPSA target dimensions",
@@ -167,8 +167,8 @@ export const uspsaTargetGuide: Guide = {
 
 export const practiscoreGuide: Guide = {
   slug: "practiscore-results",
-  title: "How to find and read PractiScore results",
-  description: "Find your match on PractiScore and read the results: overall vs division, hit factor, stage points and match percent, and IDPA final times. Plain steps.",
+  title: "PractiScore results: how to find and read them",
+  description: "Find matches and your results on PractiScore, then read them: overall vs division, hit factor, stage points, match percent and IDPA final times.",
   eyebrow: "PractiScore",
   h1: "How to find and read your PractiScore results",
   crumb: "PractiScore results",
