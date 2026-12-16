@@ -33,6 +33,8 @@ guide copy in `content/guides.ts` and `app/guides/*`, re-run
 | PractiScore how-to | practiscore.com search index, club tutorials | read 2026-12-10 | see `docs/seo/facts/facts-practiscore-cleaning.md` |
 | Cleaning intervals | Glock, SIG Sauer, CZ, S&W, Ruger, Springfield owner's manuals; NRA publications | read 2026-12-10 | see `docs/seo/facts/facts-practiscore-cleaning.md` |
 | Competitor apps | App Store / Google Play listings and official sites | read 2026-12-10 | see `docs/seo/facts/facts-competitors.md` |
+| Eye dominance | Cleveland Clinic; American Academy of Ophthalmology; NRA Shooting Illustrated; NRA Family | read 2026-12-15 | https://my.clevelandclinic.org/health/articles/dominant-eye , https://www.aao.org/eye-health/anatomy/eye-dominance , https://www.shootingillustrated.com/content/dealing-with-cross-eye-dominance/ , https://www.nrafamily.org/content/shotgun-skills-are-you-cross-dominant/ |
+| Trigger actions | Beretta, SIG Sauer, CZ product pages; Glock Safe Action page; NRA Family; American Rifleman | read 2026-12-15 | https://www.beretta.com/en-us/product/92fs-FA0043 , https://www.czfirearms.com/news/safety-or-decocker , https://us.glock.com/en/about/technology/safe-action-system , https://www.nrafamily.org/content/modern-semi-automatic-pistol-triggers-how-they-work/ , https://www.americanrifleman.org/content/rifleman-q-a-double-action-single-action-da-sa-dao-striker-fired/ |
 
 ## Facts per page
 
@@ -47,6 +49,8 @@ guide copy in `content/guides.ts` and `app/guides/*`, re-run
 | /tools/uspsa-classification-calculator, USPSA chart PDF | bands; best 6 of 8; min 4; 110% cap; class never drops automatically; first class best 4 of 6 (flowchart and E flag only) | USPSA Classification System page |
 | /guides/idpa-vs-uspsa | Both columns above; USPSA is the IPSC US region; IPSC Open major 160, Standard 170, minor 125; IPSC divisions | ipsc.org regions and division pages; sources above |
 | /guides/how-often-to-clean-your-gun | Glock after each firing, idle yearly (manual) / monthly (US site); SIG P320 daily or ≥ every 500 rounds; CZ each use, yearly–monthly idle; S&W, Ruger, Springfield triggers; NRA 3,000–5,000 spring cycles; NRA carry-gun advice | Maker manuals and NRA articles (URLs in facts file) |
+| /guides/dominant-eye | About 2 in 3 right-eye dominant (Cleveland Clinic: ~30% left, just under 7% none); cross-dominance; triangle (Miles/Porta) and pointing tests, 2–3 times each; handgun: keep strong hand, bring sights to the dominant eye; rifle/shotgun: dominant-eye shoulder or block the eye (tape on that lens); see an eye doctor if tests differ | Eye dominance sources above |
+| /guides/single-action-vs-double-action | SA releases a cocked hammer, short light pull (1911, SA revolvers); DA cocks and releases, long heavier pull; DAO; DA revolvers can be thumb-cocked; DA/SA first shot DA then SA, decocker (Beretta 92, SIG P226, CZ 75); striker-fired (Glock) partly cocked by the slide; no pull weights; USPSA Production/CO action types repeat /guides/uspsa-divisions | Trigger action sources above; USPSA rules 2026-09, Appendix D |
 | /guides/best-shooting-log-apps, /guides/match-results-apps | Platforms, US prices, last-update dates, stated features | Store listings and official sites, 2026-12-10 |
 
 ## Drills (/drills/*), checked 2026-12-10

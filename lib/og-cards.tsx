@@ -21,11 +21,20 @@ const guideLines: Record<string, string[]> = {
   "how-often-to-clean-your-gun": ["How often to", "clean your gun."],
   "best-shooting-log-apps": ["Shooting log", "apps, compared."],
   "match-results-apps": ["Match results", "apps, compared."],
+  "dominant-eye": ["Find your", "dominant eye."],
+  "single-action-vs-double-action": ["Single vs", "double action."],
   "drills-hub": ["Pistol drills,", "with par times."],
   "bill-drill": ["The Bill", "Drill."],
   "mozambique-drill": ["The Mozambique", "drill."],
   "el-presidente": ["El", "Presidente."],
   "dot-torture": ["Dot", "Torture."],
+};
+
+/** Guides with no hero art (their graphic is a tall infographic in the body)
+    show a short list on a white card instead. */
+const guideLists: Record<string, string[]> = {
+  "dominant-eye": ["Triangle test", "Pointing test", "Cross-dominant shooting"],
+  "single-action-vs-double-action": ["Single action (SA)", "Double action (DA)", "DA/SA", "Double action only"],
 };
 
 type Example = { rows: [string, string][]; result: [string, string]; says: string };
@@ -63,7 +72,8 @@ const art = artAlt as Record<string, string>;
 const lowerFirst = (s: string) => s.charAt(0).toLowerCase() + s.slice(1).replace(/\.$/, "");
 
 export function guideOg(key: string) {
-  return shareCard({ eyebrow: byKey(key).eyebrow, lines: guideLines[key], art: { picture: key } });
+  const list = guideLists[key];
+  return shareCard({ eyebrow: byKey(key).eyebrow, lines: guideLines[key], art: list ? { list } : { picture: key } });
 }
 
 export function toolOg(slug: string) {
@@ -74,7 +84,8 @@ export function toolOg(slug: string) {
 
 export const guideOgAlt = (key: string) => {
   const g = byKey(key);
-  return `${g.h1}: a ZeroPoint ${g.section === "drills" ? "drill guide" : "guide for match shooters"}, shown with ${lowerFirst(art[key])}.`;
+  const shown = guideLists[key] ? `a list: ${guideLists[key].join(", ")}` : lowerFirst(art[key]);
+  return `${g.h1}: a ZeroPoint ${g.section === "drills" ? "drill guide" : "guide for match shooters"}, shown with ${shown}.`;
 };
 export const toolOgAlt = (slug: string) =>
   `${tools.find((x) => x.slug === slug)!.h1}: a free tool from ZeroPoint, with a worked example: ${toolCards[slug].example.says}.`;

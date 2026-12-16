@@ -142,7 +142,7 @@ export const dotTortureDrill: Guide = {
     { q: "How big are the dots?", a: "2 inches across. Print the target at 100% (actual size), not \"fit to page\", or the dots shrink." },
     { q: "Who made Dot Torture?", a: "David Blinder made the drill; Todd Louis Green of pistol-training.com made the target most people print." },
   ],
-  related: ["drills-hub", "el-presidente", "bill-drill"],
+  related: ["drills-hub", "el-presidente", "bill-drill", "dominant-eye"],
 };
 
 // Hub first, then the drill pages, biggest searches first.

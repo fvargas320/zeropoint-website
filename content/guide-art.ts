@@ -15,6 +15,8 @@ import billDrill from "@/assets/images/guides/bill-drill.webp";
 import mozambiqueDrill from "@/assets/images/guides/mozambique-drill.webp";
 import elPresidente from "@/assets/images/guides/el-presidente.webp";
 import dotTorture from "@/assets/images/guides/dot-torture.webp";
+import dominantEye from "@/assets/images/guides/dominant-eye.webp";
+import singleActionVsDoubleAction from "@/assets/images/guides/single-action-vs-double-action.webp";
 
 // Hero art for each guide (fal.ai GPT Image 2.5 flare, picked from three
 // variants each; the others are in docs/design/seo-guides/).
@@ -35,4 +37,20 @@ export const guideArt: Record<string, { src: StaticImageData; alt: string }> = {
   "el-presidente": { src: elPresidente, alt: "Three tan cardboard practical-shooting targets on wooden stakes in a row, each with two bullet holes in the body." },
   "dot-torture": { src: dotTorture, alt: "A white paper target with ten black dots in two rows, stapled to a cardboard backer, with holes in the dots, a roll of masking tape and brass casings." },
   "guides-hub": { src: guidesHub, alt: "A fanned stack of tan reference cards with simple target and cartridge drawings, taped together, beside a single brass casing." },
+};
+
+// Tall infographics with text, shown in the guide body (GuideFigure), never
+// in the hero slot, where a phone would shrink them past reading. The page
+// repeats their text in HTML. Also the Article image for a guide with no hero art.
+export const guideFigures: Record<string, { src: StaticImageData; alt: string; caption: string }> = {
+  "dominant-eye": {
+    src: dominantEye,
+    alt: "How to find your dominant eye in three steps: make a small triangle with your hands at arm's length, center a distant object in it with both eyes open, then close one eye; if the object stays centered, the open eye is dominant.",
+    caption: "The triangle test, in three steps.",
+  },
+  "single-action-vs-double-action": {
+    src: singleActionVsDoubleAction,
+    alt: "Single action vs double action: in single action the hammer is cocked first and a short, light trigger pull only releases it; in double action a long, heavier pull cocks the hammer and then releases it. DA/SA pistols fire the first shot double action, then single action.",
+    caption: "What the trigger does in single action and in double action.",
+  },
 };

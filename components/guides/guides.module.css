@@ -46,6 +46,11 @@
 .diagram svg { width: 100%; max-width: 420px; height: auto; justify-self: center; }
 .diagram figcaption { color: var(--muted); font-size: var(--fs-small); }
 
+.figure { display: grid; justify-items: center; gap: 12px; margin-inline: 0; }
+.figureFrame { width: 100%; max-width: 560px; overflow: hidden; border-radius: var(--radius-lg); box-shadow: var(--shadow-card); }
+.figureImage { display: block; width: 100%; height: auto; }
+.figure figcaption { max-width: 560px; color: var(--muted); font-size: var(--fs-small); text-align: center; }
+
 .more { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 24px; font-size: var(--fs-small); }
 .more a { color: var(--orange-text); font-weight: 700; }
 .disclaimer { margin-top: 20px; color: var(--muted); font-size: var(--fs-small); }

@@ -34,4 +34,6 @@ export const guideCards: Record<string, AppCardContent & { after: number }> = {
   "how-often-to-clean-your-gun": { screen: "lowstock", title: "Cleaning reminders by round count.", line: "Log range days and ZeroPoint counts the rounds per gun.", after: 0 },
   "best-shooting-log-apps": { screen: "session", title: "Log a session in seconds.", line: "Rounds, cost, firearm and target photos, even with no signal.", after: 0 },
   "match-results-apps": { screen: "uspsaMatch", ...everyStage, after: 0 },
+  "dominant-eye": { screen: "train", title: "Track every run.", line: "Log your drills in ZeroPoint and keep your personal bests.", after: 1 },
+  "single-action-vs-double-action": { screen: "session", title: "Log a session in seconds.", line: "Rounds, cost, firearm and target photos, even with no signal.", after: 1 },
 };
