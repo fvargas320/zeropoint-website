@@ -45,12 +45,12 @@ export const guideArt: Record<string, { src: StaticImageData; alt: string }> = {
 export const guideFigures: Record<string, { src: StaticImageData; alt: string; caption: string }> = {
   "dominant-eye": {
     src: dominantEye,
-    alt: "How to find your dominant eye in three steps: make a small triangle with your hands at arm's length, center a distant object in it with both eyes open, then close one eye; if the object stays centered, the open eye is dominant.",
-    caption: "The triangle test, in three steps.",
+    alt: "Find your dominant eye: with both eyes open, center a distant object in a small triangle made by your hands. Close your left eye: if the object stays centered, your right eye is dominant; if it jumps out, your left eye is. Then: if eye and hand match, aim as usual; cross-dominant with a handgun, keep your strong hand and move the gun toward your dominant eye; with a rifle or shotgun, shoulder it on your dominant eye's side or tape your dominant eye's lens.",
+    caption: "What you see during the triangle test, and what to do with the answer.",
   },
   "single-action-vs-double-action": {
     src: singleActionVsDoubleAction,
-    alt: "Single action vs double action as trigger-pull bars: single action is a short bar where the trigger only releases the cocked hammer; double action is a long bar where the trigger first cocks the hammer, then releases it; DA/SA pistols have the long pull on shot 1 and the short pull on every shot after.",
-    caption: "Bar length shows how long the trigger pull is.",
+    alt: "Labeled photos. Single action, Colt M1911A1: the hammer is already cocked, and the trigger only releases it with a short, light pull. Double action / single action, Beretta M9: the hammer starts down and the first long, heavy pull cocks and releases it; later pulls are short and light; the decocker lowers the hammer safely.",
+    caption: "Single action (M1911A1) and DA/SA (Beretta M9). Photos: Wikimedia Commons, public domain.",
   },
 };

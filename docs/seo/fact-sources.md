@@ -90,3 +90,5 @@ or two reputable sources that agree.
 - PractiScore screen labels: practiscore.com blocks automated readers; labels come from search-index copies and club tutorials, so the guide describes views in general terms. A date or distance filter for match search is not claimed.
 - Recoil-spring round counts from SIG or Springfield (forum figures only), and any competition round count between cleanings.
 - IPSC zone points and the Classic, Revolver and Optics division numbers.
+
+Guide figure photos (single-action-vs-double-action): Wikimedia Commons, public domain. "M1911 and M1911A1 pistols.JPG" (Dkamm, released to the public domain; lower pistol cropped, background removed) and "M9-pistolet.jpg" (U.S. Army; background removed). Source layouts: rangeai docs/design/seo-graphics/r5/.
