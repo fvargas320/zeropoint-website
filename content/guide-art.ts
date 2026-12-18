@@ -50,7 +50,7 @@ export const guideFigures: Record<string, { src: StaticImageData; alt: string; c
   },
   "single-action-vs-double-action": {
     src: singleActionVsDoubleAction,
-    alt: "Single action vs double action: in single action the hammer is cocked first and a short, light trigger pull only releases it; in double action a long, heavier pull cocks the hammer and then releases it. DA/SA pistols fire the first shot double action, then single action.",
-    caption: "What the trigger does in single action and in double action.",
+    alt: "Single action vs double action as trigger-pull bars: single action is a short bar where the trigger only releases the cocked hammer; double action is a long bar where the trigger first cocks the hammer, then releases it; DA/SA pistols have the long pull on shot 1 and the short pull on every shot after.",
+    caption: "Bar length shows how long the trigger pull is.",
   },
 };
