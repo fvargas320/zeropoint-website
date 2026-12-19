@@ -41,6 +41,7 @@ Hub: https://www.zeropointlog.com/guides. Full facts: https://www.zeropointlog.c
 - [How to find and read PractiScore results](https://www.zeropointlog.com/guides/practiscore-results)
 - [IDPA vs USPSA](https://www.zeropointlog.com/guides/idpa-vs-uspsa)
 - [USPSA divisions explained](https://www.zeropointlog.com/guides/uspsa-divisions): Carry Optics, Limited Optics, Production, PCC and the rest.
+- [USPSA classification explained](https://www.zeropointlog.com/guides/uspsa-classification): GM 95%, M 85%, A 75%, B 60%, C 40%, D under 40%; classifier percent = hit factor ÷ high hit factor, capped at 110%; first class from the best 4 of the most recent 6 (minimum 4), then best 6 of 8; updated weekly; a class never drops on its own.
 - [Steel Challenge explained](https://www.zeropointlog.com/guides/steel-challenge): stages, divisions, scoring, SCSA classification. Peak times chart PDF.
 - [IDPA divisions and classes](https://www.zeropointlog.com/guides/idpa-divisions-and-classes)
 - [How often to clean your gun](https://www.zeropointlog.com/guides/how-often-to-clean-your-gun): makers say after every range day and after rain, dust or a drop; SIG P320 at least every 500 rounds. ZeroPoint's default reminders: handgun 300, rifle 500, shotgun 250, rimfire 750 rounds.
