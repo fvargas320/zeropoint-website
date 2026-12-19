@@ -24,30 +24,38 @@ export default function Page() {
           ]}
         />
         <GuideFigure {...guideFigures["single-action-vs-double-action"]} />
-        <ul>
-          <li><b>Single action:</b> the hammer is cocked first. A short, light pull only releases it.</li>
-          <li><b>Double action:</b> a long, heavier pull cocks the hammer, then releases it.</li>
-          <li><b>DA/SA:</b> the first shot is double action, then single action.</li>
-        </ul>
       </GuideSection>
 
       <GuideSection title="What is single action?">
-        <p>The trigger does one thing: it releases a hammer that is already cocked. You cock it with your thumb, or on a semi-auto the slide cocks it as it cycles. The pull is short and light. 1911-style pistols and single-action revolvers work this way.</p>
+        <ul>
+          <li>The trigger only releases a hammer that&apos;s already cocked.</li>
+          <li>You cock it with your thumb, or the slide does it as it cycles.</li>
+          <li><b>Examples:</b> 1911-style pistols and single-action revolvers.</li>
+        </ul>
       </GuideSection>
 
       <GuideSection title="What is double action?">
-        <p>The trigger cocks the hammer and then releases it, so the pull is longer and heavier. Double-action-only (DAO) guns fire every shot this way. Most double-action revolvers can also be cocked with the thumb and fired single action.</p>
+        <ul>
+          <li>The trigger cocks the hammer, then releases it.</li>
+          <li>Double action only (DAO) guns fire every shot this way.</li>
+          <li>Most double-action revolvers can also be cocked by thumb.</li>
+        </ul>
       </GuideSection>
 
       <GuideSection title="How does DA/SA work?">
-        <p>A DA/SA pistol, also called traditional double action, fires the first shot double action. The slide then cocks the hammer, so later shots are single action. Most have a decocker to lower the hammer safely. The Beretta 92, SIG Sauer P226 and CZ 75 are DA/SA.</p>
+        <ol>
+          <li><b>First shot: double action.</b> A long, heavier pull.</li>
+          <li><b>The slide cocks the hammer.</b> It does this on every shot.</li>
+          <li><b>Next shots: single action.</b> Short and light.</li>
+        </ol>
+        <p>Most have a decocker, which lowers the hammer safely. Examples: Beretta 92, SIG Sauer P226 and CZ 75.</p>
       </GuideSection>
 
       <GuideSection title="Which triggers does USPSA allow?">
-        <p>USPSA&apos;s Production and Carry Optics rules name the action types allowed. From our <a href="/guides/uspsa-divisions">USPSA divisions guide</a>:</p>
+        <p>Two divisions limit the trigger type. More in our <a href="/guides/uspsa-divisions">USPSA divisions guide</a>.</p>
         <ul>
-          <li><b>Production:</b> Approved-list guns only: double action, DA/SA or striker-fired. Hammer guns start hammer down.</li>
-          <li><b>Carry Optics:</b> Double action, DA/SA and striker-fired only.</li>
+          <li><b>Production:</b> double action, DA/SA or striker-fired, from the approved list. Hammer guns start hammer down.</li>
+          <li><b>Carry Optics:</b> double action, DA/SA or striker-fired.</li>
         </ul>
       </GuideSection>
     </GuidePage>

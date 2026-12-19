@@ -34,7 +34,7 @@ export default function Page() {
       <GuideSection title="IDPA target diagram">
         <figure className={`${styles.diagram} ${local.fig}`}>
           <div className={local.art} dangerouslySetInnerHTML={{ __html: idpaTargetWebSvg() }} />
-          <figcaption>Drawn to scale from the rulebook figure; the table above has every dimension. Zone values in points down. The <a href="/printables/idpa-target-dimensions.pdf" download>PDF</a> has this diagram on Letter paper and a full-size page for a print shop.</figcaption>
+          <figcaption>Drawn to scale. The <a href="/printables/idpa-target-dimensions.pdf" download>PDF</a> has a Letter page and a full-size page for a print shop.</figcaption>
         </figure>
       </GuideSection>
 
@@ -51,14 +51,18 @@ export default function Page() {
           ]}
           note="IDPA Rulebook 2026.2, rules 4.12.1.1 and 4.11.2. Each point down adds 1 second."
         />
-        <p>The head has no -3 zone. A shot the stage calls for in the head has to land above the neckline, and a body shot below it, or it counts as a miss.</p>
+        <ul>
+          <li>The head has no -3 zone.</li>
+          <li>A required head shot has to land above the neckline, or it&apos;s a miss.</li>
+          <li>A required body shot has to land below it.</li>
+        </ul>
       </GuideSection>
 
       <GuideSection title="IDPA steel targets">
         <ul>
-          <li>Poppers are at least 24&quot; tall and 8&quot; wide: -0 if they fall, -5 if they stay up.</li>
-          <li>Round or square plates are 6&quot; or larger.</li>
-          <li>Steel is shot from 10 yards or more. Closer is a disqualification.</li>
+          <li><b>Poppers:</b> at least 24&quot; tall and 8&quot; wide. -0 if they fall, -5 if they don&apos;t.</li>
+          <li><b>Plates:</b> round or square, 6&quot; or larger.</li>
+          <li><b>Distance:</b> 10 yards or more. Any closer and you&apos;re disqualified.</li>
         </ul>
       </GuideSection>
     </GuidePage>

@@ -23,46 +23,60 @@ export default function Page() {
           ]}
           note="USPSA Competition Rules 2026-09, Appendix D1 to D9. Minor is 125 in every division. Every handgun needs at least a 9×19 mm cartridge."
         />
-        <p>Power factor is bullet weight × velocity ÷ 1,000, decimals dropped. Check your load with the <a href="/tools/power-factor-calculator">power factor calculator</a>.</p>
+        <p>Check your ammo with the <a href="/tools/power-factor-calculator">power factor calculator</a>.</p>
       </GuideSection>
 
       <GuideSection id="carry-optics" title="Carry Optics rules">
         <ul>
-          <li>A red dot is required, mounted directly on the slide between the rear of the slide and the ejection port.</li>
-          <li>Minor only. Magazines up to 141.25 mm (5.561&quot;) long, with no round limit.</li>
-          <li>59 oz max with the optic and an empty magazine. No box.</li>
-          <li>The gun must be on the USPSA approved list (uspsa.org/productionlist) and meet the Carry Optics rules. Double action, DA/SA and striker-fired only.</li>
-          <li>No compensators, barrel ports or external magwells. Production-style holster, gun and mags within 2 1/8&quot; of the belt.</li>
+          <li><b>Optic:</b> a red dot is required, mounted on the slide.</li>
+          <li><b>Magazines:</b> up to 141.25 mm (5.561&quot;), with no round limit.</li>
+          <li><b>Weight:</b> 59 oz at most, with the optic and an empty magazine.</li>
+          <li><b>Gun:</b> on USPSA&apos;s approved list. Double action, DA/SA or striker-fired.</li>
+          <li><b>Not allowed:</b> compensators, barrel ports and external magwells.</li>
+          <li><b>Holster:</b> Production style, within 2 1/8&quot; of the belt.</li>
+          <li><b>Scoring:</b> minor only.</li>
         </ul>
       </GuideSection>
 
       <GuideSection id="limited-optics" title="Limited Optics rules">
         <ul>
-          <li>A red dot is required, on the slide, same wording as Carry Optics.</li>
-          <li>Minor only. Magazines up to 141.25 mm (5.561&quot;), or 171.25 mm in single-stack guns; no round limit.</li>
-          <li>No approved list, no weight limit, no box and no holster limit. No compensators or barrel ports.</li>
+          <li><b>Optic:</b> a red dot is required, mounted on the slide.</li>
+          <li><b>Magazines:</b> up to 141.25 mm (5.561&quot;), or 171.25 mm in single-stack guns. No round limit.</li>
+          <li><b>No limits</b> on weight, size, holster or gun list.</li>
+          <li><b>Not allowed:</b> compensators and barrel ports.</li>
+          <li><b>Scoring:</b> minor only.</li>
         </ul>
       </GuideSection>
 
       <GuideSection id="production" title="Production rules">
         <ul>
-          <li>Minor only, 15 rounds per magazine after the start signal.</li>
-          <li>Iron sights only (notch and post). No compensators or barrel ports.</li>
-          <li>The gun, with an empty magazine in, must fit an 8 15/16&quot; × 6&quot; × 1 5/8&quot; box and weigh 59 oz or less.</li>
-          <li>Approved-list guns only: double action, DA/SA or striker-fired. Hammer guns start hammer down.</li>
+          <li><b>Rounds:</b> 15 per magazine after the start signal.</li>
+          <li><b>Sights:</b> iron only, notch and post.</li>
+          <li><b>Size:</b> fits an 8 15/16&quot; × 6&quot; × 1 5/8&quot; box with an empty magazine in.</li>
+          <li><b>Weight:</b> 59 oz at most.</li>
+          <li><b>Gun:</b> on the approved list. Double action, DA/SA or striker-fired, and hammer guns start hammer down.</li>
+          <li><b>Not allowed:</b> compensators and barrel ports.</li>
+          <li><b>Scoring:</b> minor only.</li>
         </ul>
       </GuideSection>
 
       <GuideSection id="pcc" title="PCC rules">
         <ul>
-          <li>9mm, .357 SIG, .40 S&amp;W, 10mm or .45 ACP. Minor only, at no more than 1,600 fps.</li>
-          <li>Needs a stock and is fired from the shoulder. Optics, compensators and lights are allowed; suppressors are not.</li>
-          <li>Semi-auto only: no binary or forced-reset triggers.</li>
+          <li><b>Caliber:</b> 9mm, .357 SIG, .40 S&amp;W, 10mm or .45 ACP, up to 1,600 fps.</li>
+          <li><b>Stock:</b> required, and fired from the shoulder.</li>
+          <li><b>Allowed:</b> optics, compensators and lights.</li>
+          <li><b>Not allowed:</b> suppressors, binary triggers and forced-reset triggers.</li>
+          <li><b>Scoring:</b> minor only.</li>
         </ul>
       </GuideSection>
 
       <GuideSection title="Major and minor">
-        <p>Major scores 4 for a C and 2 for a D; minor scores 3 and 1. An A is 5 either way. If your ammo misses major at the chronograph but makes 125, the whole match is rescored as minor. Under 125, you can keep shooting but not for score.</p>
+        <GuideTable caption="Points per hit" head={["Zone", "Major (165)", "Minor (125)"]} rows={[["A", "5", "5"], ["C", "4", "3"], ["D", "2", "1"]]} />
+        <p><b>If your ammo is too slow at the match:</b></p>
+        <ul>
+          <li>Under 165 but at least 125: your whole match is scored minor.</li>
+          <li>Under 125: you can keep shooting, but not for score.</li>
+        </ul>
       </GuideSection>
     </GuidePage>
   );

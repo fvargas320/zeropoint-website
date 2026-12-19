@@ -10,23 +10,27 @@ export default function Page() {
     <GuidePage guide={guide}>
       <GuideSection title="Find a match on PractiScore">
         <ol>
-          <li>Go to practiscore.com and open <b>Matches</b> to find upcoming matches. You can filter by match type (USPSA, IDPA, Steel Challenge and more) and state.</li>
-          <li>Open a match and register with your member number, division, power factor and class. Then pick a squad if the match uses squads.</li>
-          <li>Signed in, your dashboard lists the matches you registered for and the ones you shot.</li>
+          <li><b>Open Matches.</b> Filter by sport and state.</li>
+          <li><b>Register.</b> Enter your member number, division, power factor and class.</li>
+          <li><b>Pick a squad.</b> Only if the match uses them.</li>
         </ol>
       </GuideSection>
 
       <GuideSection title="Find your match results">
         <ol>
-          <li>Open <b>Scores</b> (practiscore.com/results) and search for the club or match name. The newest matches show first.</li>
-          <li>Open the match. Results are posted by the match director, usually the same day.</li>
-          <li>Not on your dashboard? A match links to your account by the email you registered with. If you signed up at the range, search under Scores.</li>
+          <li><b>Open Scores.</b> Go to practiscore.com/results.</li>
+          <li><b>Search.</b> Type the club or match name. The newest show first.</li>
+          <li><b>Open the match.</b> Results usually go up the same day.</li>
         </ol>
-        <p>On your phone, the PractiScore Competitor app can also search posted results by match or shooter name and keep them for offline viewing.</p>
+        <p>Not on your dashboard? You may have registered with another email. Search under Scores instead.</p>
       </GuideSection>
 
       <GuideSection title="Overall vs division results">
-        <p>A results page opens on everyone together. Switch the view to your division. USPSA ranks you within your division, and every number on the page (stage points and percent) is worked out against the best shooter in the view you&apos;re looking at, so the same run shows a different percent in each view.</p>
+        <ul>
+          <li><b>Overall</b> puts everyone together.</li>
+          <li><b>Division</b> is the one that counts in USPSA.</li>
+          <li>Your percent changes between them, because the best shooter in each view is different.</li>
+        </ul>
       </GuideSection>
 
       <GuideSection title="How to read USPSA results">
@@ -34,8 +38,8 @@ export default function Page() {
           caption="What the numbers mean"
           head={["Term", "What it is"]}
           rows={[
-            ["Hit factor (HF)", "Stage points from your hits, minus penalties, divided by your time. Ranked to 4 decimals."],
-            ["Stage points", "The best hit factor in your division gets the stage's maximum points. You get your hit factor ÷ the best, times that maximum."],
+            ["Hit factor (HF)", "Points from your hits, minus penalties, divided by your time."],
+            ["Stage points", "Your hit factor ÷ the best in your division, times the stage's maximum points."],
             ["Stage %", "Your stage points as a percent of the stage winner's."],
             ["Match points", "All your stage points added up. This sets your place in your division."],
             ["Match %", "Your match points as a percent of the division winner's."],
@@ -45,7 +49,13 @@ export default function Page() {
           ]}
           note="USPSA Competition Rules 2026-09, section 9.2. The rulebook ranks by stage points; percent is how PractiScore displays it."
         />
-        <p>Example: on an 80-point stage the winner shoots 8.0000 and you shoot 6.0000. You get 6 ÷ 8 × 80 = 60 stage points, 75% of the stage. Work out a hit factor with the <a href="/tools/hit-factor-calculator">hit factor calculator</a>.</p>
+        <p><b>Example, on an 80-point stage:</b></p>
+        <ul>
+          <li>The winner shoots an 8.0 hit factor. You shoot a 6.0.</li>
+          <li>6 ÷ 8 × 80 = 60 stage points.</li>
+          <li>That&apos;s 75% of the stage.</li>
+        </ul>
+        <p>Try your own in the <a href="/tools/hit-factor-calculator">hit factor calculator</a>.</p>
       </GuideSection>
 
       <GuideSection title="How to read IDPA results">
@@ -64,7 +74,13 @@ export default function Page() {
       </GuideSection>
 
       <GuideSection title="See where you lost points">
-        <p>The results page shows what happened, not what cost you the most. Add up the points you dropped on C and D hits, misses and penalties stage by stage, or share your results from PractiScore to ZeroPoint and it does that for you.</p>
+        <p>The results page doesn&apos;t say what cost you most. For each stage, add up:</p>
+        <ul>
+          <li>Points lost on C and D hits</li>
+          <li>Misses, at 10 points each</li>
+          <li>Penalties</li>
+        </ul>
+        <p>Or share your results to ZeroPoint, and it does this for you.</p>
       </GuideSection>
     </GuidePage>
   );

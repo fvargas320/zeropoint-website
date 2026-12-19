@@ -27,21 +27,27 @@ export default function Page() {
       </GuideSection>
 
       <GuideSection title="Scoring: time plus vs hit factor">
-        <p>In IDPA, accuracy is measured in time: every point down adds a second. A 20-second run with 4 points down and a procedural is 20 + 4 + 3 = 27 seconds.</p>
-        <p>In USPSA, speed and accuracy trade through the hit factor. 110 points in 20 seconds is a 5.5 hit factor. Shooting faster with more C hits can score higher, and major power factor makes those C and D hits worth more.</p>
+        <ul>
+          <li><b>IDPA:</b> each point down adds a second. 20 seconds, 4 points down and a 3-second penalty is 27 seconds.</li>
+          <li><b>USPSA:</b> points ÷ time. 110 points in 20 seconds is a 5.5 hit factor.</li>
+        </ul>
       </GuideSection>
 
       <GuideSection title="IPSC vs USPSA">
-        <p>USPSA is the United States region of IPSC, but it writes its own rulebook. The main differences:</p>
+        <p>USPSA is the United States region of IPSC, with its own rulebook.</p>
         <ul>
-          <li>USPSA has its own target with a head; IPSC matches use the octagon target. USPSA allows both, just not in the same stage.</li>
-          <li>USPSA major is 165 in every major division. IPSC sets 160 for Open and 170 for Standard. Minor is 125 in both.</li>
-          <li>The divisions differ: IPSC has Standard, Classic, Production Optics and Optics; USPSA has Limited, Limited-10, Single-Stack, Carry Optics and Limited Optics.</li>
+          <li><b>Target:</b> USPSA&apos;s has a head. IPSC&apos;s is an octagon.</li>
+          <li><b>Major:</b> 165 in USPSA. In IPSC, 160 for Open and 170 for Standard.</li>
+          <li><b>Divisions:</b> IPSC has Standard, Classic and Optics. USPSA has Limited, Single-Stack and Carry Optics.</li>
         </ul>
       </GuideSection>
 
       <GuideSection title="Which should you shoot first?">
-        <p>Shoot what&apos;s near you and fits your gun. If you carry, IDPA lets you compete with that gun and holster. If you want to shoot fast and plan your own way through a stage, start with USPSA. Both run local matches most weekends, and plenty of shooters do both.</p>
+        <ul>
+          <li><b>You carry:</b> IDPA. Bring the gun and holster you already use.</li>
+          <li><b>You want to go fast:</b> USPSA. You plan your own way through.</li>
+          <li><b>Not sure:</b> shoot whichever is closest to you.</li>
+        </ul>
       </GuideSection>
     </GuidePage>
   );

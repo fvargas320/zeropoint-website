@@ -5,6 +5,7 @@ import { captureServer, tagStoreUrl } from "@/lib/analytics";
 // One link for every device: a phone goes straight to its own store with the
 // campaign attached; anything else lands on /get, campaign kept. The QR code
 // on /get sends ?c=<campaign>; an ad or partner link sends the usual utm_*.
+// The header's Get the app button adds ?via=header.
 export const dynamic = "force-dynamic";
 
 const clean = (value: string | null, fallback: string) => (value ?? "").replace(/[^\w.-]/g, "").slice(0, 40) || fallback;
@@ -14,12 +15,13 @@ export async function GET(request: NextRequest) {
   const store = /iPhone|iPad|iPod/.test(ua) ? "app_store" : /Android/.test(ua) ? "google_play" : null;
   const query = request.nextUrl.searchParams;
   const tagged = query.has("utm_campaign") || query.has("utm_source");
+  const header = query.get("via") === "header";
   const tags = {
     source: clean(query.get("utm_source"), "zeropointlog.com"),
-    medium: clean(query.get("utm_medium"), tagged ? "link" : "qr"),
+    medium: clean(query.get("utm_medium"), tagged ? "link" : header ? "website" : "qr"),
     campaign: clean(query.get("utm_campaign") ?? query.get("c"), "get"),
   };
-  const placement = tags.medium === "qr" ? "qr" : "link";
+  const placement = header ? "header" : tags.medium === "qr" ? "qr" : "link";
   await captureServer(placement === "qr" ? "qr_open" : "store_redirect", {
     store: store ?? "none", campaign: tags.campaign, placement, page: "dl", $raw_user_agent: ua,
     ...(tagged && { utm_source: tags.source, utm_medium: tags.medium, utm_campaign: tags.campaign }),

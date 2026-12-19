@@ -29,16 +29,20 @@ export default function Page() {
       </GuideSection>
 
       <GuideSection title="What is a USPSA classifier?">
-        <p>A classifier is a standard stage, built the same way at every club. USPSA lists 68 of them, including five new ones made official in fall 2026 (26-01 to 26-05).</p>
-        <p>Your score is your <a href="/tools/hit-factor-calculator">hit factor</a> divided by the high hit factor USPSA sets for that stage and division. A 5.80 on a stage with an 8.00 high hit factor is 72.5%. Scores are capped at 110%.</p>
+        <p>A standard stage, built the same way at every club. USPSA lists 68 of them.</p>
+        <ul>
+          <li><b>Your score:</b> your <a href="/tools/hit-factor-calculator">hit factor</a> ÷ the high hit factor for that stage and division.</li>
+          <li><b>Example:</b> 5.80 ÷ 8.00 = 72.5%.</li>
+          <li><b>The most a score can count:</b> 110%.</li>
+        </ul>
       </GuideSection>
 
       <GuideSection title="How is your class worked out?">
         <ul>
           <li><b>First class:</b> at least 4 different classifiers. Your best 4 of the most recent 6 count.</li>
           <li><b>After that:</b> your best 6 of the most recent 8 count.</li>
-          <li><b>When:</b> USPSA runs the numbers most Tuesday nights, once your club has uploaded the match.</li>
-          <li><b>Other divisions:</b> no class can be more than one below your highest. If you&apos;re A in Open, a C in Limited is raised to B.</li>
+          <li><b>When:</b> most Tuesday nights, once your club uploads the match.</li>
+          <li><b>Other divisions:</b> no class can be more than one below your highest. A in Open makes you at least B in Limited.</li>
         </ul>
         <p>Put your own scores in the <a href="/tools/uspsa-classification-calculator">USPSA classifier calculator</a>.</p>
       </GuideSection>
@@ -59,15 +63,20 @@ export default function Page() {
 
       <GuideSection title="How do you move up a class?">
         <ul>
-          <li><b>Look at your oldest score.</b> Each new one pushes it out. In the example above, a 77.6% drops off, so the next score must be 84.9% to make A.</li>
+          <li><b>Look at your oldest score.</b> Each new one pushes it out.</li>
           <li><b>Don&apos;t fear a bad run.</b> Your two lowest of the last 8 don&apos;t count, and your class never drops on its own.</li>
-          <li><b>Use your reshoot.</b> If the match allows it, you get one per classifier. Both runs are averaged, so it only helps if it&apos;s better.</li>
+          <li><b>Use your reshoot.</b> If allowed, you get one per classifier, and the two runs are averaged.</li>
         </ul>
       </GuideSection>
 
       <GuideSection title="Do major matches count?">
-        <p>Yes, if your division had at least 10 shooters and three Grandmasters at 90% or better. Your match percentage then counts as a classifier score. Finish 5% or more above the top of your class and you move up, though not to Grandmaster. Score 95% or better at a USPSA national championship and you&apos;re a Grandmaster.</p>
-        <p>This part may change. A <a href="https://storage.uspsa.org/agenda/USPSA_Board_of_Directors_Meeting___July_2026_Agenda.pdf">July 2026 USPSA board agenda</a> proposed a new way to count major matches. USPSA&apos;s <a href="https://uspsa.org/classification/about">classification page</a> still listed the rules above on December 18, 2026.</p>
+        <p>Yes, if your division had at least 10 shooters, with three Grandmasters at 90% or better.</p>
+        <ul>
+          <li>Your match percent counts as a classifier score.</li>
+          <li>Finish 5% or more above the top of your class and you move up, though not to Grandmaster.</li>
+          <li>Score 95% at a USPSA national championship and you&apos;re a Grandmaster.</li>
+        </ul>
+        <p>This may change: a <a href="https://storage.uspsa.org/agenda/USPSA_Board_of_Directors_Meeting___July_2026_Agenda.pdf">July 2026 board agenda</a> proposed new rules. <a href="https://uspsa.org/classification/about">USPSA&apos;s page</a> still listed these on December 18, 2026.</p>
       </GuideSection>
 
       <GuideSection title="Where do you look up a classification?">

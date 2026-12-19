@@ -256,7 +256,7 @@ export const tools: Tool[] = [hitFactor, uspsaClassification, powerFactorTool, i
 
 export const toolsHub = {
   title: "Free IDPA and USPSA calculators",
-  description: "Free calculators for USPSA, IDPA and Steel Challenge shooters: hit factor, power factor, classification and final time. Plus a California FSC practice test.",
+  description: "Free calculators for USPSA, IDPA and Steel Challenge shooters: hit factor, power factor, class and final time. Plus a California FSC practice test.",
   h1: "Free tools for shooters.",
   lede: "Match calculators and a California FSC practice test. No sign-up.",
 };

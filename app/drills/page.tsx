@@ -1,7 +1,7 @@
 import { GuidePage, GuideSection, GuideTable, guideMetadata } from "@/components/guides/guide-page";
 import styles from "@/components/guides/guides.module.css";
 import { ItemListJsonLd } from "@/components/seo/app-json-ld";
-import { drills, drillsHub as guide } from "@/content/drills";
+import { carryGuides, drills, drillsHub as guide } from "@/content/drills";
 import { guidePath } from "@/content/guides";
 
 export const metadata = guideMetadata(guide);
@@ -27,7 +27,21 @@ export default function DrillsHub() {
 
       <GuideSection title="Drill guides">
         <ul className={styles.hub}>
-          {drills.map((d) => (
+          {drills.filter((d) => !carryGuides.includes(d)).map((d) => (
+            <li key={d.slug}>
+              <a href={guidePath(d)}>
+                <small>{d.eyebrow}</small>
+                <h3>{d.h1}</h3>
+                <span>{d.card}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </GuideSection>
+
+      <GuideSection id="carry-tests" title="Carry permit shooting tests">
+        <ul className={styles.hub}>
+          {carryGuides.map((d) => (
             <li key={d.slug}>
               <a href={guidePath(d)}>
                 <small>{d.eyebrow}</small>
@@ -40,26 +54,36 @@ export default function DrillsHub() {
       </GuideSection>
 
       <GuideSection id="blake-drill" title="What is the Blake Drill?">
-        <p>The Blake Drill is three targets 1 yard apart at 7 yards: draw and fire two rounds on each, six in all. It's from Ben Stoeger&apos;s book <cite>Skills and Drills</cite>, and the goal is 2.0 seconds, the same as the Bill Drill.</p>
-        <p>It&apos;s named for Blake Miguez, who didn&apos;t invent it; it was built to copy his fast transitions. Stoeger advises against shooting it farther than about 15 yards.</p>
+        <ul>
+          <li>Three targets, 1 yard apart, at 7 yards.</li>
+          <li>Draw and fire two on each: six rounds.</li>
+          <li>Goal: 2.0 seconds, from Ben Stoeger&apos;s book <cite>Skills and Drills</cite>.</li>
+        </ul>
       </GuideSection>
 
       <GuideSection id="5x5-drill" title="What is the 5x5 drill?">
-        <p>Five shots into a 5-inch circle at 5 yards in 5 seconds. It comes from Gila Hayes&apos;s book <cite>Personal Defense for Women</cite>, as a test of basic competence.</p>
-        <p>Claude Werner&apos;s harder version: shoot it clean five times in a row, 25 rounds. Don&apos;t confuse it with the IDPA 5x5 classifier, which is a different, 25-round course; see <a href="/guides/idpa-divisions-and-classes">IDPA divisions and classes</a>.</p>
+        <ul>
+          <li>Five shots into a 5-inch circle at 5 yards, in 5 seconds.</li>
+          <li>From Gila Hayes&apos;s book <cite>Personal Defense for Women</cite>.</li>
+          <li>Harder version: shoot it clean five times in a row.</li>
+        </ul>
+        <p>It&apos;s not the <a href="/guides/idpa-divisions-and-classes">IDPA 5x5 classifier</a>, which is a different course.</p>
       </GuideSection>
 
       <GuideSection id="doubles" title="What is a doubles drill?">
-        <p>Two shots fired as one quick pair at one spot, then a pause before the next pair. There&apos;s no single published standard for distance or par, so we don&apos;t give one.</p>
-        <p>What it trains: seeing the sights lift and return so the second shot lands with the first. Pick a distance and a target, keep them the same, and check both holes after every pair.</p>
+        <ul>
+          <li>Two quick shots at one spot, a pause, then the next pair.</li>
+          <li>It trains you to see the sights come back for the second shot.</li>
+          <li>There&apos;s no set distance or time. Pick yours and keep it.</li>
+        </ul>
       </GuideSection>
 
       <GuideSection title="How to run a drill so the times mean something">
         <ul>
-          <li>Keep everything the same: distance, target, start position and holster.</li>
-          <li>Count a run only if every hit is in the zone. A fast run with a miss is a miss.</li>
-          <li>Write it down every time: date, gun, time and hits. Progress shows over weeks, not one session.</li>
-          <li>Follow your range&apos;s rules. Many ranges don&apos;t allow drawing from the holster or turning.</li>
+          <li><b>Keep it the same:</b> distance, target, start position and holster.</li>
+          <li><b>Only count clean runs.</b> Fast with a miss is a miss.</li>
+          <li><b>Write it down:</b> date, gun, time and hits.</li>
+          <li><b>Ask your range</b> before you draw from a holster or turn.</li>
         </ul>
       </GuideSection>
       <ItemListJsonLd path="/drills" name={guide.title} items={drills.map((d) => ({ name: d.h1, path: guidePath(d), description: d.card }))} />

@@ -392,3 +392,224 @@ export function elPresidenteWebSvg() {
   body += t(-1.6, -1.8, "Start: back to the targets", "start", 800) + t(-1.6, -1.1, "hands above shoulders");
   return webSvg([-2, -2.5, D + 2 + 2.6 + 0.1, 2.5 + 2.5 + 1.5], body, "El Presidente setup from above: the shooter 10 yards from three targets 1 yard apart, back to the targets", fs);
 }
+
+// ---------------------------------------------------------------- B-27, FBI Q, B-8, zeroing grid
+// Shapes only, so the page, the one-third size sheet, the six taped sheets and
+// the poster all show the same drawing. Inches, centred on x = 0.
+
+/** NRA B-8 ring diameters: NRA Precision Pistol Rules 4.7 and 4.8. Black to the 9 ring. */
+export const b8Rings: [string, number][] = [["X", 1.695], ["10", 3.36], ["9", 5.54], ["8", 8], ["7", 11], ["6", 14.8], ["5", 19.68]];
+
+/** B-27 rings, width × height. Measured from printed targets: the NRA gives
+    no ring sizes we could find, so the pages say "about". */
+export const b27Rings: [string, number, number][] = [["X", 2.2, 3.1], ["10", 4, 6], ["9", 7.9, 11.8], ["8", 11.8, 17.7], ["7", 15.7, 23.6]];
+
+/** The FBI Q "bottle". Maker figures; printed ones differ by up to an inch. */
+export const fbiQ = { widthIn: 12, heightIn: 26, headIn: 6, taperIn: 6, bodyIn: 14 };
+
+type Shape = { ink: string; fill: string; sw: number };
+const PRINT: Shape = { ink: INK, fill: "#e4e2dc", sw: 0.07 };
+const WEB: Shape = { ink: W_INK, fill: W_PAPER, sw: 0.12 };
+
+/** Rings centred on 0,0; with the silhouette (a sketch, not to a spec) or without. */
+function b27Shape(s: Shape, silhouette: boolean) {
+  const body = silhouette
+    ? `<path d="M-2.4 -13.6 C-4.2 -15 -4.2 -21 0 -21 C4.2 -21 4.2 -15 2.4 -13.6 C2.6 -12.4 8.6 -11.6 9.6 -9.6 C10.4 -8 10.6 -2 10.4 4 L9.4 24 L-9.4 24 L-10.4 4 C-10.6 -2 -10.4 -8 -9.6 -9.6 C-8.6 -11.6 -2.6 -12.4 -2.4 -13.6 Z" fill="${s.fill}" stroke="${s.ink}" stroke-width="${s.sw}"/>`
+    : "";
+  const rings = [...b27Rings].reverse().map(([k, w, h]) =>
+    `<ellipse rx="${f(w / 2)}" ry="${f(h / 2)}" fill="${k === "10" ? W_WHITE_HEX : "none"}" stroke="${s.ink}" stroke-width="${k === "X" ? s.sw * 0.7 : s.sw}"/>`).join("");
+  const label = (t: string, y: number, size = 1) => `<text y="${f(y)}" text-anchor="middle" dominant-baseline="central" font-size="${size}" font-weight="800" fill="${s.ink}">${t}</text>`;
+  return body + rings + label("X", 0, 0.9) + label("10", 2.25, 0.8) + label("9", 4.4) + label("8", 7.3) + label("7", 10.3);
+}
+
+/** The bottle, centred on x = 0 with its top at y = 0. */
+function fbiQShape(s: Shape) {
+  const { widthIn: w, heightIn: h, headIn: head, taperIn: t } = fbiQ;
+  const p: [number, number][] = [[-head / 2, 0], [head / 2, 0], [head / 2, head], [w / 2, head + t], [w / 2, h], [-w / 2, h], [-w / 2, head + t], [-head / 2, head]];
+  return `<polygon points="${pts(p)}" fill="${s.fill}" stroke="${s.ink}" stroke-width="${s.sw}" stroke-linejoin="round"/>`;
+}
+
+/** Our own plain silhouette: head, shoulders, two chest circles and a head
+    oval. Centred on x = 0, top at y = 0. */
+export const silhouette = { widthIn: 15, heightIn: 26, chestIn: 8, centerIn: 4, chestY: 15 };
+function silhouetteShape(s: Shape) {
+  const { heightIn: h, chestIn, centerIn, chestY } = silhouette;
+  const line = `fill="${W_WHITE_HEX}" stroke="${s.ink}" stroke-width="${s.sw}"`;
+  return `<path d="M-1.9 7.6 C-3.9 6.2 -3.6 0 0 0 C3.6 0 3.9 6.2 1.9 7.6 C2 9 6.6 9 7.1 11.4 C7.5 13.2 7.5 15.5 7.5 17.5 L6.7 ${h} L-6.7 ${h} L-7.5 17.5 C-7.5 15.5 -7.5 13.2 -7.1 11.4 C-6.6 9 -2 9 -1.9 7.6 Z" fill="${s.fill}" stroke="${s.ink}" stroke-width="${s.sw}" stroke-linejoin="round"/>
+    <ellipse cy="3.9" rx="1.5" ry="2" ${line}/><circle cy="${chestY}" r="${chestIn / 2}" ${line}/><circle cy="${chestY}" r="${centerIn / 2}" ${line}/>`;
+}
+
+const W_WHITE_HEX = "#fff";
+const shapeSvg = (vb: [number, number, number, number], width: string, height: string, body: string, title: string) =>
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb.map(f).join(" ")}" width="${width}" height="${height}" role="img" aria-label="${title}" font-family="-apple-system, Helvetica, Arial, sans-serif"><title>${title}</title>${body}</svg>`;
+
+/** A silhouette target that is bigger than a sheet of paper, for the PDFs. */
+export const bigTargets = {
+  "b27-target": {
+    name: "B-27",
+    source: "Ring sizes measured from printed B-27 targets, so treat them as close, not exact",
+    notice: "Not affiliated with the NRA",
+    note: "Scoring rings only.",
+    shape: () => b27Shape(PRINT, false),
+    poster: () => b27Shape(PRINT, true),
+    /** Where the middle of the target sits, down from its own top. */
+    widthIn: 15.7,
+    heightIn: 23.6,
+    midY: 0,
+    posterMidY: -3.6,
+  },
+  "fbi-q-target": {
+    name: "FBI Q",
+    source: "Sizes from target makers; printed ones differ by up to an inch",
+    notice: "Not affiliated with the FBI",
+    note: "A hit inside the line counts.",
+    shape: () => fbiQShape(PRINT),
+    poster: () => fbiQShape(PRINT),
+    widthIn: fbiQ.widthIn,
+    heightIn: fbiQ.heightIn,
+    midY: fbiQ.heightIn / 2,
+    posterMidY: fbiQ.heightIn / 2,
+  },
+  "silhouette-target": {
+    name: "Silhouette",
+    source: "ZeroPoint's own drawing, not a copy of any maker's target",
+    notice: "Practice target",
+    note: "Aim for the middle circle.",
+    shape: () => silhouetteShape(PRINT),
+    poster: () => silhouetteShape(PRINT),
+    widthIn: silhouette.widthIn,
+    heightIn: silhouette.heightIn,
+    midY: silhouette.heightIn / 2,
+    posterMidY: silhouette.heightIn / 2,
+  },
+};
+export type BigTarget = keyof typeof bigTargets;
+
+/** One third size: a distance in yards becomes the same number of feet. */
+export function thirdSizeSvg(key: BigTarget) {
+  const t = bigTargets[key];
+  const w = t.widthIn + 0.4;
+  const h = t.heightIn + 0.4;
+  return shapeSvg([-w / 2, t.midY - h / 2, w, h], `${f(w / 3)}in`, `${f(h / 3)}in`, t.shape(), `${t.name} target, one third size`);
+}
+
+/** One of six 8" × 10" tiles, two across and three down, that make the full size. */
+export const tile = { w: 8, h: 10, cols: 2, rows: 3 };
+export function tileSvg(key: BigTarget, col: number, row: number) {
+  const t = bigTargets[key];
+  const x = -tile.w * (tile.cols / 2) + col * tile.w;
+  const y = t.midY - (tile.h * tile.rows) / 2 + row * tile.h;
+  return shapeSvg([x, y, tile.w, tile.h], `${tile.w}in`, `${tile.h}in`, t.shape(), `${t.name} target, part ${row * tile.cols + col + 1} of 6`);
+}
+
+/** Full size on one 24" × 36" sheet. */
+export const posterSize = { w: 24, h: 36 };
+export function posterSvg(key: BigTarget) {
+  const t = bigTargets[key];
+  return shapeSvg([-posterSize.w / 2, t.posterMidY - posterSize.h / 2, posterSize.w, posterSize.h], `${posterSize.w}in`, `${posterSize.h}in`, t.poster(), `${t.name} target, full size`);
+}
+
+/** The B-8 middle, rings X to 8, at full size on one Letter sheet. Centre at 4.25, 4.75. */
+export function b8Svg() {
+  const ring = (d: number, fill: string, stroke: string) => `<circle cx="4.25" cy="4.75" r="${f(d / 2)}" fill="${fill}" stroke="${stroke}" stroke-width="0.02"/>`;
+  const [x, ten, nine, eight] = b8Rings.map((r) => r[1]);
+  const label = (t: string, r: number, fill: string) => [-1, 1].map((s) => `<text x="${f(4.25 + s * r)}" y="4.75" text-anchor="middle" dominant-baseline="central" font-size="0.3" fill="${fill}">${t}</text>`).join("");
+  return shapeSvg([0, 0, 8.5, 9], "8.5in", "9in", ring(eight, "#fff", INK) + ring(nine, "#111", "#111") + ring(ten, "none", "#fff") + ring(x, "none", "#fff") + label("8", 3.4, INK) + label("9", 2.22, "#fff") + label("10", 1.26, "#fff") + `<text x="4.25" y="4.75" text-anchor="middle" dominant-baseline="central" font-size="0.3" fill="#fff">X</text>`, "B-8 target middle, rings X to 8, full size");
+}
+
+/** A 1" grid, 7" × 7", with a 1" aiming square: count squares to count inches. */
+export function zeroGridSvg(web = false) {
+  const ink = web ? W_INK : INK;
+  const line = web ? W_LINE : "#b9b6ad";
+  let body = "";
+  for (let i = -3.5; i <= 3.5; i++) body += `<path d="M${i} -3.5V3.5M-3.5 ${i}H3.5" stroke="${line}" stroke-width="0.02" fill="none"/>`;
+  body += `<path d="M0 -3.5V-0.5M0 0.5V3.5M-3.5 0H-0.5M0.5 0H3.5" stroke="${ink}" stroke-width="0.03" fill="none"/><rect x="-0.5" y="-0.5" width="1" height="1" fill="${web ? W_ORANGE : ink}"/>`;
+  if (web) return webSvg([-3.6, -3.6, 7.2, 7.2], body, "Zeroing target: a grid of 1 inch squares with a 1 inch square to aim at", 0.4);
+  return shapeSvg([-3.55, -3.55, 7.1, 7.1], "7.1in", "7.1in", body, "Zeroing target: a grid of 1 inch squares with a 1 inch square to aim at");
+}
+
+export function b27WebSvg() {
+  const d: WDim = { font: 1.5, tick: 0.5, sw: 0.12, gap: 0.6 };
+  return webSvg([-12.6, -23, 33.4, 51], b27Shape(WEB, true) + wdim(11.8, -11.8, 11.8, 11.8, `23.6" 7 ring`, "right", d) + wdim(-7.85, 25.6, 7.85, 25.6, `15.7"`, "below", d), "B-27 target: a silhouette with oval X, 10, 9, 8 and 7 rings", 1.5);
+}
+
+export function fbiQWebSvg() {
+  const d: WDim = { font: 1.3, tick: 0.45, sw: 0.1, gap: 0.5 };
+  return webSvg([-9.4, -2.8, 20.4, 31.6], fbiQShape(WEB) + wdim(-3, -0.9, 3, -0.9, `6"`, "above", d) + wdim(7.2, 0, 7.2, 26, `26"`, "right", d) + wdim(-6, 26.9, 6, 26.9, `12"`, "below", d) + wdim(-4.2, 0, -4.2, 6, `6"`, "left", d), "FBI Q target: a bottle outline about 26 inches tall and 12 inches wide, with a 6 inch head", 1.3);
+}
+
+export function b8WebSvg() {
+  const r = (k: string) => b8Rings.find((x) => x[0] === k)![1] / 2;
+  const c = (k: string, fill: string, stroke: string) => `<circle r="${f(r(k))}" fill="${fill}" stroke="${stroke}" stroke-width="0.04"/>`;
+  const t = (k: string, y: number, fill: string) => `<text y="${f(y)}" text-anchor="middle" dominant-baseline="central" font-weight="800" fill="${fill}">${k}</text>`;
+  const d: WDim = { font: 0.44, tick: 0.15, sw: 0.035, gap: 0.18 };
+  return webSvg([-4.2, -4.2, 8.4, 9.5], c("8", W_WHITE, W_INK) + c("9", W_INK, W_INK) + c("10", "none", W_WHITE) + c("X", "none", W_WHITE) + t("X", 0, W_WHITE) + t("10", 1.27, W_WHITE) + t("9", 2.22, W_WHITE) + t("8", 3.38, W_INK) + wdim(-4, 4.4, 4, 4.4, `8" across the 8 ring`, "below", d), "B-8 target middle: X, 10 and 9 rings in black, 8 ring in white, 8 inches across", 0.44);
+}
+
+export function silhouetteWebSvg() {
+  const d: WDim = { font: 1.3, tick: 0.45, sw: 0.1, gap: 0.5 };
+  const { widthIn: w, heightIn: h } = silhouette;
+  return webSvg([-10, -1, 24, 31], silhouetteShape(WEB) + wdim(9, 0, 9, h, `${h}"`, "right", d) + wdim(-w / 2, h + 1.2, w / 2, h + 1.2, `${w}"`, "below", d), `Silhouette practice target, ${h} inches tall and ${w} wide, with 8 inch and 4 inch circles on the chest`, 1.3);
+}
+
+// ---------------------------------------------------------------- One-sheet targets
+// Each prints at real size on one Letter sheet and fits a 7.5" wide box. The
+// gallery shows the same drawing, scaled down. Inches.
+
+type Sheet = { w: number; h: number; title: string; body: () => string };
+const txt = (x: number, y: number, t: string, size: number, fill = INK, weight = 700) =>
+  `<text x="${f(x)}" y="${f(y)}" text-anchor="middle" dominant-baseline="central" font-size="${size}" font-weight="${weight}" fill="${fill}">${t}</text>`;
+const grid = (w: number, h: number) => {
+  let g = "";
+  for (let x = 0; x <= w; x++) g += `M${x} 0V${h}`;
+  for (let y = 0; y <= h; y++) g += `M0 ${y}H${w}`;
+  return `<path d="${g}" stroke="#b9b6ad" stroke-width="0.015" fill="none"/>`;
+};
+const disc = (x: number, y: number, d: number, fill: string, stroke = INK, sw = 0.02) => `<circle cx="${f(x)}" cy="${f(y)}" r="${f(d / 2)}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`;
+
+/** Ring diameters of our bullseye, 10 to 6. Black to the 8 ring. */
+export const bullseyeRings: [number, number][] = [[10, 1.5], [9, 3], [8, 4.5], [7, 6], [6, 7.5]];
+
+/** Where a 25-yard group should land, inches under the aiming point. 50, 100
+    and 200: Shooting Illustrated's table. 36: our own calculation. */
+export const zeroAt25: [zero: number, low: number][] = [[36, 0.7], [50, 1.2], [100, 1.6], [200, 1.4]];
+
+export const sheets = {
+  "bullseye-target": {
+    w: 7.5, h: 7.5, title: "Bullseye target: rings 10 to 6, black in the middle",
+    body: () => {
+      const black = 4.5;
+      const rings = [...bullseyeRings].reverse().map(([, d]) => disc(3.75, 3.75, d, d === black ? "#111" : d > black ? "#fff" : "none", d < black ? "#fff" : INK)).join("");
+      return rings + bullseyeRings.map(([k, d]) => txt(3.75, 3.75 + (k === 10 ? 0 : d / 2 - 0.375), String(k), 0.26, d <= black ? "#fff" : INK)).join("");
+    },
+  },
+  "five-bullseye-target": {
+    w: 7.5, h: 7.7, title: "Five small bullseyes on one sheet",
+    body: () => [[1.3, 1.3], [6.2, 1.3], [3.75, 3.85], [1.3, 6.4], [6.2, 6.4]].map(([x, y], i) =>
+      disc(x, y, 2.5, "#fff") + disc(x, y, 1.75, "#fff") + disc(x, y, 1, "#111", "#111") + txt(x, y, String(i + 1), 0.36, "#fff")).join(""),
+  },
+  "rifle-sight-in-target": {
+    w: 7, h: 8, title: "Sight-in target: a grid of 1 inch squares with a 2 inch diamond",
+    body: () => grid(7, 8) + `<path d="M3.5 0V3M3.5 5V8M0 4H2.5M4.5 4H7" stroke="${INK}" stroke-width="0.03"/><path d="M3.5 3L4.5 4L3.5 5L2.5 4Z" fill="#111"/><path d="M3.5 3.6L3.9 4L3.5 4.4L3.1 4Z" fill="#fff"/>`,
+  },
+  "rifle-25-yard-zero-target": {
+    w: 7.4, h: 7.4, title: "25 yard zero target: four aiming squares, each with a circle where the group should land",
+    body: () => zeroAt25.map(([z, low], i) => {
+      const cx = 1.85 + (i % 2) * 3.7;
+      const cy = 1.35 + Math.floor(i / 2) * 3.7;
+      return `<rect x="${f(cx - 1.75)}" y="${f(cy - 1.25)}" width="3.5" height="3.5" rx="0.08" fill="#fff" stroke="#b9b6ad" stroke-width="0.015"/><path d="M${f(cx - 1.2)} ${f(cy)}H${f(cx + 1.2)}M${f(cx)} ${f(cy - 0.7)}V${f(cy)}" stroke="${INK}" stroke-width="0.015"/><rect x="${f(cx - 0.25)}" y="${f(cy - 0.25)}" width="0.5" height="0.5" fill="#111"/>${disc(cx, cy + low, 0.8, "none", INK, 0.03)}<circle cx="${f(cx)}" cy="${f(cy + low)}" r="0.03" fill="${INK}"/>${txt(cx, cy - 0.98, `${z}-yard zero`, 0.22)}${txt(cx + 1.08, cy + low, `${low}" low`, 0.16, MUTED, 400)}`;
+    }).join(""),
+  },
+  "tic-tac-toe-target": {
+    w: 7.2, h: 7.2, title: "Tic-tac-toe target: nine squares with a circle in each",
+    body: () => Array.from({ length: 9 }, (_, i) => disc(1.2 + (i % 3) * 2.4, 1.2 + Math.floor(i / 3) * 2.4, 1.6, "#fff") + disc(1.2 + (i % 3) * 2.4, 1.2 + Math.floor(i / 3) * 2.4, 0.45, "#de5412", "#de5412")).join("") + `<path d="M2.4 0V7.2M4.8 0V7.2M0 2.4H7.2M0 4.8H7.2" stroke="${INK}" stroke-width="0.08" stroke-linecap="round"/>`,
+  },
+} satisfies Record<string, Sheet>;
+export type SheetTarget = keyof typeof sheets;
+
+/** A one-sheet target at real size, or `thumb` for the page. */
+export function sheetSvg(key: SheetTarget, thumb = false) {
+  const t: Sheet = sheets[key];
+  const pad = 0.03;
+  return shapeSvg([-pad, -pad, t.w + 2 * pad, t.h + 2 * pad], thumb ? "100%" : `${f(t.w + 2 * pad)}in`, thumb ? "100%" : `${f(t.h + 2 * pad)}in`, t.body(), t.title);
+}

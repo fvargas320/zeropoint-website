@@ -25,30 +25,32 @@ export default function Page() {
 
       <GuideSection title="How to run the Bill Drill">
         <ol>
-          <li>Hang one target at 7 yards. Start holstered, hands in your chosen start position.</li>
-          <li>On the beep, draw and fire six shots at the A zone as fast as you can keep them there.</li>
-          <li>Note the time on the last shot and check every hole.</li>
-          <li>Six A hits is a clean run. Anything else isn&apos;t, however fast.</li>
+          <li><b>Set up.</b> One target at 7 yards. Gun holstered.</li>
+          <li><b>Draw on the beep.</b> Fire six shots at the A zone.</li>
+          <li><b>Check every hole.</b> Six A hits is a clean run.</li>
+          <li><b>Write it down.</b> Time, hits and date.</li>
         </ol>
-        <p>Track two numbers: your draw (beep to first shot) and your splits (time between shots). The draw is often where the time is.</p>
+        <p>Watch your draw time. It&apos;s often where the seconds are.</p>
       </GuideSection>
 
       <GuideSection title="How to score it">
-        <p>The standard is pass or fail: all six in the A zone, and your time. Write down the time and the hits for every run, clean or not, so you can see whether speed is costing you hits.</p>
-        <p>Want to see the size of the zone you&apos;re aiming at? The lower A zone on a USPSA target is 15 × 28 cm (5.91&quot; × 11.02&quot;); see <a href="/guides/uspsa-target-dimensions">USPSA target dimensions</a>.</p>
+        <ul>
+          <li><b>Clean run:</b> all six in the A zone. Your time is your score.</li>
+          <li><b>The A zone</b> is 5.91&quot; × 11.02&quot;. See <a href="/guides/uspsa-target-dimensions">USPSA target dimensions</a>.</li>
+          <li><b>Log every run,</b> clean or not.</li>
+        </ul>
       </GuideSection>
 
       <GuideSection title="Common Bill Drill mistakes">
         <ul>
-          <li>Chasing time with C hits. Slow down until it&apos;s clean, then speed up.</li>
-          <li>Shooting at a pace you can&apos;t see. If the shots go faster than your sights come back, hits wander.</li>
-          <li>Changing the start position between runs, so times stop comparing.</li>
-          <li>Skipping the misses in your log. Bad runs show what to fix.</li>
+          <li><b>Chasing time with C hits.</b> Get it clean, then speed up.</li>
+          <li><b>Outrunning your sights.</b> If you can&apos;t see them come back, slow down.</li>
+          <li><b>Changing your start position.</b> Your times stop comparing.</li>
         </ul>
       </GuideSection>
 
       <GuideSection title="Who created the Bill Drill?">
-        <p>It&apos;s usually credited to Bill Wilson, founder of Wilson Combat. Some accounts name Bill Jordan or Bill Rogers instead, and there&apos;s no published date for when it started.</p>
+        <p>Usually credited to Bill Wilson of Wilson Combat. Some accounts say Bill Jordan or Bill Rogers.</p>
       </GuideSection>
     </GuidePage>
   );

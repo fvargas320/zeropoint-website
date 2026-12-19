@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
+import { getAppHref } from "@/content/site";
 import styles from "@/components/guides/guides.module.css";
 import Image from "next/image";
 import { ItemListJsonLd } from "@/components/seo/app-json-ld";
@@ -17,7 +18,7 @@ export const metadata: Metadata = {
 export default function GuidesHub() {
   return (
     <>
-      <SiteHeader />
+      <SiteHeader ctaHref={getAppHref("guides")} />
       <main id="main">
         <div className={`wrap ${styles.page}`}>
           <header className={styles.head}>

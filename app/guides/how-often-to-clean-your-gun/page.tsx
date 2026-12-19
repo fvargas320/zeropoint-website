@@ -28,20 +28,29 @@ export default function Page() {
 
       <GuideSection title="A simple schedule">
         <ul>
-          <li><b>After every range day:</b> field strip, clean and lube. That&apos;s what most makers ask for.</li>
-          <li><b>Carry gun:</b> clean after every range trip, with a full teardown about once a year (NRA Shooting Illustrated).</li>
-          <li><b>After weather or a drop:</b> clean it the same day.</li>
-          <li><b>In the safe:</b> clean at least once a year, and up to monthly in damp or dusty conditions (Glock, CZ).</li>
-          <li><b>Lots of rounds in one day:</b> SIG&apos;s 500-round mark for the P320 is the only maker number we found.</li>
+          <li><b>After every range day:</b> field strip, clean and lube.</li>
+          <li><b>Carry gun:</b> the same, plus a full teardown about once a year.</li>
+          <li><b>After rain, dust or a drop:</b> clean it that day.</li>
+          <li><b>In the safe:</b> at least once a year, or monthly if it&apos;s damp or dusty.</li>
         </ul>
       </GuideSection>
 
       <GuideSection title="When to replace the recoil spring">
-        <p>None of the manuals we checked gives a general round count. NRA publications say a good spring should last at least 3,000 to 5,000 cycles, and that the better sign is how the gun runs: brass landing in a new place, or failures to feed or go into battery.</p>
+        <ul>
+          <li>The manuals we checked don&apos;t give a round count.</li>
+          <li>NRA publications say a good spring lasts at least 3,000 to 5,000 cycles.</li>
+          <li>Replace it if brass lands somewhere new, or the gun stops feeding or closing fully.</li>
+        </ul>
       </GuideSection>
 
       <GuideSection title="Track it by round count">
-        <p>The easy way to know when a gun is due: count the rounds. Log each range day in ZeroPoint and it adds the rounds to that gun and alerts you when maintenance is due. Its defaults: handgun 300 rounds, rifle 500, shotgun 250, rimfire 750.</p>
+        <p>Log each range day in ZeroPoint and it counts the rounds per gun, then tells you when cleaning is due. It starts you at:</p>
+        <ul>
+          <li>Handgun: 300 rounds</li>
+          <li>Rifle: 500</li>
+          <li>Shotgun: 250</li>
+          <li>Rimfire: 750</li>
+        </ul>
       </GuideSection>
     </GuidePage>
   );

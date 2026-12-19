@@ -51,7 +51,10 @@ export default function Page() {
       </GuideSection>
 
       <GuideSection title="Not included">
-        <p>Range Log (Bruzilla) and Gun Range Log by Train Factor haven&apos;t been updated in over two years. Range Day by T.REX ARMS is a drill and course tracker, and PractiScore Log a practice-run log, rather than range and inventory logs.</p>
+        <ul>
+          <li><b>Not updated in over two years:</b> Range Log (Bruzilla) and Gun Range Log by Train Factor.</li>
+          <li><b>Not a range log:</b> Range Day by T.REX ARMS (drills and courses) and PractiScore Log (practice runs).</li>
+        </ul>
       </GuideSection>
     </GuidePage>
   );

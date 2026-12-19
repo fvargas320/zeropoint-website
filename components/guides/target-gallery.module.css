@@ -1,0 +1,14 @@
+.grid.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 20px 0 0; padding: 0; list-style: none; }
+@media (min-width: 640px) { .grid.grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; } }
+@media (min-width: 960px) { .grid.grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.grid .item { display: flex; flex-direction: column; margin: 0; max-width: none; line-height: 1.4; }
+.grid .card { display: flex; flex: 1; flex-direction: column; padding: 12px 12px 14px; border-radius: var(--radius-lg); background: var(--surface); box-shadow: var(--shadow-card); color: var(--ink); font-weight: 400; text-decoration: none; transition: transform 0.2s var(--ease-out); }
+.grid .card:hover { transform: translateY(-2px); }
+.grid .card:active { transform: scale(0.98); }
+.grid .card:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.card img { display: block; width: 100%; height: auto; }
+.name { margin-top: 8px; font-weight: 800; letter-spacing: -0.01em; }
+.note { margin-top: 2px; color: var(--muted); font-size: var(--fs-small); }
+.get { display: inline-flex; align-items: center; gap: 6px; margin-top: auto; padding-top: 12px; font-size: var(--fs-small); font-weight: 800; }
+.grid .about { display: inline-flex; align-items: center; min-height: 48px; padding-inline: 12px; font-size: var(--fs-small); }
+@media (prefers-reduced-motion: reduce) { .grid .card { transition: none; } .grid .card:hover, .grid .card:active { transform: none; } }

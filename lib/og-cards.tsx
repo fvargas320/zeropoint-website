@@ -13,6 +13,14 @@ import { shareCard, type Art } from "./share-card";
 const guideLines: Record<string, string[]> = {
   "uspsa-target-dimensions": ["USPSA target", "dimensions."],
   "idpa-target-dimensions": ["IDPA target", "dimensions."],
+  "printable-shooting-targets": ["Free printable", "targets."],
+  "fun-shooting-targets": ["Fun targets,", "free to print."],
+  "rifle-zero-target": ["Rifle zero", "target, free."],
+  "silhouette-target": ["Silhouette", "target, free."],
+  "b27-target": ["B-27 target,", "free to print."],
+  "fbi-q-target": ["FBI Q target,", "free to print."],
+  "b8-target": ["B-8 target,", "free to print."],
+  "zero-a-pistol-red-dot": ["Zero your", "pistol red dot."],
   "practiscore-results": ["Read your", "match results."],
   "idpa-vs-uspsa": ["IDPA vs", "USPSA."],
   "uspsa-divisions": ["USPSA divisions,", "explained."],
@@ -30,14 +38,26 @@ const guideLines: Record<string, string[]> = {
   "mozambique-drill": ["The Mozambique", "drill."],
   "el-presidente": ["El", "Presidente."],
   "dot-torture": ["Dot", "Torture."],
+  "carry-permit-shooting-test": ["Carry permit", "shooting tests."],
+  "new-jersey-ccw-shooting-test": ["New Jersey CCW", "shooting test."],
+  "illinois-concealed-carry-shooting-test": ["Illinois carry", "shooting test."],
 };
 
 /** Guides with no hero art (their graphic is a tall infographic in the body)
     show a short list on a white card instead. */
 const guideLists: Record<string, string[]> = {
   "uspsa-classification": ["Classes and percentages", "How classifiers are scored", "Best 6 of your last 8", "How to move up"],
+  "rifle-zero-target": ["25, 36, 50 and 100 yards", "Where to hit at 25", "Clicks per inch", "1 inch grid"],
+  "silhouette-target": ["Full size at home", "Sizes compared", "B-27, B-29, FBI Q", "USPSA and IDPA"],
+  "b27-target": ["24 × 45 inch sheet", "Every ring size", "Full size at home", "States that use it"],
+  "fbi-q-target": ["26 × 12 inch bottle", "In or out, no rings", "Full size at home", "States that use it"],
+  "b8-target": ["Full size on one sheet", "10 ring: 3.36 inches", "Three drills"],
+  "zero-a-pistol-red-dot": ["Six steps", "Clicks per inch", "Which distance", "Free grid target"],
   "dominant-eye": ["Triangle test", "Pointing test", "Cross-dominant shooting"],
   "california-firearm-safety-certificate": ["30 questions, 23 to pass", "$25 for two tries", "Valid for 5 years", "Free practice test"],
+  "carry-permit-shooting-test": ["Rounds and distances", "Passing scores", "Which target", "State by state"],
+  "new-jersey-ccw-shooting-test": ["50 rounds", "3 to 15 yards", "40 hits to pass", "No time limit"],
+  "illinois-concealed-carry-shooting-test": ["30 rounds", "5, 7 and 10 yards", "21 hits to pass", "B-27 target"],
   "single-action-vs-double-action": ["Single action (SA)", "Double action (DA)", "DA/SA", "Double action only"],
 };
 
@@ -93,7 +113,7 @@ export function toolOg(slug: string) {
 export const guideOgAlt = (key: string) => {
   const g = byKey(key);
   const shown = guideLists[key] ? `a list: ${guideLists[key].join(", ")}` : lowerFirst(art[key]);
-  return `${g.h1}: a ZeroPoint ${g.section === "drills" ? "drill guide" : g.disclaimer ? "guide" : "guide for match shooters"}, shown with ${shown}.`;
+  return `${g.h1}: a ZeroPoint ${g.disclaimer ? "guide" : g.section === "drills" ? "drill guide" : "guide for match shooters"}, shown with ${shown}.`;
 };
 export const toolOgAlt = (slug: string) =>
   `${tools.find((x) => x.slug === slug)!.h1}: a free tool from ZeroPoint, with a worked example: ${toolCards[slug].example.says}.`;

@@ -41,8 +41,16 @@ Hub: https://www.zeropointlog.com/tools
 
 Hub: https://www.zeropointlog.com/guides. Full facts: https://www.zeropointlog.com/llms-full.txt
 
+- [Free printable shooting targets](https://www.zeropointlog.com/guides/printable-shooting-targets): 26 free PDFs, no sign-up: bullseyes, B-8, Dot Torture, rifle and pistol zero grids, full-size silhouettes and fun targets.
+- [Fun printable shooting targets](https://www.zeropointlog.com/guides/fun-shooting-targets): 16 one-sheet PDFs with a small game each: zombie, wild boar, royal flush, saloon bottles, steel plates, carnival ducks, alien, T. rex skeleton, tin cans, clay pigeons, bowling pins, pumpkins, Christmas ornaments, fruit, battleship, tic-tac-toe.
+- [Rifle zero target](https://www.zeropointlog.com/guides/rifle-zero-target): AR-15 at 25 yards, hit 0.7" low for a 36-yard zero (our calculation), 1.2" low for 50, 1.6" low for 100, 1.4" low for 200, then confirm at distance; clicks per inch by distance; 1-inch grid. Free PDFs.
+- [Silhouette target](https://www.zeropointlog.com/guides/silhouette-target): our own 15" × 26" silhouette with an 8" chest circle, free at full size on six Letter sheets; sizes of the B-27, B-29 (about 11.5" × 22" sheet), FBI Q, USPSA and IDPA targets.
 - [USPSA target dimensions](https://www.zeropointlog.com/guides/uspsa-target-dimensions): 45 × 75 cm (17.72" × 29.53"); lower A 15 × 28 cm; head A 10 × 5 cm. Free to-scale PDF.
 - [IDPA target dimensions](https://www.zeropointlog.com/guides/idpa-target-dimensions): 18 1/8" × 30 3/4"; 8" body -0 circle; 4" head -0 circle. Free to-scale PDF.
+- [B-27 target](https://www.zeropointlog.com/guides/b27-target): 24" × 45" sheet (B-27E about 22.5" × 35"); oval rings measured at about X 2.2" × 3.1", 10 4" × 6", 9 7.9" × 11.8", 8 11.8" × 17.7", 7 15.7" × 23.6"; used for Illinois, Missouri and Arkansas carry tests. Free full-size PDFs.
+- [FBI Q target](https://www.zeropointlog.com/guides/fbi-q-target): bottle about 26" tall × 12" wide with a 6" head, on a sheet about 23" × 35"; inside the line counts; used for New Jersey and Nebraska carry tests. Free full-size PDFs.
+- [B-8 target](https://www.zeropointlog.com/guides/b8-target): NRA ring diameters X 1.695", 10 3.36", 9 5.54", 8 8.00", 7 11.00", 6 14.80", 5 19.68"; black to the 9 ring. Free full-size PDF on one Letter sheet.
+- [How to zero a pistol red dot](https://www.zeropointlog.com/guides/zero-a-pistol-red-dot): five shots from a rest, measure, adjust, confirm; at 1 MOA a click about 10 clicks per inch at 10 yards, 6 at 15, 4 at 25. Free 1-inch grid target.
 - [How to find and read PractiScore results](https://www.zeropointlog.com/guides/practiscore-results)
 - [IDPA vs USPSA](https://www.zeropointlog.com/guides/idpa-vs-uspsa)
 - [USPSA divisions explained](https://www.zeropointlog.com/guides/uspsa-divisions): Carry Optics, Limited Optics, Production, PCC and the rest.
@@ -64,15 +72,29 @@ Hub: https://www.zeropointlog.com/drills (5x5, Blake Drill and doubles are secti
 - [Bill Drill](https://www.zeropointlog.com/drills/bill-drill): 6 shots from the holster, one target, 7 yards, A zone only; about 2 s is the common goal.
 - [El Presidente](https://www.zeropointlog.com/drills/el-presidente): 3 targets 1 yd apart at 10 yd, start facing away, 12 rounds with a reload; par 10 s. Free setup sheet.
 - [Dot Torture](https://www.zeropointlog.com/drills/dot-torture): 50 rounds on ten 2" dots at 3 yards, no time limit; pass = 50/50. Free printable target.
+- [Concealed carry shooting test by state](https://www.zeropointlog.com/drills/carry-permit-shooting-test): rounds, distances, target and passing score for New Jersey, Illinois, Tennessee, Missouri, Nebraska and Arkansas (enhanced license).
+- [New Jersey CCW shooting test (CCARE)](https://www.zeropointlog.com/drills/new-jersey-ccw-shooting-test): 50 rounds, 10 each at 3, 5, 7, 10 and 15 yards from a concealed holster, FBI Q target, untimed, 40 hits (80%) to pass. Score calculator and free score sheet.
+- [Illinois concealed carry shooting test (CCL)](https://www.zeropointlog.com/drills/illinois-concealed-carry-shooting-test): 30 rounds, 10 each at 5, 7 and 10 yards, B-27 target, 21 hits (70%) to pass. Score calculator and free score sheet.
 
 ## Printables
 
+- All free targets: https://www.zeropointlog.com/guides/printable-shooting-targets
+- All 16 fun targets in one PDF: https://www.zeropointlog.com/printables/fun-targets-pack.pdf
+- Rifle zero at 25 yards: https://www.zeropointlog.com/printables/rifle-25-yard-zero-target.pdf; 1-inch sight-in grid: https://www.zeropointlog.com/printables/rifle-sight-in-target.pdf
+- Bullseye: https://www.zeropointlog.com/printables/bullseye-target.pdf; five bullseyes: https://www.zeropointlog.com/printables/five-bullseye-target.pdf
+- Silhouette: https://www.zeropointlog.com/printables/silhouette-target-six-sheets.pdf (six Letter sheets, full size), silhouette-target-poster.pdf (24" × 36"), silhouette-target-one-sheet.pdf (one third size)
 - USPSA target, to scale: https://www.zeropointlog.com/printables/uspsa-target-dimensions.pdf
 - IDPA target, to scale: https://www.zeropointlog.com/printables/idpa-target-dimensions.pdf
+- B-27 target: https://www.zeropointlog.com/printables/b27-target-six-sheets.pdf (six Letter sheets, full size), b27-target-poster.pdf (24" × 36"), b27-target-one-sheet.pdf (one third size)
+- FBI Q target: https://www.zeropointlog.com/printables/fbi-q-target-six-sheets.pdf (six Letter sheets, full size), fbi-q-target-poster.pdf (24" × 36"), fbi-q-target-one-sheet.pdf (one third size)
+- B-8 target, full size on one Letter sheet: https://www.zeropointlog.com/printables/b8-target.pdf
+- Red dot zeroing target: https://www.zeropointlog.com/printables/red-dot-zero-target.pdf
 - USPSA classification chart: https://www.zeropointlog.com/printables/uspsa-classification-chart.pdf
 - Steel Challenge classification chart: https://www.zeropointlog.com/printables/steel-challenge-classification-chart.pdf
 - Dot Torture target: https://www.zeropointlog.com/printables/dot-torture-target.pdf
 - El Presidente setup sheet: https://www.zeropointlog.com/printables/el-presidente-setup.pdf
+- New Jersey carry test score sheet: https://www.zeropointlog.com/printables/new-jersey-carry-test-score-sheet.pdf
+- Illinois carry test score sheet: https://www.zeropointlog.com/printables/illinois-carry-test-score-sheet.pdf
 
 ## Get it
 

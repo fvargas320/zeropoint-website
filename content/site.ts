@@ -38,6 +38,11 @@ export const appStorePpids = {
 } as const;
 export type ProductPage = keyof typeof appStorePpids;
 
+/** Where the header's Get the app goes on a page with no download section: a
+    phone opens its own store with the page's campaign, a computer opens /get. */
+export const getAppHref = (campaign: string, ppid?: string) =>
+  `/dl?via=header&c=${encodeURIComponent(campaign)}${ppid ? `&ppid=${ppid}` : ""}`;
+
 /** The App Store link with a campaign and, for a page with its own custom
     product page, its `ppid`. A campaign is the token (`ct`) plus the provider
     token (`pt`) and `mt=8`, the form App Analytics counts. The click handler

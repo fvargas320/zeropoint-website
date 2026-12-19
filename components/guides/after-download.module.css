@@ -1,0 +1,22 @@
+.card {
+  position: fixed; z-index: 30; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); left: 12px;
+  padding: 20px; border-radius: var(--radius-lg); background: var(--surface);
+  box-shadow: 0 24px 60px -18px #0006, var(--shadow-card);
+  visibility: hidden; translate: 0 calc(100% + 32px);
+  transition: translate 0.25s var(--ease-out), visibility 0s 0.25s;
+  --stores-gap: 16px;
+}
+.card[data-show] { visibility: visible; translate: 0 0; transition: translate 0.25s var(--ease-out), visibility 0s; }
+.title { padding-right: 44px; font-size: var(--fs-h3); font-weight: 800; letter-spacing: -0.015em; }
+.line { margin-top: 4px; padding-right: 24px; line-height: 1.45; }
+.close { position: absolute; top: 8px; right: 8px; display: grid; place-items: center; width: 48px; height: 48px; border: 0; border-radius: 50%; background: transparent; color: var(--ink); cursor: pointer; }
+.close:hover { background: #0000000f; }
+.close:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
+/* A computer gets the code to scan, not two store buttons. */
+@media (min-width: 960px) {
+  .card { right: 24px; bottom: 24px; left: auto; width: 360px; }
+  :global(html[data-platform="desktop"]) .card > [data-placement] { display: none; }
+  .card > [data-track-view] { margin-top: 14px; padding: 0; box-shadow: none; }
+}
+:global(html[data-menu]) .card { display: none; }
+@media (prefers-reduced-motion: reduce) { .card, .card[data-show] { transition: none; } }

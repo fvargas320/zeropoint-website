@@ -17,22 +17,26 @@ export default function Page() {
           caption="Two quick eye dominance tests"
           head={["Test", "How to do it", "Your dominant eye is"]}
           rows={[
-            ["Triangle test (Miles or Porta test)", "Arms straight, overlap your hands to make a small triangle, center a distant object in it with both eyes open, then close one eye", "The open eye, if the object stays centered. If it jumps out, it's the closed eye."],
+            ["Triangle test (Miles or Porta test)", "Center a distant object in a small triangle made by your hands, then close one eye", "The open eye, if the object stays centered"],
             ["Pointing test", "Point at a distant object with both eyes open, then close each eye in turn", "The eye that keeps your finger on the object"],
           ]}
           note="Do each test 2 to 3 times."
         />
         <GuideFigure {...guideFigures["dominant-eye"]} />
         <ol>
-          <li><b>Make a triangle.</b> Hold your arms straight out and overlap your hands to make a small triangle.</li>
-          <li><b>Center an object.</b> With both eyes open, center a distant object in the triangle.</li>
-          <li><b>Close one eye.</b> If the object stays centered, the open eye is dominant. If it jumps out, the closed eye is. Repeat with the other eye.</li>
+          <li><b>Make a triangle.</b> Arms straight out, hands overlapped, small gap in the middle.</li>
+          <li><b>Center an object.</b> Keep both eyes open and pick something far away.</li>
+          <li><b>Close one eye.</b> Object stays centered? Your open eye is dominant. Jumps out? It&apos;s the closed one.</li>
         </ol>
       </GuideSection>
 
       <GuideSection title="What is cross-dominant?">
-        <p>About two in three people are right-eye dominant. Most of the rest are left-eye dominant, and a few have no clear dominant eye.</p>
-        <p>Your dominant eye is not always on the same side as your dominant hand. When they differ, such as a right-handed shooter with a dominant left eye, that is called cross-dominance.</p>
+        <p>Your dominant eye and dominant hand are on opposite sides, like a right-handed shooter with a dominant left eye.</p>
+        <ul>
+          <li>About two in three people are right-eye dominant.</li>
+          <li>Most of the rest are left-eye dominant.</li>
+          <li>A few have no clear dominant eye.</li>
+        </ul>
       </GuideSection>
 
       <GuideSection title="How do you shoot cross-dominant?">
@@ -40,14 +44,17 @@ export default function Page() {
           caption="Cross-dominant shooting"
           head={["Gun", "What most shooters do"]}
           rows={[
-            ["Handgun, two-handed grip", "Keep your strong hand and bring the sights to your dominant eye: move the gun a little toward it."],
-            ["Rifle or shotgun", "Shoulder the gun on your dominant eye's side, or block the dominant eye with a small piece of tape on that lens of your shooting glasses."],
+            ["Handgun, two-handed grip", "Keep your strong hand. Move the gun a little toward your dominant eye."],
+            ["Rifle or shotgun", "Shoulder it on your dominant eye's side, or put a small piece of tape over that eye's lens."],
           ]}
         />
       </GuideSection>
 
       <GuideSection title="What if the tests disagree?">
-        <p>Do each test 2 to 3 times. If the tests give different answers, or one eye is weak, see an eye doctor. This guide is not medical advice.</p>
+        <ul>
+          <li>Do each test 2 to 3 times.</li>
+          <li>Still different, or one eye is weak? See an eye doctor.</li>
+        </ul>
       </GuideSection>
     </GuidePage>
   );
