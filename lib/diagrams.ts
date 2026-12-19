@@ -574,8 +574,6 @@ export const bullseyeRings: [number, number][] = [[10, 1.5], [9, 3], [8, 4.5], [
     and 200: Shooting Illustrated's table. 36: our own calculation. */
 export const zeroAt25: [zero: number, low: number][] = [[36, 0.7], [50, 1.2], [100, 1.6], [200, 1.4]];
 
-export const battleships: [x: number, y: number, len: number, down?: boolean][] = [[0, 0, 4], [5, 1, 3, true], [1, 2, 3], [3, 4, 2], [0, 4, 2, true]];
-
 export const sheets = {
   "bullseye-target": {
     w: 7.5, h: 7.5, title: "Bullseye target: rings 10 to 6, black in the middle",
@@ -604,12 +602,7 @@ export const sheets = {
   },
   "tic-tac-toe-target": {
     w: 7.2, h: 7.2, title: "Tic-tac-toe target: nine squares with a circle in each",
-    body: () => Array.from({ length: 9 }, (_, i) => disc(1.2 + (i % 3) * 2.4, 1.2 + Math.floor(i / 3) * 2.4, 1.6, "#e4e2dc")).join("") + `<path d="M2.4 0V7.2M4.8 0V7.2M0 2.4H7.2M0 4.8H7.2" stroke="${INK}" stroke-width="0.08" stroke-linecap="round"/>`,
-  },
-  "battleship-target": {
-    w: 7.2, h: 7.2, title: "Battleship target: five ships on a six by six grid",
-    body: () => Array.from({ length: 36 }, (_, i) => `<rect x="${f((i % 6) * 1.2)}" y="${f(Math.floor(i / 6) * 1.2)}" width="1.2" height="1.2" fill="#fff" stroke="#b9b6ad" stroke-width="0.02"/>`).join("") +
-      battleships.map(([x, y, n, down]) => `<rect x="${f(x * 1.2 + 0.15)}" y="${f(y * 1.2 + 0.15)}" width="${f((down ? 1 : n) * 1.2 - 0.3)}" height="${f((down ? n : 1) * 1.2 - 0.3)}" rx="0.45" fill="#e4e2dc" stroke="${INK}" stroke-width="0.03"/>${Array.from({ length: n }, (_, i) => disc((x + (down ? 0 : i) + 0.5) * 1.2, (y + (down ? i : 0) + 0.5) * 1.2, 0.4, "#111")).join("")}`).join(""),
+    body: () => Array.from({ length: 9 }, (_, i) => disc(1.2 + (i % 3) * 2.4, 1.2 + Math.floor(i / 3) * 2.4, 1.6, "#fff") + disc(1.2 + (i % 3) * 2.4, 1.2 + Math.floor(i / 3) * 2.4, 0.45, "#de5412", "#de5412")).join("") + `<path d="M2.4 0V7.2M4.8 0V7.2M0 2.4H7.2M0 4.8H7.2" stroke="${INK}" stroke-width="0.08" stroke-linecap="round"/>`,
   },
 } satisfies Record<string, Sheet>;
 export type SheetTarget = keyof typeof sheets;
@@ -619,10 +612,4 @@ export function sheetSvg(key: SheetTarget, thumb = false) {
   const t: Sheet = sheets[key];
   const pad = 0.03;
   return shapeSvg([-pad, -pad, t.w + 2 * pad, t.h + 2 * pad], thumb ? "100%" : `${f(t.w + 2 * pad)}in`, thumb ? "100%" : `${f(t.h + 2 * pad)}in`, t.body(), t.title);
-}
-
-/** A big target as a small picture for the gallery. */
-export function bigThumbSvg(key: BigTarget) {
-  const t = bigTargets[key];
-  return shapeSvg([-t.widthIn / 2 - 0.2, t.midY - t.heightIn / 2 - 0.2, t.widthIn + 0.4, t.heightIn + 0.4], "100%", "100%", t.shape(), `${t.name} target`);
 }

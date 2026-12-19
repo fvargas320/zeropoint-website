@@ -43,7 +43,7 @@ export const resourcesNav: MenuLink[] = [
   { href: "/guides", label: "All guides", note: "Targets, divisions, classes and results" },
   { href: "/tools", label: "Free calculators", note: "Hit factor, power factor, classification" },
   { href: "/drills", label: "Pistol drills", note: "Bill Drill, El Presidente, Dot Torture, par times" },
-  { href: "/guides/printable-shooting-targets", label: "Printable targets", note: "23 free PDFs, from bullseyes to zombies" },
+  { href: "/guides/printable-shooting-targets", label: "Printable targets", note: "26 free PDFs, from bullseyes to zombies" },
   { href: "/guides/uspsa-target-dimensions", label: "Target dimensions", note: "USPSA and IDPA, with free to-scale PDFs" },
   { href: "/guides/practiscore-results", label: "Reading PractiScore results", note: "Hit factor, stage points and percent" },
   { href: "/guides/idpa-vs-uspsa", label: "IDPA vs USPSA", note: "Scoring, divisions and classes side by side" },

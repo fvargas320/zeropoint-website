@@ -6,7 +6,7 @@ import { targetsGuide as guide } from "@/content/guides";
 
 export const metadata = guideMetadata(guide);
 
-const fun = { id: "fun", title: "Fun targets", line: "Each has its own little game.", items: funGallery.slice(0, 6) };
+const fun = { id: "fun", title: "Fun targets", line: "Each has its own game.", items: funGallery.slice(0, 6) };
 
 export default function Page() {
   return (

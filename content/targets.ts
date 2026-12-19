@@ -6,17 +6,21 @@ export type FunTarget = { slug: string; name: string; rule: string; alt: string 
 /** The drawn targets: our own art (fal.ai GPT Image 2.5 flare, sources in
     assets/print/fun), one Letter sheet each, with a one-line game. */
 export const funTargets: FunTarget[] = [
-  { slug: "zombie", name: "Zombie", rule: "Head circle 10, chest circle 5, anywhere else 1.", alt: "a cartoon zombie with a circle on its forehead and one on its chest" },
-  { slug: "ducks", name: "Duck gallery", rule: "Twelve ducks, twelve shots. White dot 2, duck 1.", alt: "three rows of four orange ducks, each with a white dot" },
-  { slug: "robot", name: "Robot", rule: "Five white dials, five shots. Shut it down.", alt: "a tin robot with five white dials to aim at" },
-  { slug: "cans", name: "Tin cans", rule: "Six cans, six shots. Start at the top.", alt: "six tin cans stacked in a pyramid on a wooden rail" },
-  { slug: "trex", name: "T. rex", rule: "Two shots each: head, chest, leg. White circles score 10.", alt: "a cartoon T. rex with circles on its head, chest and leg" },
-  { slug: "pins", name: "Bowling pins", rule: "Six pins, six shots. Hit them all for a strike.", alt: "six bowling pins in two rows" },
-  { slug: "aliens", name: "Aliens", rule: "Aliens score 1, the saucer 3. Ten shots.", alt: "a flying saucer above five one-eyed aliens" },
-  { slug: "balloons", name: "Balloons", rule: "Pop all nine. Fewest shots wins.", alt: "nine balloons in three sizes" },
-  { slug: "fruit", name: "Fruit stand", rule: "Call a fruit, then hit it. Miss, and your friend calls.", alt: "nine fruits in a three by three grid" },
-  { slug: "ornaments", name: "Christmas tree", rule: "Nine ornaments, nine shots. The star is worth 5.", alt: "a Christmas tree with nine round ornaments and a star" },
-  { slug: "pumpkins", name: "Pumpkins", rule: "One shot in each, smallest first.", alt: "five carved pumpkins with funny faces" },
+  { slug: "zombie", name: "Zombie", rule: "Head ring 10, chest ring 5, anywhere else 1.", alt: "an engraved zombie with a ring on its forehead and one on its chest" },
+  { slug: "boar", name: "Wild boar", rule: "Five shots. Inside the ring 10, the body 5.", alt: "an engraved wild boar, side on, with a ring behind the shoulder" },
+  { slug: "cards", name: "Royal flush", rule: "Five cards, five shots. Hit every dot to win the hand.", alt: "five worn playing cards, ten to ace of spades, each with an orange dot" },
+  { slug: "bottles", name: "Saloon bottles", rule: "Six bottles, six shots. Dot 2, glass 1.", alt: "six old glass bottles on two wooden shelves" },
+  { slug: "plates", name: "Steel plates", rule: "Big to small. Miss one and start over.", alt: "six round steel plates hanging on chains, in three sizes" },
+  { slug: "ducks", name: "Carnival ducks", rule: "Twelve ducks, twelve shots. Dot 2, duck 1.", alt: "three rows of four iron shooting gallery ducks" },
+  { slug: "alien", name: "Alien", rule: "Head ring 10, chest ring 5, anywhere else 1.", alt: "an engraved grey alien with a ring on its forehead and one on its chest" },
+  { slug: "trex", name: "T. rex skeleton", rule: "Two shots each: skull, ribs, hip. Dots score 10.", alt: "a T. rex skeleton with dots on its skull, ribs and hip" },
+  { slug: "cans", name: "Tin cans", rule: "Six cans, six shots. Start at the top.", alt: "six dented tin cans stacked on a fence beam" },
+  { slug: "clays", name: "Clay pigeons", rule: "Six clays, two seconds each.", alt: "six clay pigeons in flight, one of them breaking" },
+  { slug: "pins", name: "Bowling pins", rule: "Six pins, six shots. Hit them all for a strike.", alt: "six worn wooden bowling pins in two rows" },
+  { slug: "pumpkins", name: "Pumpkins", rule: "One shot in each, smallest first.", alt: "five carved pumpkins with jagged, glowing faces" },
+  { slug: "ornaments", name: "Christmas ornaments", rule: "Nine ornaments, nine shots.", alt: "nine engraved glass Christmas ornaments on strings" },
+  { slug: "fruit", name: "Fruit", rule: "Call a fruit, then hit it. Miss, and your friend calls.", alt: "nine engraved fruits in a three by three grid" },
+  { slug: "battleship", name: "Battleship", rule: "Hit all 17 dots to sink five ships. Fewest shots wins.", alt: "five warships in side view with 17 orange dots" },
 ];
 
 export type GalleryTarget = { slug: string; file: string; name: string; note: string; alt: string; /** Its own page, when it has one. */ guide?: string };
@@ -33,7 +37,6 @@ export const zeroTargets: GalleryTarget[] = [
 export const funGallery: GalleryTarget[] = [
   ...funTargets.map((t) => ({ slug: `${t.slug}-target`, file: page(`${t.slug}-target`), name: t.name, note: t.rule, alt: t.alt })),
   { slug: "tic-tac-toe-target", file: page("tic-tac-toe-target"), name: "Tic-tac-toe", note: "Two players, one shot a turn.", alt: "a tic-tac-toe board with a circle in each square" },
-  { slug: "battleship-target", file: page("battleship-target"), name: "Battleship", note: "Sink five ships. Fewest shots wins.", alt: "five ships on a six by six grid" },
 ];
 
 export const targetGroups: TargetGroup[] = [

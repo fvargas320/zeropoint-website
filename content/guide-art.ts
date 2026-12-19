@@ -39,8 +39,8 @@ export const guideArt: Record<string, { src: StaticImageData; alt: string }> = {
   "mozambique-drill": { src: mozambiqueDrill, alt: "A plain tan cardboard target taped at the top, with two bullet holes in the body and one in the head, and three brass casings in front." },
   "el-presidente": { src: elPresidente, alt: "Three tan cardboard practical-shooting targets on wooden stakes in a row, each with two bullet holes in the body." },
   "dot-torture": { src: dotTorture, alt: "A white paper target with ten black dots in two rows, stapled to a cardboard backer, with holes in the dots, a roll of masking tape and brass casings." },
-  "fun-shooting-targets": { src: funShootingTargets, alt: "Three printed paper targets fanned out: carnival ducks, a cartoon zombie in front, and a T. rex." },
-  "printable-shooting-targets": { src: printableShootingTargets, alt: "Three printed paper targets fanned out: a rifle sight-in grid, a bullseye in front, and a tin robot." },
+  "fun-shooting-targets": { src: funShootingTargets, alt: "Three printed paper targets fanned out: old saloon bottles, an engraved zombie in front, and a royal flush." },
+  "printable-shooting-targets": { src: printableShootingTargets, alt: "Three printed paper targets fanned out: a rifle sight-in grid, a bullseye in front, and hanging steel plates." },
   "guides-hub": { src: guidesHub, alt: "A fanned stack of tan reference cards with simple target and cartridge drawings, taped together, beside a single brass casing." },
 };
 

@@ -323,7 +323,6 @@ const oneSheets: [key: SheetTarget, title: string, line: string, extra?: string]
   ["rifle-sight-in-target", "Rifle sight-in target", "Every square is 1 inch. Shoot 3, find the middle of the group, count squares to the center.", "At 100 yards, 1 square is about 1 MOA: <b>4 clicks</b> on a ¼ MOA scope, <b>2 clicks</b> on a ½ MOA red dot."],
   ["rifle-25-yard-zero-target", "AR-15 zero target, for 25 yards", "Pick your zero. Aim at the square. Turn your sight until the group lands in the circle.", "To move a hit 1 inch at 25 yards: <b>8 clicks</b> at ½ MOA, <b>15 clicks</b> at ¼ MOA. Then confirm at the real distance."],
   ["tic-tac-toe-target", "Tic-tac-toe", "Two players, one shot a turn. First to hit three circles in a row wins.", "Take turns on one lane, and mark your hits with your initial."],
-  ["battleship-target", "Battleship", "Hit every black dot to sink all five ships. Fewest shots wins.", "Player 1 ______ shots &nbsp;&nbsp; Player 2 ______ shots"],
 ];
 const games: string[] = [];
 for (const [key, title, line, extra] of oneSheets) {
@@ -334,7 +333,7 @@ for (const [key, title, line, extra] of oneSheets) {
           ${extra ? `<p style="margin-top:9pt;text-align:center">${extra}</p>` : ""}
           ${await foot(zero ? "For .223/5.56, 55 to 62 gr, 16 inch barrel, sight 2.5 to 3 inches over the bore" : "Print at 100%, not “fit to page”", key, "Follow your range's rules")}
         </section>`;
-  if (key === "tic-tac-toe-target" || key === "battleship-target") games.push(sheet);
+  if (key === "tic-tac-toe-target") games.push(sheet);
   print(key, html([sheet], "8.5in 11in"));
 }
 
