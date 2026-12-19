@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
 import { Children } from "react";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
+import { LazyImage } from "@/components/media/lazy-image";
 import { FaqList } from "@/components/sections/faq-list";
 import { ArticleJsonLd, FaqJsonLd } from "@/components/seo/app-json-ld";
 import { AppCard } from "@/components/sections/app-card/app-card";
 import { HandoffCard } from "@/components/sections/handoff-card/handoff-card";
 import { guideCards } from "@/content/app-cards";
-import { guideArt } from "@/content/guide-art";
+import { guideArt, guideFigures } from "@/content/guide-art";
 import { allGuides, guidePath, type Guide } from "@/content/guides";
 import { appStorePpids } from "@/content/site";
 import styles from "./guides.module.css";
@@ -86,7 +87,7 @@ export function GuidePage({ guide, children }: { guide: Guide; children: React.R
         <FaqList items={guide.faq} title="Questions." eyebrow="" />
       </main>
       <SiteFooter />
-      <ArticleJsonLd path={path} headline={guide.h1} description={guide.description} published={guide.published} updated={guide.updated} image={art ? art.src.src : undefined} about={guide.about} />
+      <ArticleJsonLd path={path} headline={guide.h1} description={guide.description} published={guide.published} updated={guide.updated} image={(art ?? guideFigures[guide.art ?? guide.slug])?.src.src} about={guide.about} />
       <FaqJsonLd items={guide.faq} />
     </>
   );
@@ -134,6 +135,17 @@ export function GuideTable({ caption, head, rows, note }: { caption: string; hea
         </tbody>
       </table>
       {note && <figcaption>{note}</figcaption>}
+    </figure>
+  );
+}
+
+/** A tall infographic in the guide body: full body width up to about 560px,
+    centred, with a one-line caption. The page repeats its text in HTML. */
+export function GuideFigure({ src, alt, caption }: { src: StaticImageData; alt: string; caption: string }) {
+  return (
+    <figure className={styles.figure}>
+      <LazyImage src={src} alt={alt} sizes="(min-width: 640px) 560px, calc(100vw - 40px)" frameClassName={styles.figureFrame} className={styles.figureImage} />
+      <figcaption>{caption}</figcaption>
     </figure>
   );
 }

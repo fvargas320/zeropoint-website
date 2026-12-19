@@ -12,7 +12,7 @@ const pages: [path: string, updated: string, priority: number][] = [
   ["/uspsa", "2026-12-10", 0.8],
   ["/tools", "2026-12-10", 0.7],
   ...tools.map((t): [string, string, number] => [`/tools/${t.slug}`, t.updated ?? "2026-12-07", 0.7]),
-  ["/guides", "2026-12-10", 0.7],
+  ["/guides", "2026-12-15", 0.7],
   ...guides.map((g): [string, string, number] => [`/guides/${g.slug}`, g.updated, 0.7]),
   ["/drills", "2026-12-10", 0.7],
   ...drills.map((g): [string, string, number] => [guidePath(g), g.updated, 0.7]),

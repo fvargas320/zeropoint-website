@@ -242,7 +242,7 @@ export const uspsaDivisionsGuide: Guide = {
     { q: "Can I shoot 9mm major?", a: "Only in Open (bullet at least 112 grains) or Revolver. Limited, Limited-10 and Single-Stack need .40, 10mm or .357 SIG for major." },
     { q: "What happens if my ammo fails the chronograph?", a: "Under major but at least 125, you're scored minor for the whole match. Under 125, you can keep shooting but not for score." },
   ],
-  related: ["idpa-vs-uspsa", "uspsa-target-dimensions", "steel-challenge"],
+  related: ["idpa-vs-uspsa", "uspsa-target-dimensions", "steel-challenge", "single-action-vs-double-action"],
 };
 
 export const cleaningGuide: Guide = {
@@ -320,6 +320,58 @@ export const resultsAppsGuide: Guide = {
   related: ["best-shooting-log-apps", "practiscore-results", "idpa-vs-uspsa"],
 };
 
+const BASICS_DATE = "checked December 15, 2026";
+
+export const dominantEyeGuide: Guide = {
+  slug: "dominant-eye",
+  title: "How to find your dominant eye: 2 quick tests",
+  description: "How to find your dominant eye with two quick tests, what cross-dominant means, and how to aim a handgun, rifle or shotgun when your eye and hand differ.",
+  eyebrow: "Shooting basics",
+  h1: "How to find your dominant eye",
+  crumb: "Dominant eye",
+  answer: "Make a small triangle with your hands at arm's length, center a distant object in it with both eyes open, then close one eye. If the object stays centered, the open eye is your dominant eye; if it jumps out, the closed eye is.",
+  rules: `Cleveland Clinic, American Academy of Ophthalmology and NRA publications, ${BASICS_DATE}`,
+  about: "Eye dominance in shooting",
+  card: "Two quick tests, what cross-dominant means, and how to aim with it.",
+  published: "2026-12-15",
+  updated: "2026-12-15",
+  handoff: { title: "All your shooting, ", accent: "one app.", line: "Matches, range days, ammo and gear.", screen: "home" },
+  faq: [
+    { q: "How do I know which eye is dominant?", a: "Center a distant object in a small triangle made with your hands, both eyes open, then close one eye. The eye that keeps the object centered is dominant." },
+    { q: "How common is right-eye dominance?", a: "About two in three people are right-eye dominant. Most of the rest are left-eye dominant, and a few have no clear dominant eye." },
+    { q: "What does cross-dominant mean?", a: "Your dominant eye is on the other side from your dominant hand, such as a right-handed shooter with a dominant left eye." },
+    { q: "Should a cross-dominant shooter switch hands with a pistol?", a: "Usually not. Most keep their strong hand and bring the sights to the dominant eye, by moving the gun a little toward it." },
+    { q: "How do I shoot a rifle or shotgun if I'm cross-dominant?", a: "Shoulder the gun on your dominant eye's side, or block the dominant eye with a small piece of tape on that lens of your shooting glasses." },
+    { q: "Why do the tests give me different answers?", a: "Do each test 2 to 3 times. If the answer keeps changing or one eye is weak, see an eye doctor." },
+  ],
+  related: ["single-action-vs-double-action", "drills-hub", "best-shooting-log-apps"],
+};
+
+export const triggerActionGuide: Guide = {
+  slug: "single-action-vs-double-action",
+  title: "Single action vs double action triggers (DA/SA)",
+  description: "Single action vs double action triggers explained: what each trigger does, how the pull differs, DA/SA and double action only, with examples.",
+  eyebrow: "Triggers",
+  h1: "Single action vs double action",
+  crumb: "Single vs double action",
+  answer: "A single action (SA) trigger only releases a hammer that is already cocked, so the pull is short and light. A double action (DA) trigger cocks the hammer and then releases it, so the pull is longer and heavier; DA/SA pistols fire the first shot double action and the rest single action.",
+  rules: `maker product pages (Beretta, SIG Sauer, CZ, Glock) and NRA publications, ${BASICS_DATE}`,
+  about: "Single-action and double-action triggers",
+  card: "What each trigger does, side by side, with DA/SA and double action only.",
+  published: "2026-12-15",
+  updated: "2026-12-15",
+  handoff: { title: "Your range log, ", accent: "counted for you.", line: "Rounds, ammo and gear, logged in seconds.", screen: "home" },
+  faq: [
+    { q: "What is the difference between single action and double action?", a: "In single action, the trigger only releases a hammer that is already cocked, so the pull is short and light. In double action, the trigger cocks the hammer and then releases it, so the pull is longer and heavier." },
+    { q: "What does DA/SA mean?", a: "Double action/single action, also called traditional double action. The first shot is double action, then the slide cocks the hammer so later shots are single action." },
+    { q: "What is double action only (DAO)?", a: "A DAO gun fires every shot double action: each pull cocks the hammer and releases it. There is no short single-action pull." },
+    { q: "Is a Glock single action or double action?", a: "Neither: it's striker-fired, with no hammer. The slide partly cocks the striker, and the trigger finishes cocking it and releases it. The pull is usually between single and double action in length and weight." },
+    { q: "What is a decocker?", a: "A control on most DA/SA pistols that lowers the cocked hammer safely. With the hammer down, the next pull is double action." },
+    { q: "Can a double-action revolver fire single action?", a: "Most can. Cock the hammer with your thumb and the trigger only releases it, with a short, light single-action pull." },
+  ],
+  related: ["dominant-eye", "uspsa-divisions", "how-often-to-clean-your-gun"],
+};
+
 // The hub's order: biggest searches first.
 export const guides: Guide[] = [
   uspsaTargetGuide,
@@ -332,6 +384,8 @@ export const guides: Guide[] = [
   cleaningGuide,
   logAppsGuide,
   resultsAppsGuide,
+  dominantEyeGuide,
+  triggerActionGuide,
 ];
 
 /** A guide's URL path: /guides/<slug>, /drills/<slug>, or /drills for a hub. */
