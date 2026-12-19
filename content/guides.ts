@@ -216,7 +216,7 @@ export const idpaVsUspsaGuide: Guide = {
   about: "IDPA and USPSA",
   card: "Scoring, divisions, classes, targets and match style, side by side.",
   published: "2026-12-10",
-  updated: "2026-12-18",
+  updated: "2026-12-19",
   tool: { href: "/tools/hit-factor-calculator", label: "Hit factor calculator" },
   handoff: { title: "Shoot both? ", accent: "One app.", line: "Each sport's results and class, in one place.", screen: "uspsaCompete" },
   productPage: "competition",

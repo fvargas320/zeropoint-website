@@ -1,11 +1,12 @@
-import { GuidePage, GuideSection, GuideTable, guideMetadata } from "@/components/guides/guide-page";
+import { GuidePage, GuideSection, GuideTable, HeroDiagram, guideMetadata } from "@/components/guides/guide-page";
 import { idpaVsUspsaGuide as guide } from "@/content/guides";
+import { idpaVsUspsaWebSvg } from "@/lib/diagrams";
 
 export const metadata = guideMetadata(guide);
 
 export default function Page() {
   return (
-    <GuidePage guide={guide}>
+    <GuidePage guide={guide} hero={<HeroDiagram svg={idpaVsUspsaWebSvg()} />}>
       <GuideSection title="IDPA vs USPSA at a glance">
         <GuideTable
           caption="Side by side"

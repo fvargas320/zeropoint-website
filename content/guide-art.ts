@@ -1,7 +1,6 @@
 import type { StaticImageData } from "next/image";
 import uspsaTargetDimensions from "@/assets/images/guides/uspsa-target-dimensions.webp";
 import practiscoreResults from "@/assets/images/guides/practiscore-results.webp";
-import idpaVsUspsa from "@/assets/images/guides/idpa-vs-uspsa.webp";
 import uspsaDivisions from "@/assets/images/guides/uspsa-divisions.webp";
 import steelChallenge from "@/assets/images/guides/steel-challenge.webp";
 import idpaDivisionsAndClasses from "@/assets/images/guides/idpa-divisions-and-classes.webp";
@@ -25,7 +24,6 @@ import singleActionVsDoubleAction from "@/assets/images/guides/single-action-vs-
 export const guideArt: Record<string, { src: StaticImageData; alt: string }> = {
   "uspsa-target-dimensions": { src: uspsaTargetDimensions, alt: "A blank tan cardboard practical-shooting target with angled shoulders and a square head, taped at the top, beside a yellow tape measure." },
   "practiscore-results": { src: practiscoreResults, alt: "A brown clipboard holding a blurred printed results table, with a black pen across it and three brass pistol casings beside it." },
-  "idpa-vs-uspsa": { src: idpaVsUspsa, alt: "Two blank tan cardboard targets side by side, one with angled shoulders and a square head and one with a round head, each taped at the top." },
   "uspsa-divisions": { src: uspsaDivisions, alt: "An open black range bag with dividers, four black pistol magazines in a row, a small pile of brass cartridges and a roll of masking tape." },
   "steel-challenge": { src: steelChallenge, alt: "Four painted steel plates on metal stands in sand, three white and one orange stop plate in front, marked with grey bullet splatter." },
   "idpa-divisions-and-classes": { src: idpaDivisionsAndClasses, alt: "A folded olive canvas vest with pockets, a coiled black leather belt and a blurred score sheet taped at the top." },
