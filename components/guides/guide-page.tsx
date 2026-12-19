@@ -11,7 +11,10 @@ import { HandoffCard } from "@/components/sections/handoff-card/handoff-card";
 import { guideCards } from "@/content/app-cards";
 import { guideArt, guideFigures } from "@/content/guide-art";
 import { allGuides, guidePath, type Guide } from "@/content/guides";
-import { appStorePpids } from "@/content/site";
+import { appStorePpids, getAppHref } from "@/content/site";
+import { AfterDownload } from "./after-download";
+import { QrInstall } from "@/components/ui/qr-install";
+import { StoreButtons } from "@/components/ui/store-buttons";
 import styles from "./guides.module.css";
 
 export function guideMetadata(guide: Guide): Metadata {
@@ -43,7 +46,7 @@ export function GuidePage({ guide, hero, children }: { guide: Guide; /** Beside 
   const related = (guide.related ?? []).map((s) => allGuides.find((g) => (g.art ?? g.slug) === s)).filter((g): g is Guide => Boolean(g));
   return (
     <>
-      <SiteHeader />
+      <SiteHeader ctaHref={getAppHref(store.campaign, store.ppid)} />
       <main id="main">
         <article className={`wrap ${styles.page}`}>
           <nav className={styles.crumbs} aria-label="Breadcrumb">
@@ -88,6 +91,10 @@ export function GuidePage({ guide, hero, children }: { guide: Guide; /** Beside 
         </article>
         <FaqList items={guide.faq} title="Questions." eyebrow="" />
       </main>
+      <AfterDownload>
+        <StoreButtons placement="after_download" label="free" ownStore {...store} />
+        <QrInstall campaign={store.campaign} ppid={store.ppid} />
+      </AfterDownload>
       <SiteFooter />
       <ArticleJsonLd path={path} headline={guide.h1} description={guide.description} published={guide.published} updated={guide.updated} image={(art ?? guideFigures[guide.art ?? guide.slug])?.src.src} about={guide.about} />
       <FaqJsonLd items={guide.faq} />
@@ -124,11 +131,12 @@ export function GuideSection({ id, title, children }: { id?: string; title: stri
   );
 }
 
-/** A plain data table that scrolls sideways on a phone. */
-export function GuideTable({ caption, head, rows, note }: { caption: string; head: string[]; rows: React.ReactNode[][]; note?: React.ReactNode }) {
+/** A plain data table. Four columns and up scroll sideways on a phone; pass
+    `fit` when the cells are short enough to fit. */
+export function GuideTable({ caption, head, rows, note, fit }: { caption: string; head: string[]; rows: React.ReactNode[][]; note?: React.ReactNode; fit?: boolean }) {
   return (
     <figure className={styles.tableWrap}>
-      <table className={styles.table} data-wide={head.length > 4 || undefined} data-cols={head.length}>
+      <table className={styles.table} data-wide={head.length > 4 || undefined} data-cols={fit ? undefined : head.length}>
         <caption>{caption}</caption>
         <thead><tr>{head.map((h) => <th key={h} scope="col">{h}</th>)}</tr></thead>
         <tbody>

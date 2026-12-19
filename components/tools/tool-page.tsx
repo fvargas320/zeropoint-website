@@ -6,7 +6,7 @@ import { FaqJsonLd, ToolJsonLd } from "@/components/seo/app-json-ld";
 import { AppCard } from "@/components/sections/app-card/app-card";
 import { HandoffCard } from "@/components/sections/handoff-card/handoff-card";
 import { toolCards } from "@/content/app-cards";
-import { appStorePpids } from "@/content/site";
+import { appStorePpids, getAppHref } from "@/content/site";
 import { tools, type Tool } from "@/content/tools";
 import styles from "./tools.module.css";
 
@@ -44,7 +44,7 @@ export function ToolPage({ tool, children, table }: { tool: Tool; children: Reac
   const store = toolStore(tool);
   return (
     <>
-      <SiteHeader />
+      <SiteHeader ctaHref={getAppHref(store.campaign, store.ppid)} />
       <main id="main">
         <div className={`wrap ${styles.page}`}>
           <nav className={styles.crumbs} aria-label="Breadcrumb">

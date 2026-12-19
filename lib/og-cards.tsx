@@ -13,6 +13,10 @@ import { shareCard, type Art } from "./share-card";
 const guideLines: Record<string, string[]> = {
   "uspsa-target-dimensions": ["USPSA target", "dimensions."],
   "idpa-target-dimensions": ["IDPA target", "dimensions."],
+  "printable-shooting-targets": ["Free printable", "targets."],
+  "fun-shooting-targets": ["Fun targets,", "free to print."],
+  "rifle-zero-target": ["Rifle zero", "target, free."],
+  "silhouette-target": ["Silhouette", "target, free."],
   "b27-target": ["B-27 target,", "free to print."],
   "fbi-q-target": ["FBI Q target,", "free to print."],
   "b8-target": ["B-8 target,", "free to print."],
@@ -43,6 +47,8 @@ const guideLines: Record<string, string[]> = {
     show a short list on a white card instead. */
 const guideLists: Record<string, string[]> = {
   "uspsa-classification": ["Classes and percentages", "How classifiers are scored", "Best 6 of your last 8", "How to move up"],
+  "rifle-zero-target": ["25, 36, 50 and 100 yards", "Where to hit at 25", "Clicks per inch", "1 inch grid"],
+  "silhouette-target": ["Full size at home", "Sizes compared", "B-27, B-29, FBI Q", "USPSA and IDPA"],
   "b27-target": ["24 × 45 inch sheet", "Every ring size", "Full size at home", "States that use it"],
   "fbi-q-target": ["26 × 12 inch bottle", "In or out, no rings", "Full size at home", "States that use it"],
   "b8-target": ["Full size on one sheet", "10 ring: 3.36 inches", "Three drills"],

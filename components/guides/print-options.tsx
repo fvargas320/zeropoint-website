@@ -27,3 +27,16 @@ export function PrintOptions({ target, title }: { target: BigTarget; title: stri
     </GuideSection>
   );
 }
+
+/** How to print a target that fits one sheet. */
+export function PrintSteps() {
+  return (
+    <GuideSection id="print" title="How do you print them?">
+      <ol>
+        <li><b>Print at 100%.</b> Turn off “fit to page”, so the sizes stay right.</li>
+        <li><b>Use normal paper.</b> On a phone, open the PDF and tap Share, then Print.</li>
+        <li><b>Back it with cardboard.</b> Paper alone tears.</li>
+      </ol>
+    </GuideSection>
+  );
+}

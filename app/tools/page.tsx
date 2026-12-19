@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
+import { getAppHref } from "@/content/site";
 import styles from "@/components/tools/tools.module.css";
 import { ItemListJsonLd } from "@/components/seo/app-json-ld";
 import { tools, toolsHub } from "@/content/tools";
@@ -15,7 +16,7 @@ export const metadata: Metadata = {
 export default function ToolsHub() {
   return (
     <>
-      <SiteHeader />
+      <SiteHeader ctaHref={getAppHref("tools")} />
       <main id="main">
         <div className={`wrap ${styles.page}`}>
           <div className={styles.intro}>

@@ -9,6 +9,8 @@ import idpaDivisionsAndClasses from "@/assets/images/guides/idpa-divisions-and-c
 import howOftenToCleanYourGun from "@/assets/images/guides/how-often-to-clean-your-gun.webp";
 import bestShootingLogApps from "@/assets/images/guides/best-shooting-log-apps.webp";
 import matchResultsApps from "@/assets/images/guides/match-results-apps.webp";
+import funShootingTargets from "@/assets/images/guides/fun-shooting-targets.webp";
+import printableShootingTargets from "@/assets/images/guides/printable-shooting-targets.webp";
 import guidesHub from "@/assets/images/guides/guides-hub.webp";
 import drillsHub from "@/assets/images/guides/drills-hub.webp";
 import billDrill from "@/assets/images/guides/bill-drill.webp";
@@ -37,6 +39,8 @@ export const guideArt: Record<string, { src: StaticImageData; alt: string }> = {
   "mozambique-drill": { src: mozambiqueDrill, alt: "A plain tan cardboard target taped at the top, with two bullet holes in the body and one in the head, and three brass casings in front." },
   "el-presidente": { src: elPresidente, alt: "Three tan cardboard practical-shooting targets on wooden stakes in a row, each with two bullet holes in the body." },
   "dot-torture": { src: dotTorture, alt: "A white paper target with ten black dots in two rows, stapled to a cardboard backer, with holes in the dots, a roll of masking tape and brass casings." },
+  "fun-shooting-targets": { src: funShootingTargets, alt: "Three printed paper targets fanned out: carnival ducks, a cartoon zombie in front, and a T. rex." },
+  "printable-shooting-targets": { src: printableShootingTargets, alt: "Three printed paper targets fanned out: a rifle sight-in grid, a bullseye in front, and a tin robot." },
   "guides-hub": { src: guidesHub, alt: "A fanned stack of tan reference cards with simple target and cartridge drawings, taped together, beside a single brass casing." },
 };
 

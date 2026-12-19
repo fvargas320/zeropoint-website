@@ -7,11 +7,12 @@
 // Needs Google Chrome (headless print to PDF). Re-run when a target
 // dimension, class band or peak time changes, and commit the PDFs.
 import { execFileSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import QRCode from "qrcode";
-import { idpaTargetSvg, uspsaTargetSvg, idpaTarget, uspsaTarget, dotTorture, dotTortureSvg, elPresidente, elPresidenteSvg, b8Svg, bigTargets, posterSize, posterSvg, thirdSizeSvg, tile, tileSvg, zeroGridSvg, type BigTarget } from "../lib/diagrams.ts";
+import { idpaTargetSvg, uspsaTargetSvg, idpaTarget, uspsaTarget, dotTorture, dotTortureSvg, elPresidente, elPresidenteSvg, b8Svg, bigTargets, posterSize, posterSvg, thirdSizeSvg, tile, tileSvg, zeroGridSvg, sheetSvg, type BigTarget, type SheetTarget } from "../lib/diagrams.ts";
+import { funTargets } from "../content/targets.ts";
 import { scsaRules, uspsaRules } from "../content/rules.ts";
 import { clicksPerInch, zeroDistances } from "../content/red-dot.ts";
 import { hitsToPass, illinois, newJersey, totalRounds } from "../content/carry-tests.ts";
@@ -38,6 +39,7 @@ const css = `
   th, td { border-bottom: 0.75pt solid #dcdad4; padding: 4pt 5pt; text-align: left; }
   thead th { color: #55564d; }
   svg { display: block; }
+  .scan { position: absolute; display: grid; justify-items: end; gap: 2pt; text-align: right; font-size: 7.5pt; line-height: 1.25; }
   .tight th, .tight td { padding: 2pt 4pt; font-size: 8pt; }
 `;
 
@@ -263,11 +265,13 @@ for (const key of Object.keys(bigTargets) as BigTarget[]) {
       "8.5in 11in",
     ),
   );
+  const corner = `${(await qr(`${key}-full`)).replace("<svg", '<svg width="0.8in" height="0.8in"')}<b>Save your target<br>in ZeroPoint</b>`;
   const tiles = Array.from({ length: tile.rows * tile.cols }, (_, i) => {
     const col = i % tile.cols;
     const row = Math.floor(i / tile.cols);
     return `<section class="sheet" style="width:8.5in;height:11in">
       <div style="position:absolute;left:0.25in;top:0.5in;width:8in;height:10in;outline:0.75pt dashed #8a8880">${tileSvg(key, col, row)}</div>
+      ${i === 5 ? `<div class="scan" style="right:0.35in;bottom:1.15in">${corner}</div>` : ""}
       <p class="muted" style="position:absolute;${col ? "right" : "left"}:0.35in;${row === 2 ? "bottom:0.58in" : "top:0.58in"};font-size:8pt;text-align:${col ? "right" : "left"}"><b>${t.name}, sheet ${i + 1} of 6</b><br>${["Top", "Middle", "Bottom"][row]} ${col ? "right" : "left"}${i === 0 ? `<br>Cut on the dashed line and tape.<span style="display:block;width:2in;margin-top:5pt;border-top:1.5pt solid #161614"></span>This line is 2 inches. If not,<br>print again at 100%.` : i === 5 ? `<br>Free from ${SITE}` : ""}</p>
     </section>`;
   });
@@ -275,7 +279,7 @@ for (const key of Object.keys(bigTargets) as BigTarget[]) {
   print(
     `${key}-poster`,
     html(
-      [`<section class="sheet" style="width:${posterSize.w}in;height:${posterSize.h}in">${posterSvg(key)}<p class="muted" style="position:absolute;left:0.4in;top:0.4in;width:6.2in;font-size:12pt">${t.name} target, full size. Print on 24 × 36 inch paper at 100%. ${t.source}. Free from ${SITE}.</p></section>`],
+      [`<section class="sheet" style="width:${posterSize.w}in;height:${posterSize.h}in">${posterSvg(key)}<p class="muted" style="position:absolute;left:0.4in;top:0.4in;width:6.2in;font-size:12pt">${t.name} target, full size. Print on 24 × 36 inch paper at 100%. ${t.source}. Free from ${SITE}.</p><div class="scan" style="right:0.3in;bottom:0.3in;font-size:8pt">${corner.replace(/0\.8in/g, "1.1in")}</div></section>`],
       `${posterSize.w}in ${posterSize.h}in`,
     ),
   );
@@ -311,3 +315,40 @@ print(
     "8.5in 11in",
   ),
 );
+
+// One-sheet targets: a title, one line, the target at real size, the app QR.
+const oneSheets: [key: SheetTarget, title: string, line: string, extra?: string][] = [
+  ["bullseye-target", "Bullseye target", "Add up your rings. Ten shots make 100.", "Date ____________ &nbsp; Distance ____________ &nbsp; Score ______ / 100"],
+  ["five-bullseye-target", "Five bullseyes", "Five shots on each. Compare guns, ammo or distances.", "Date ____________ &nbsp; Distance ____________ &nbsp; Gun ____________________"],
+  ["rifle-sight-in-target", "Rifle sight-in target", "Every square is 1 inch. Shoot 3, find the middle of the group, count squares to the center.", "At 100 yards, 1 square is about 1 MOA: <b>4 clicks</b> on a ¼ MOA scope, <b>2 clicks</b> on a ½ MOA red dot."],
+  ["rifle-25-yard-zero-target", "AR-15 zero target, for 25 yards", "Pick your zero. Aim at the square. Turn your sight until the group lands in the circle.", "To move a hit 1 inch at 25 yards: <b>8 clicks</b> at ½ MOA, <b>15 clicks</b> at ¼ MOA. Then confirm at the real distance."],
+  ["tic-tac-toe-target", "Tic-tac-toe", "Two players, one shot a turn. First to hit three circles in a row wins.", "Take turns on one lane, and mark your hits with your initial."],
+  ["battleship-target", "Battleship", "Hit every black dot to sink all five ships. Fewest shots wins.", "Player 1 ______ shots &nbsp;&nbsp; Player 2 ______ shots"],
+];
+const games: string[] = [];
+for (const [key, title, line, extra] of oneSheets) {
+  const zero = key === "rifle-25-yard-zero-target";
+  const sheet = `<section class="sheet" style="width:8.5in;height:11in;padding:0.45in 0.5in 1.1in;align-items:center">
+          <div style="align-self:stretch"><h1 style="font-size:18pt">${title}</h1><p class="muted" style="margin-top:2pt">${line}</p></div>
+          <div style="margin-top:10pt">${sheetSvg(key)}</div>
+          ${extra ? `<p style="margin-top:9pt;text-align:center">${extra}</p>` : ""}
+          ${await foot(zero ? "For .223/5.56, 55 to 62 gr, 16 inch barrel, sight 2.5 to 3 inches over the bore" : "Print at 100%, not “fit to page”", key, "Follow your range's rules")}
+        </section>`;
+  if (key === "tic-tac-toe-target" || key === "battleship-target") games.push(sheet);
+  print(key, html([sheet], "8.5in 11in"));
+}
+
+// Drawn targets: our own art on one sheet, with a one-line game.
+const drawn: string[] = [];
+for (const t of funTargets) {
+  const art = readFileSync(`assets/print/fun/${t.slug}.jpg`).toString("base64");
+  const key = `${t.slug}-target`;
+  const sheet = `<section class="sheet" style="width:8.5in;height:11in;padding:0.45in 0.5in 1.1in;align-items:center">
+          <div style="align-self:stretch"><h1 style="font-size:18pt">${t.name}</h1><p style="margin-top:2pt">${t.rule}</p></div>
+          <img src="data:image/jpeg;base64,${art}" alt="" style="margin-top:6pt;width:6.88in;height:8.6in">
+          ${await foot("Any paper size works", key, "Follow your range's rules")}
+        </section>`;
+  drawn.push(sheet);
+  print(key, html([sheet], "8.5in 11in"));
+}
+print("fun-targets-pack", html([...drawn, ...games], "8.5in 11in"));

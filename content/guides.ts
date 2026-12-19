@@ -48,10 +48,10 @@ export type Guide = {
 };
 
 export const guidesHub = {
-  title: "USPSA, IDPA and Steel Challenge guides",
-  description: "Plain answers for match shooters: target dimensions, divisions, classes, power factor and how to read your PractiScore results. Free printables.",
-  h1: "Guides for match shooters.",
-  lede: "Target sizes, divisions, classes and results, answered first. Free printables.",
+  title: "Shooting guides and free printable targets",
+  description: "Plain answers for new and match shooters: printable targets, zeroing, carry tests, USPSA and IDPA divisions, and reading PractiScore results.",
+  h1: "Shooting guides.",
+  lede: "Free targets, zeroing, carry tests and match rules, answered first.",
 };
 
 const IDPA_RULES = "the IDPA Rulebook 2026.2 (amended January 10, 2026)";
@@ -473,7 +473,7 @@ export const b27Guide: Guide = {
     { q: "What counts as a hit on a B-27?", a: "It depends on the test. Illinois counts any hit on the black silhouette. Arkansas counts the 7 ring and in." },
     { q: "Can I print a B-27 at home?", a: "Yes. The rings fit on six normal sheets of paper, taped together at full size." },
   ],
-  related: ["fbi-q-target", "b8-target", "illinois-concealed-carry-shooting-test", "carry-permit-shooting-test"],
+  related: ["printable-shooting-targets", "fbi-q-target", "illinois-concealed-carry-shooting-test", "carry-permit-shooting-test"],
 };
 
 export const fbiQGuide: Guide = {
@@ -500,7 +500,7 @@ export const fbiQGuide: Guide = {
     { q: "What is the difference between the Q and the QIT?", a: "They share the bottle shape. Some QIT versions add smaller boxes inside it, for the head and chest." },
     { q: "Can I print an FBI Q target at home?", a: "Yes. It fits on six normal sheets of paper, taped together at full size." },
   ],
-  related: ["b27-target", "b8-target", "new-jersey-ccw-shooting-test", "carry-permit-shooting-test"],
+  related: ["printable-shooting-targets", "b27-target", "new-jersey-ccw-shooting-test", "carry-permit-shooting-test"],
 };
 
 export const b8Guide: Guide = {
@@ -526,7 +526,7 @@ export const b8Guide: Guide = {
     { q: "Can I print a B-8 on normal paper?", a: "Yes, out to the 8 ring, which is 8 inches across. Print at 100%, not “fit to page”." },
     { q: "What's a good score on a B-8?", a: "Ten shots make 100. At 10 yards, 90 or more in 10 seconds passes “The Test”." },
   ],
-  related: ["zero-a-pistol-red-dot", "b27-target", "fbi-q-target", "dot-torture"],
+  related: ["printable-shooting-targets", "zero-a-pistol-red-dot", "fun-shooting-targets", "dot-torture"],
 };
 
 export const redDotGuide: Guide = {
@@ -552,10 +552,121 @@ export const redDotGuide: Guide = {
     { q: "My shots are low and left. Which way do I turn?", a: "Move the hits up and right. The markings differ by brand, so check the manual for which way each screw turns." },
     { q: "Do I need to zero again after I take the sight off?", a: "Check it every time. Shoot five after you remount the sight, change its battery or switch ammo." },
   ],
-  related: ["b8-target", "dominant-eye", "dot-torture", "how-often-to-clean-your-gun"],
+  related: ["rifle-zero-target", "printable-shooting-targets", "b8-target", "dominant-eye"],
+};
+
+export const targetsGuide: Guide = {
+  slug: "printable-shooting-targets",
+  title: "Free printable shooting targets (PDF)",
+  description: "23 free printable shooting targets: bullseye, zero and sight-in grids, silhouettes, B-8, dots and fun ones. Tap, print, shoot. No sign-up.",
+  eyebrow: "Free targets",
+  h1: "Free printable shooting targets",
+  crumb: "Printable targets",
+  answer: "Pick one, download the PDF, and print it on normal paper.",
+  points: ["23 targets, no sign-up", "Print at 100%, not “fit to page”", "Tape it to cardboard so it doesn't tear"],
+  rules: "each target's own page, checked December 19, 2026",
+  about: "Printable shooting targets",
+  card: "23 free PDFs: bullseyes, zero grids, silhouettes and fun ones.",
+  published: "2026-12-19",
+  updated: "2026-12-19",
+  tool: { href: "/guides/fun-shooting-targets", label: "Just the fun ones" },
+  handoff: LOG_HANDOFF,
+  disclaimer: "Not affiliated with any target maker. Follow your range's rules; some ranges only allow their own targets.",
+  faq: [
+    { q: "Can I print shooting targets on normal paper?", a: "Yes. Normal printer paper works. Tape or staple it to cardboard so it stays flat and doesn't tear." },
+    { q: "How do I print a target at the right size?", a: "Pick 100% or “actual size” in the print window, not “fit to page”." },
+    { q: "Can I bring my own targets to the range?", a: "Most outdoor ranges allow it. Some indoor ranges only allow theirs, so call first." },
+    { q: "What target should a beginner use?", a: "The bullseye at 5 yards. It's big, easy to see, and shows whether you're improving." },
+  ],
+  related: ["fun-shooting-targets", "rifle-zero-target", "silhouette-target", "zero-a-pistol-red-dot"],
+};
+
+export const funTargetsGuide: Guide = {
+  slug: "fun-shooting-targets",
+  title: "Fun printable shooting targets: 13 free PDFs",
+  description: "13 fun printable shooting targets: zombie, carnival ducks, robot, T. rex, tin cans, bowling pins and games for two. Free PDFs on normal paper.",
+  eyebrow: "Free targets",
+  h1: "Fun shooting targets to print",
+  crumb: "Fun targets",
+  answer: "Thirteen free targets, each with its own little game on the sheet.",
+  points: ["One normal sheet of paper each", "Good from 5 to 10 yards", "Two of them are games for two people"],
+  rules: "our own drawings and games, made December 19, 2026",
+  about: "Printable shooting games",
+  card: "Zombie, ducks, robot, T. rex, cans and more. One sheet each.",
+  published: "2026-12-19",
+  updated: "2026-12-19",
+  download: { href: "/printables/fun-targets-pack.pdf", label: "Download all 13" },
+  tool: { href: "/guides/printable-shooting-targets", label: "All free targets" },
+  handoff: LOG_HANDOFF,
+  disclaimer: "Our own drawings. Follow your range's rules; some ranges don't allow picture targets, so ask first.",
+  faq: [
+    { q: "How far away should I put them?", a: "Start at 5 yards with a pistol. Move back to 7 or 10 when you hit every spot." },
+    { q: "Can I print them in black and white?", a: "Yes. The outlines are thick, so they still read well in black and white." },
+    { q: "Do they work for airguns and dry practice?", a: "Yes. For dry practice, use an empty gun with no ammo in the room." },
+    { q: "What can two people play on one lane?", a: "Tic-tac-toe: take one shot each, in turns. First to hit three circles in a row wins." },
+  ],
+  related: ["printable-shooting-targets", "rifle-zero-target", "silhouette-target", "dot-torture"],
+};
+
+export const rifleZeroGuide: Guide = {
+  slug: "rifle-zero-target",
+  title: "Rifle zero target: 25, 36, 50 and 100 yards",
+  description: "Free rifle zero targets to print. Zero an AR-15 at 25 yards for a 36, 50, 100 or 200 yard zero, see how many clicks to turn, and use a 1-inch grid.",
+  eyebrow: "Rifle zero",
+  h1: "Rifle zero target for 25 to 100 yards",
+  crumb: "Rifle zero target",
+  answer: "Only have 25 yards? Aim at the square and move your group into the circle below it.",
+  points: ["50-yard zero: hit 1.2\" low at 25 yards", "100-yard zero: hit 1.6\" low at 25 yards", "Then confirm at the real distance"],
+  rules: "Shooting Illustrated's AR-15 zero table and our own calculation for the 36-yard zero, checked December 19, 2026",
+  about: "Zeroing a rifle",
+  card: "Zero at 25 yards for 36, 50, 100 or 200, with the clicks to turn.",
+  published: "2026-12-19",
+  updated: "2026-12-19",
+  download: { href: "/printables/rifle-25-yard-zero-target.pdf", label: "Download the 25-yard target" },
+  tool: { href: "/printables/rifle-sight-in-target.pdf", label: "100-yard grid" },
+  handoff: LOG_HANDOFF,
+  disclaimer: "Not affiliated with any sight or gun maker. Your sight's manual comes first. Follow your range's rules.",
+  faq: [
+    { q: "Can I zero for 100 yards at 25 yards?", a: "You can get close. Aim at the square and put the group 1.6 inches low, then confirm at 100 yards." },
+    { q: "Why do I hit low up close?", a: "Your sight sits about 2.5 inches above the barrel. Up close, the bullet hasn't risen to your line of sight yet." },
+    { q: "Does this work for other rifles?", a: "The 1-inch grid works for any rifle. The 25-yard target is only for .223 and 5.56 rifles with a sight 2.5 to 3 inches over the bore." },
+    { q: "How many shots should I take?", a: "Three to five before you touch the sight. Adjust from the middle of the group, not from one shot." },
+  ],
+  related: ["zero-a-pistol-red-dot", "printable-shooting-targets", "b8-target", "how-often-to-clean-your-gun"],
+};
+
+export const silhouetteGuide: Guide = {
+  slug: "silhouette-target",
+  title: "Silhouette target: sizes and free printable PDF",
+  description: "Print a free human silhouette target at full size on six sheets, or small on one. Plus the sizes of the B-27, B-29, FBI Q, USPSA and IDPA targets.",
+  eyebrow: "Silhouette",
+  h1: "Silhouette target sizes and free PDF",
+  crumb: "Silhouette target",
+  answer: "Most full-size silhouette targets are 12 to 24 inches wide. Ours is 15 by 26 inches.",
+  points: ["Full size on six normal sheets", "An 8\" chest circle with a 4\" center", "Light gray, to save ink"],
+  rules: "maker and retailer listings, USPSA and IDPA rulebooks, checked December 19, 2026",
+  about: "Silhouette target",
+  card: "Print one at full size, and see how the common ones compare.",
+  published: "2026-12-19",
+  updated: "2026-12-19",
+  download: { href: "/printables/silhouette-target-six-sheets.pdf", label: "Download the full-size PDF" },
+  tool: { href: "#print", label: "All print sizes" },
+  handoff: LOG_HANDOFF,
+  disclaimer: "Our own drawing, not any maker's target. Bring the target your instructor asks for to a real test.",
+  faq: [
+    { q: "What size is a B-29 target?", a: "The sheet is about 11.5 by 22 inches. It's a smaller B-27, made for indoor ranges at 50 feet." },
+    { q: "What size is a B-27 target?", a: "The sheet is 24 by 45 inches. The B-27E is cut shorter, at about 22.5 by 35." },
+    { q: "Can I use this for a carry permit test?", a: "Use it to practice. For the real test, bring the target your instructor names, often a B-27 or FBI Q." },
+    { q: "Do ranges allow silhouette targets?", a: "Many do, but some don't allow human shapes. Ask before you go." },
+  ],
+  related: ["b27-target", "fbi-q-target", "printable-shooting-targets", "carry-permit-shooting-test"],
 };
 
 export const guides: Guide[] = [
+  targetsGuide,
+  funTargetsGuide,
+  rifleZeroGuide,
+  silhouetteGuide,
   uspsaTargetGuide,
   idpaTargetGuide,
   b27Guide,

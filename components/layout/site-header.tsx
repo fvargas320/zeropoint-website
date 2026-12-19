@@ -13,6 +13,8 @@ type Props = {
   pageNav?: NavLink[];
   /** With `pageNav`: menus ahead of the jumps. */
   pageMenus?: { label: string; items: MenuLink[] }[];
+  /** Where Get the app goes: "#download" needs that section on the page;
+      pages without one pass getAppHref(campaign). */
   ctaHref?: string;
   /** Home on a phone: the header scrolls away and Log in takes Get the app's
       place, since the store is right there in the hero. */
