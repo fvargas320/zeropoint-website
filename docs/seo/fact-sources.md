@@ -73,6 +73,24 @@ or two reputable sources that agree.
 | /drills (doubles) | No single published standard, so none given | https://athlonoutdoors.com/article/doubles-drill/ (the one account found) |
 | App hand-off | ZeroPoint 1.5 ships Dot Torture, 5x5, Bill Drill, El Presidente and Failure to Stop (Mozambique) as built-in drills with personal bests; the shot timer is not released and is not mentioned | rangeai `lib/data/providers/drills_provider.dart` and `personal_bests_section.dart` at release commit 4684b27e |
 
+## Carry tests (/drills/*-shooting-test), checked 2026-12-18
+
+| State | Facts | Source read |
+|---|---|---|
+| New Jersey | CCARE: 50 rounds, 10 each (two 5-round strings) at 3, 5, 7, 10, 15 yd, drawn from a secured, concealed holster; FBI Q; untimed; 40 inside the silhouette border (80%); safe handling judged too | CCARE Protocol, 2023-09-15 (bellevillenj.org copy; the nj.gov PDF is a 404). One pass covers two permits in a row: State Police permit instructions, 2025 (Morristown and Little Egg Harbor copies). Two-year permit, three training parts: P.L. 2022 c.131 |
+| Illinois | Minimum 30 rounds, 10 each at 5, 7, 10 yd; B-27; 70%; 16-hour class; 3-hour renewal with the same live fire; 5-year license | 430 ILCS 66/75 (2023 printout, naarb.org; ilga.gov refused), 20 Ill. Adm. Code 1231.10, .40, .60 (Cornell). Black silhouette and line breaks count: ispfsb.com FAQ, read live |
+| Tennessee, enhanced permit | 50 rounds: 20 at 3 yd, 20 at 5, 10 at 7; B-29; 2 points from the 7 ring in, 1 elsewhere on the silhouette; 70 of 100; a second 50 rounds allowed | Rule 1340-02-03-.05, effective 2025-04-03 (Cornell) |
+| Missouri | 20 rounds at 7 yd; B-27 or equivalent; 15 in the silhouette | RSMo 571.111 (revisor.mo.gov) |
+| Nebraska | 30 rounds: 6 at 3 ft, 12 at 9 ft, 6 at 15 ft, 6 at 21 ft; FBI Q; no time limit; some concealed draws; 70%; three tries | 272 NAC 21-024 (Cornell) |
+| Arkansas, enhanced license | 50 rounds: 20 at 3 yd, 20 at 7, 10 at 15; B-27, 7 ring; timed; from the ready; 35 hits; three tries | ASP CHCL rule 13 (Cornell) |
+| Others named | Texas 70%, three tries in 12 months (37 TAC 6.14); Michigan 3 range hours and 30 rounds (MCL 28.425j); Minnesota a shooting qualification, course not set (624.714); Ohio 2 hours range time and live fire (ORC 2923.125); Florida live fire seen by the instructor (790.06) | each state's code |
+
+### Carry tests: left out (could not confirm)
+
+- New Jersey: how many tries you get; whether each carried gun needs a score (an older rule, N.J.A.C. 13:54-2.4, suggests it; the page says to ask).
+- Illinois: how many tries. Whether HB 3739 (sent to the governor December 2026) changes who can apply; the page doesn't say who can.
+- Texas's course of fire: the DPS PDF couldn't be read. Kansas: 18 of 25 hits, distance not in the rule. Louisiana: the January 2026 version is unread.
+
 ### Drills: left out (could not confirm)
 
 - Bill Wilson's own par time (2.0 s appears only second-hand); when and why the Bill Drill was made.

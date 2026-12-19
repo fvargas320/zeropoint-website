@@ -13,6 +13,7 @@ import path from "node:path";
 import QRCode from "qrcode";
 import { idpaTargetSvg, uspsaTargetSvg, idpaTarget, uspsaTarget, dotTorture, dotTortureSvg, elPresidente, elPresidenteSvg } from "../lib/diagrams.ts";
 import { scsaRules, uspsaRules } from "../content/rules.ts";
+import { hitsToPass, illinois, newJersey, totalRounds } from "../content/carry-tests.ts";
 
 const CHROME = process.env.CHROME ?? "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 const OUT = path.join(process.cwd(), "public/printables");
@@ -69,10 +70,10 @@ const qr = (campaign: string) =>
   QRCode.toString(`https://www.${SITE}/dl?c=${encodeURIComponent(`printable_${campaign}`)}`, { type: "svg", margin: 1, errorCorrectionLevel: "M", color: { dark: "#161614", light: "#fff" } });
 
 /** Footer: the app QR and line on the left of the source and site credit. */
-const foot = async (source: string, campaign: string) =>
+const foot = async (source: string, campaign: string, notice = "Not affiliated with USPSA, IDPA, SCSA or PractiScore") =>
   `<div class="foot">
     <div class="app">${(await qr(campaign)).replace("<svg", '<svg width="0.75in" height="0.75in"')}<div><b>Track your scores in ZeroPoint</b><br>Free on iPhone and Android. Scan to get the app.</div></div>
-    <div class="credit"><span>${source}</span><span>Free from ${SITE} · Not affiliated with USPSA, IDPA, SCSA or PractiScore</span></div>
+    <div class="credit"><span>${source}</span><span>Free from ${SITE} · ${notice}</span></div>
   </div>`;
 
 /** Page 1: the dimensioned diagram on Letter. Page 2: the target at full
@@ -210,6 +211,32 @@ print(
           <table><thead><tr><th style="width:18%">Date</th><th style="width:16%">Time (s)</th><th style="width:16%">A hits / 12</th><th style="width:14%">Clean?</th><th>Notes</th></tr></thead>
           <tbody>${Array.from({ length: 6 }, () => "<tr><td>&nbsp;</td><td></td><td></td><td></td><td></td></tr>").join("")}</tbody></table>
           ${await foot(e.source, "el-presidente-setup")}
+        </section>`,
+      ],
+      "8.5in 11in",
+    ),
+  );
+}
+
+// Carry permit shooting tests: the course, then a score sheet for practice runs.
+for (const t of [newJersey, illinois]) {
+  const total = totalRounds(t);
+  const name = `${t.key}-carry-test-score-sheet`;
+  print(
+    name,
+    html(
+      [
+        `<section class="sheet" style="width:8.5in;height:11in;padding:0.5in 0.6in 1.35in">
+          <h1>${t.state} carry permit: practice score sheet</h1>
+          <p class="muted" style="margin-top:4pt">${total} rounds on the ${t.target}. You need ${hitsToPass(t)} hits (${t.passPercent}%) to pass.</p>
+          <h2>The test</h2>
+          <table><thead><tr><th>Distance</th><th>Rounds</th></tr></thead>
+          <tbody>${t.stages.map((s) => `<tr><td><b>${s.yards} yards</b></td><td>${s.rounds}</td></tr>`).join("")}</tbody></table>
+          <h2>Your practice runs</h2>
+          <table><thead><tr><th style="width:17%">Date</th>${t.stages.map((s) => `<th>${s.yards} yd<br><span class="muted" style="font-weight:400">of ${s.rounds}</span></th>`).join("")}<th style="width:13%">Total<br><span class="muted" style="font-weight:400">of ${total}</span></th><th style="width:13%">Pass?<br><span class="muted" style="font-weight:400">${hitsToPass(t)} or more</span></th></tr></thead>
+          <tbody>${Array.from({ length: 12 }, () => `<tr><td style="height:24pt">&nbsp;</td>${t.stages.map(() => "<td></td>").join("")}<td></td><td></td></tr>`).join("")}</tbody></table>
+          <p class="muted" style="margin-top:10pt">For practice only. Your instructor runs and scores the real test. Rules change, so check with the state first.</p>
+          ${await foot(`${SITE}/drills/${t.page}`, name, `Not affiliated with the State of ${t.state}`)}
         </section>`,
       ],
       "8.5in 11in",

@@ -24,7 +24,7 @@ export const drillsHub: Guide = {
   about: "Pistol shooting drills",
   card: "Every standard drill in one table, with rounds, distance and par.",
   published: D,
-  updated: D,
+  updated: "2026-12-18",
   download: { href: "/printables/dot-torture-target.pdf", label: "Free Dot Torture target" },
   handoff: { title: "Your personal bests, ", accent: "kept.", line: "Five classic drills, built into ZeroPoint.", screen: "session" },
   productPage: "competition",
@@ -145,5 +145,95 @@ export const dotTortureDrill: Guide = {
   related: ["drills-hub", "el-presidente", "bill-drill", "dominant-eye"],
 };
 
+// Carry permit shooting tests. Every figure is from the state's own law, rule
+// or protocol (docs/seo/fact-sources.md, "Carry tests"). General information,
+// never legal advice, and never "official".
+const CARRY_CHECKED = "December 18, 2026";
+const CARRY_D = "2026-12-18";
+const carryDisclaimer = "Not affiliated with any state or agency. This is general information, not legal advice. Rules change, so check with your state and your instructor before you test.";
+
+export const carryTests: Guide = {
+  slug: "carry-permit-shooting-test",
+  section: "drills",
+  title: "Concealed carry shooting test: rules by state",
+  description: "What you shoot to get a carry permit: rounds, distances and passing scores for New Jersey, Illinois, Tennessee, Missouri, Nebraska and Arkansas.",
+  eyebrow: "Carry permit",
+  h1: "The concealed carry shooting test, by state",
+  crumb: "Carry permit shooting test",
+  answer: "It depends on the state. Where the course is fixed, it's usually 20 to 50 rounds at 3 to 15 yards, and you need 70% to 80% to pass. Some states let the instructor choose the course.",
+  rules: `each state's law or rule, checked ${CARRY_CHECKED}`,
+  about: "Concealed carry live-fire qualification",
+  card: "Rounds, distances and passing scores, state by state.",
+  published: CARRY_D,
+  updated: CARRY_D,
+  handoff: { title: "Practice, then ", accent: "log it.", line: "Every range trip, gun and round. Free to start.", screen: "session" },
+  disclaimer: carryDisclaimer,
+  faq: [
+    { q: "What score do you need to pass?", a: "70% in Illinois, Tennessee, Nebraska and Arkansas (enhanced license), 75% in Missouri and 80% in New Jersey." },
+    { q: "How many rounds should I bring?", a: "At least twice the test's round count, so you can warm up or shoot it again. Ask your instructor; some classes need more." },
+    { q: "Is the test timed?", a: "New Jersey's and Nebraska's aren't. Arkansas's enhanced license test is. Illinois law sets no time limit." },
+    { q: "Do I have to draw from a holster?", a: "In New Jersey, yes, on every string. Nebraska has some draws. Arkansas shoots from the ready position." },
+    { q: "What target do they use?", a: "Usually a B-27 silhouette (Illinois, Missouri, Arkansas) or an FBI Q (New Jersey, Nebraska). Tennessee uses a B-29." },
+  ],
+  related: ["new-jersey-ccw-shooting-test", "illinois-concealed-carry-shooting-test", "dot-torture", "drills-hub"],
+};
+
+export const newJerseyCarryTest: Guide = {
+  slug: "new-jersey-ccw-shooting-test",
+  section: "drills",
+  title: "NJ CCW qualification: the 50-round test",
+  description: "New Jersey's CCARE shooting test is 50 rounds at 3, 5, 7, 10 and 15 yards. You need 40 hits (80%). Steps, a score calculator and a free score sheet.",
+  eyebrow: "New Jersey",
+  h1: "The New Jersey CCW shooting test",
+  crumb: "New Jersey CCW shooting test",
+  answer: "New Jersey's carry permit test, called CCARE, is 50 rounds: 10 each at 3, 5, 7, 10 and 15 yards, drawn from a concealed holster. You need 40 hits (80%) inside an FBI Q target. There's no time limit.",
+  rules: `the New Jersey CCARE Protocol (September 15, 2023) and state permit instructions from 2025, checked ${CARRY_CHECKED}`,
+  about: "New Jersey CCARE handgun qualification",
+  card: "50 rounds, 3 to 15 yards, 40 hits to pass.",
+  published: CARRY_D,
+  updated: CARRY_D,
+  download: { href: "/printables/new-jersey-carry-test-score-sheet.pdf", label: "Free score sheet (PDF)" },
+  handoff: { title: "Practice, then ", accent: "log it.", line: "Every range trip, gun and round. Free to start.", screen: "session" },
+  disclaimer: carryDisclaimer,
+  faq: [
+    { q: "What is CCARE in New Jersey?", a: "The name of the state's carry permit training standard, in use since September 15, 2023. Its shooting test is the one on this page." },
+    { q: "How many hits do you need to pass?", a: "40 of 50, or 80%. Hits count inside the border of the Q target silhouette." },
+    { q: "Is the NJ CCW test timed?", a: "No. The protocol calls it an untimed course of fire." },
+    { q: "Do I have to qualify with every gun I carry?", a: "The 2023 protocol doesn't ask for it, but an older state rule mentions the guns you intend to carry. Ask your police department before you test." },
+    { q: "Do I shoot it again when I renew?", a: "Not every time. State instructions say one pass covers two permits in a row: your application and one renewal, with no gap. A permit lasts two years." },
+    { q: "Does training from another state count?", a: "Not by itself. You still have to meet New Jersey's own requirements." },
+  ],
+  related: ["carry-permit-shooting-test", "illinois-concealed-carry-shooting-test", "dot-torture", "drills-hub"],
+};
+
+export const illinoisCarryTest: Guide = {
+  slug: "illinois-concealed-carry-shooting-test",
+  section: "drills",
+  title: "Illinois concealed carry shooting test",
+  description: "The Illinois CCL shooting test is 30 rounds at 5, 7 and 10 yards on a B-27 target. You need 21 hits (70%). Steps, a score calculator and a score sheet.",
+  eyebrow: "Illinois",
+  h1: "The Illinois concealed carry shooting test",
+  crumb: "Illinois carry shooting test",
+  answer: "The Illinois Concealed Carry License (CCL) test is at least 30 rounds: 10 each at 5, 7 and 10 yards, on a B-27 silhouette target. You need 70%, which is 21 hits out of 30.",
+  rules: `Illinois law (430 ILCS 66/75), state rules (20 Ill. Adm. Code 1231) and the State Police FAQ, checked ${CARRY_CHECKED}`,
+  about: "Illinois Concealed Carry License live-fire qualification",
+  card: "30 rounds, 5 to 10 yards, 21 hits to pass.",
+  published: CARRY_D,
+  updated: CARRY_D,
+  download: { href: "/printables/illinois-carry-test-score-sheet.pdf", label: "Free score sheet (PDF)" },
+  handoff: { title: "Practice, then ", accent: "log it.", line: "Every range trip, gun and round. Free to start.", screen: "session" },
+  disclaimer: carryDisclaimer,
+  faq: [
+    { q: "How many hits do you need to pass?", a: "21 of 30, or 70%." },
+    { q: "What counts as a hit?", a: "The State Police say a shot in the black part of the B-27 silhouette, including one that breaks the line. Some instructors may score by the rings, so ask first." },
+    { q: "Is the Illinois test timed?", a: "State law sets no time limit, and it doesn't ask you to draw from a holster. Your instructor may add rules." },
+    { q: "Do you shoot again to renew?", a: "Yes. The three-hour renewal class includes the same 30 rounds. A license lasts five years." },
+    { q: "Can I use a rented or borrowed gun?", a: "Possibly. The State Police leave equipment rules to the instructor, so ask before class." },
+    { q: "How long is the class?", a: "At least 16 hours, in person, including the shooting test. Veterans and some others get credit for part of it." },
+  ],
+  related: ["carry-permit-shooting-test", "new-jersey-ccw-shooting-test", "dot-torture", "drills-hub"],
+};
+
 // Hub first, then the drill pages, biggest searches first.
-export const drills: Guide[] = [mozambiqueDrill, billDrill, elPresidenteDrill, dotTortureDrill];
+export const carryGuides: Guide[] = [carryTests, newJerseyCarryTest, illinoisCarryTest];
+export const drills: Guide[] = [mozambiqueDrill, billDrill, elPresidenteDrill, dotTortureDrill, ...carryGuides];

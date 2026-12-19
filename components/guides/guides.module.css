@@ -30,7 +30,7 @@
 .section p, .section li { margin-top: 12px; max-width: 62ch; line-height: 1.6; }
 .section ul, .section ol { padding-left: 1.2em; }
 .section a { color: var(--orange-text); font-weight: 700; }
-.section > figure, .section > .tableWrap, .section > .diagram { margin-top: 20px; }
+.section > figure, .section > form, .section > .tableWrap, .section > .diagram { margin-top: 20px; }
 
 .tableWrap { margin: 0; overflow-x: auto; padding: clamp(16px, 3vw, 28px); border-radius: var(--radius-lg); background: var(--surface); box-shadow: var(--shadow-card); }
 .tableWrap figcaption { margin-top: 12px; color: var(--muted); font-size: var(--fs-small); }

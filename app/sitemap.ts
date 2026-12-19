@@ -14,7 +14,7 @@ const pages: [path: string, updated: string, priority: number][] = [
   ...tools.map((t): [string, string, number] => [`/tools/${t.slug}`, t.updated ?? "2026-12-07", 0.7]),
   ["/guides", "2026-12-18", 0.7],
   ...guides.map((g): [string, string, number] => [`/guides/${g.slug}`, g.updated, 0.7]),
-  ["/drills", "2026-12-10", 0.7],
+  ["/drills", "2026-12-18", 0.7],
   ...drills.map((g): [string, string, number] => [guidePath(g), g.updated, 0.7]),
   ["/shooting-log-app", "2026-12-10", 0.6],
   ["/ammo-inventory-app", "2026-12-07", 0.6],

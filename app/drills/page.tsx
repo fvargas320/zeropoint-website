@@ -1,7 +1,7 @@
 import { GuidePage, GuideSection, GuideTable, guideMetadata } from "@/components/guides/guide-page";
 import styles from "@/components/guides/guides.module.css";
 import { ItemListJsonLd } from "@/components/seo/app-json-ld";
-import { drills, drillsHub as guide } from "@/content/drills";
+import { carryGuides, drills, drillsHub as guide } from "@/content/drills";
 import { guidePath } from "@/content/guides";
 
 export const metadata = guideMetadata(guide);
@@ -27,7 +27,21 @@ export default function DrillsHub() {
 
       <GuideSection title="Drill guides">
         <ul className={styles.hub}>
-          {drills.map((d) => (
+          {drills.filter((d) => !carryGuides.includes(d)).map((d) => (
+            <li key={d.slug}>
+              <a href={guidePath(d)}>
+                <small>{d.eyebrow}</small>
+                <h3>{d.h1}</h3>
+                <span>{d.card}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </GuideSection>
+
+      <GuideSection id="carry-tests" title="Carry permit shooting tests">
+        <ul className={styles.hub}>
+          {carryGuides.map((d) => (
             <li key={d.slug}>
               <a href={guidePath(d)}>
                 <small>{d.eyebrow}</small>

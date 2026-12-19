@@ -30,6 +30,9 @@ const guideLines: Record<string, string[]> = {
   "mozambique-drill": ["The Mozambique", "drill."],
   "el-presidente": ["El", "Presidente."],
   "dot-torture": ["Dot", "Torture."],
+  "carry-permit-shooting-test": ["Carry permit", "shooting tests."],
+  "new-jersey-ccw-shooting-test": ["New Jersey CCW", "shooting test."],
+  "illinois-concealed-carry-shooting-test": ["Illinois carry", "shooting test."],
 };
 
 /** Guides with no hero art (their graphic is a tall infographic in the body)
@@ -38,6 +41,9 @@ const guideLists: Record<string, string[]> = {
   "uspsa-classification": ["Classes and percentages", "How classifiers are scored", "Best 6 of your last 8", "How to move up"],
   "dominant-eye": ["Triangle test", "Pointing test", "Cross-dominant shooting"],
   "california-firearm-safety-certificate": ["30 questions, 23 to pass", "$25 for two tries", "Valid for 5 years", "Free practice test"],
+  "carry-permit-shooting-test": ["Rounds and distances", "Passing scores", "Which target", "State by state"],
+  "new-jersey-ccw-shooting-test": ["50 rounds", "3 to 15 yards", "40 hits to pass", "No time limit"],
+  "illinois-concealed-carry-shooting-test": ["30 rounds", "5, 7 and 10 yards", "21 hits to pass", "B-27 target"],
   "single-action-vs-double-action": ["Single action (SA)", "Double action (DA)", "DA/SA", "Double action only"],
 };
 
@@ -93,7 +99,7 @@ export function toolOg(slug: string) {
 export const guideOgAlt = (key: string) => {
   const g = byKey(key);
   const shown = guideLists[key] ? `a list: ${guideLists[key].join(", ")}` : lowerFirst(art[key]);
-  return `${g.h1}: a ZeroPoint ${g.section === "drills" ? "drill guide" : g.disclaimer ? "guide" : "guide for match shooters"}, shown with ${shown}.`;
+  return `${g.h1}: a ZeroPoint ${g.disclaimer ? "guide" : g.section === "drills" ? "drill guide" : "guide for match shooters"}, shown with ${shown}.`;
 };
 export const toolOgAlt = (slug: string) =>
   `${tools.find((x) => x.slug === slug)!.h1}: a free tool from ZeroPoint, with a worked example: ${toolCards[slug].example.says}.`;
