@@ -1,6 +1,5 @@
 import type { StaticImageData } from "next/image";
 import uspsaTargetDimensions from "@/assets/images/guides/uspsa-target-dimensions.webp";
-import idpaTargetDimensions from "@/assets/images/guides/idpa-target-dimensions.webp";
 import practiscoreResults from "@/assets/images/guides/practiscore-results.webp";
 import idpaVsUspsa from "@/assets/images/guides/idpa-vs-uspsa.webp";
 import uspsaDivisions from "@/assets/images/guides/uspsa-divisions.webp";
@@ -25,7 +24,6 @@ import singleActionVsDoubleAction from "@/assets/images/guides/single-action-vs-
 // variants each; the others are in docs/design/seo-guides/).
 export const guideArt: Record<string, { src: StaticImageData; alt: string }> = {
   "uspsa-target-dimensions": { src: uspsaTargetDimensions, alt: "A blank tan cardboard practical-shooting target with angled shoulders and a square head, taped at the top, beside a yellow tape measure." },
-  "idpa-target-dimensions": { src: idpaTargetDimensions, alt: "A blank tan cardboard silhouette target with a round head and a few square tan pasters, next to a yellow tape measure." },
   "practiscore-results": { src: practiscoreResults, alt: "A brown clipboard holding a blurred printed results table, with a black pen across it and three brass pistol casings beside it." },
   "idpa-vs-uspsa": { src: idpaVsUspsa, alt: "Two blank tan cardboard targets side by side, one with angled shoulders and a square head and one with a round head, each taped at the top." },
   "uspsa-divisions": { src: uspsaDivisions, alt: "An open black range bag with dividers, four black pistol magazines in a row, a small pile of brass cartridges and a roll of masking tape." },

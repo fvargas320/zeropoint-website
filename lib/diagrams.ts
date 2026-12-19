@@ -163,7 +163,7 @@ export function uspsaTargetSvg(o: Opts) {
       ${d(15, 49.6, 30, 49.6, `5.91" (15)`, "below")}
       ${d(7.5, 62, 37.5, 62, `11.81" (30) C zone`, "below")}
       ${d(-3, 15, -3, 20, `1.97" (5)`, "left")}
-      ${d(46.5, 20, 46.5, 60, `17.72" (45)`, "right")}
+      ${d(46.5, 15, 46.5, 60, `17.72" (45)`, "right")}
       <text x="22.5" y="${75 + 3}" text-anchor="middle" font-size="1.55" fill="${MUTED}">0.20" (0.5 cm) non-scoring border · inches (cm)</text>`;
   }
   return svg(vb, `<g font-size="1.55">${body}</g>`, o, "USPSA target with A, C and D scoring zones and dimensions", uspsaTarget.widthIn);
@@ -318,7 +318,7 @@ export function idpaTargetWebSvg() {
       <polygon points="${pts(outline)}"/><polygon points="${pts(minusOne)}"/><line x1="${f(hx0)}" y1="6" x2="${f(hx1)}" y2="6"/>
     </g>
     <g fill="none" stroke="${W_ORANGE}" stroke-width="0.16"><circle cx="${f(cx)}" cy="3" r="2"/><circle cx="${f(cx)}" cy="13" r="4"/></g>
-    ${zone("-0", cx, 3)}${zone("-1", hx1 - 0.85, 4.8)}${zone("-0", cx, 11.2)}${zone("-1", cx, 20.5)}${zone("-3", 1.35, 16)}${zone("-3", W - 1.35, 16)}${zone("-3", cx, 27.2)}
+    ${zone("-0", cx, 3)}${zone("-1", hx1 - 1, 5.15)}${zone("-0", cx, 11.2)}${zone("-1", cx, 20.5)}${zone("-3", 1.35, 16)}${zone("-3", W - 1.35, 16)}${zone("-3", cx, 27.2)}
     ${wdim(-b, -1.7, W + b, -1.7, `${inch(idpaTarget.widthIn)} wide`, "above", d)}
     ${wdim(W + 1.2, -b, W + 1.2, 30 + b, `${inch(idpaTarget.heightIn)}`, "right", d)}
     ${wdim(hx0 - 1.2, 0, hx0 - 1.2, 6, `6"`, "left", d)}
@@ -327,7 +327,7 @@ export function idpaTargetWebSvg() {
 }
 
 /** USPSA target for the web page. Centimetres, labelled in inches (inches
-    govern). Five labels; the full set is in the table. */
+    govern). Six labels; the full set is in the table. */
 export function uspsaTargetWebSvg() {
   const outline: [number, number][] = [[15, 0], [30, 0], [30, 15], [40, 15], [45, 20], [45, 60], [37.5, 75], [7.5, 75], [0, 60], [0, 20], [5, 15], [15, 15]];
   const cZone: [number, number][] = [[15, 15], [7.5, 20], [7.5, 48], [12.5, 60], [32.5, 60], [37.5, 48], [37.5, 20], [30, 15]];
@@ -340,13 +340,14 @@ export function uspsaTargetWebSvg() {
       <polygon points="${pts(cZone)}"/><line x1="15" y1="15" x2="30" y2="15"/>
     </g>
     <g fill="none" stroke="${W_ORANGE}" stroke-width="0.6"><rect x="15" y="20" width="15" height="28"/><rect x="17.5" y="2.5" width="10" height="5"/></g>
-    ${zone("A", 22.5, 5)}${zone("C", 22.5, 11.3)}${zone("A", 22.5, 34)}${zone("C", 11.2, 34)}${zone("C", 33.8, 34)}${zone("D", 3.75, 40)}${zone("D", 41.25, 40)}${zone("C", 22.5, 54)}${zone("D", 22.5, 69)}
+    ${zone("A", 22.5, 5)}${zone("C", 22.5, 11.3)}${zone("A", 22.5, 30)}${zone("C", 11.2, 34)}${zone("C", 33.8, 34)}${zone("D", 3.75, 40)}${zone("D", 41.25, 40)}${zone("C", 22.5, 54)}${zone("D", 22.5, 69)}
+    ${wdim(15, 42, 30, 42, `5.91"`, "above", d)}
     ${wdim(0, -3.5, 45, -3.5, `17.72" wide`, "above", d)}
     ${wdim(48, 0, 48, 75, `29.53"`, "right", d)}
     ${wdim(11.5, 0, 11.5, 15, `5.91"`, "left", d)}
     ${wdim(-3, 20, -3, 48, `11.02"`, "left", d)}
     ${wdim(7.5, 63, 37.5, 63, `11.81"`, "below", d)}`;
-  return webSvg([-12.5, -9, 45 + 12.5 + 14, 75 + 9 + 1.5], body, "USPSA target with A, C and D zones: 17.72 inches wide, 29.53 tall, 5.91 inch head, 11.02 inch lower A zone, 11.81 inch C zone", 2.85);
+  return webSvg([-12.5, -9, 45 + 12.5 + 14, 75 + 9 + 1.5], body, "USPSA target with A, C and D zones: 17.72 inches wide, 29.53 tall, 5.91 inch head, 5.91 by 11.02 inch body A zone, 11.81 inch C zone", 2.85);
 }
 
 /** Dot Torture dot grid only, at the exact positions of the printed target.
