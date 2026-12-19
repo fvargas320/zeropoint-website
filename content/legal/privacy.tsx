@@ -5,14 +5,14 @@ export function PrivacyBody() {
       <div className="page-header">
       <p className="eyebrow">Legal</p>
       <h1>Privacy Policy</h1>
-      <p className="updated">Last updated: December 7, 2026</p>
+      <p className="updated">Last updated: December 18, 2026</p>
       </div>
       <article className="prose">
       <p>ZeroPoint ("we," "our," or "us") makes ZeroPoint, a range log for shooters (the "App"), and runs zeropointlog.com (the "Site"). This policy explains what information we collect, where it is kept, who can see it and what you can do about it. By using the App or the Site you agree to this policy.</p>
       <h2>The short version</h2>
       <ul>
       <li>We do not sell your personal information.</li>
-      <li>When you're signed in, your range log (sessions, notes, firearms and ammo inventory) is backed up to our servers on every plan so a new phone or a reinstall doesn't lose it. You can turn this off in Settings › Your data. Target photos and videos are backed up only with Pro.</li>
+      <li>When you're signed in, your range log (sessions, notes, firearms and ammo inventory) is backed up to our servers on every plan so a new phone or a reinstall doesn't lose it. You can turn this off in Settings › Your data. On iPhone, up to 1 GB of your photos is backed up on the free plan too. Videos are backed up only with Pro. On Android, free backup arrives with version 1.6; until then your log, photos and videos are backed up only with Pro.</li>
       <li>Some things always use our servers because they cannot work otherwise: your account, your public profile, friends and crews, crew chat, and firearm photos.</li>
       <li>Firearm serial numbers never leave your phone.</li>
       <li>The App does not access your device's location.</li>
@@ -42,9 +42,9 @@ export function PrivacyBody() {
       </ul>
       <h2>Where your data is stored</h2>
       <h3>Free plan</h3>
-      <p>Your range log (sessions, notes, firearms and ammo inventory) is stored on your device and backed up to our servers, so it comes back when you sign in on a new phone. Target photos and videos stay on your device: if you delete the App or lose your phone without Pro, they are gone. If you turn off Back up to cloud in Settings › Your data, your range log stays on your device only too. Your account, profile, social activity, firearm photos and the other items listed above as using our servers are stored in the cloud.</p>
+      <p>Your range log (sessions, notes, firearms and ammo inventory) is stored on your device and backed up to our servers, so it comes back when you sign in on a new phone. So is up to 1 GB of your photos. Videos, and photos past 1 GB, stay on your device: if you delete the App or lose your phone without Pro, they are gone. If you turn off Back up to cloud in Settings › Your data, your range log and photos stay on your device only. On Android, this free backup arrives with version 1.6; until then everything you log on the free plan stays on your device. Your account, profile, social activity, firearm photos and the other items listed above as using our servers are stored in the cloud.</p>
       <h3>Pro</h3>
-      <p>With Pro, your target photos and videos are also stored on our servers so they sync across your devices, along with a weekly summary of your stats that your friends can see if your privacy settings allow it.</p>
+      <p>With Pro, all your photos and videos are also stored on our servers so they sync across your devices, along with a weekly summary of your stats that your friends can see if your privacy settings allow it.</p>
       <p>Our servers are provided by Supabase, hosted on Amazon Web Services in the United States.</p>
       <h2>What other people can see</h2>
       <ul>

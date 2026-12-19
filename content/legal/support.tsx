@@ -12,7 +12,7 @@ export const supportQuestions: { label: string; items: Faq[] }[] = [
       },
       {
         q: "Will I lose my data if I cancel Pro?",
-        a: "Cloud data is kept for 30 days after the subscription ends, and may be deleted after that. Data stored on your device stays.",
+        a: "No. Everything on your phone stays, and you can still export it free. Cloud photos and videos are kept for at least 12 months after Pro ends.",
       },
     ],
   },
@@ -21,11 +21,11 @@ export const supportQuestions: { label: string; items: Faq[] }[] = [
     items: [
       {
         q: "How do I export my data?",
-        a: "Go to Settings › Data & Privacy › Export Data. You can export sessions, firearms and related records. It's available to all users.",
+        a: "Go to Settings › Your data › Export my data. It's free on every plan. You get a .zip of spreadsheets, a JSON copy, and the photos and videos on your phone.",
       },
       {
         q: "How do I delete my account?",
-        a: "Go to Settings › Account › Delete Account. This permanently deletes your account and its server data, so export anything you want to keep first.",
+        a: "Go to Settings › Account and sign-in › Delete account. This permanently deletes your account and its server data, so export anything you want to keep first.",
       },
     ],
   },

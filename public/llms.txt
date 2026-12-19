@@ -9,7 +9,10 @@
 - Firearms and maintenance (armory).
 - IDPA, USPSA and Steel Challenge match results: share or import results from PractiScore and see time, points down or points lost and penalties per stage, head to head with any shooter, and a projected class from classifier runs.
 - Drills with personal bests.
-- Web app at https://app.zeropointlog.com to view your log on a computer.
+- Export on every plan, free: a .zip of CSV spreadsheets, a JSON copy, and the photos and videos on the phone.
+- Backup: on iPhone, the log and up to 1 GB of photos back up free; videos need Pro. On Android, backup is part of Pro for now.
+- Privacy: data is never sold, firearm serial numbers never leave the phone, and the app doesn't use location.
+- Web app at https://app.zeropointlog.com to view your log on a computer (Pro).
 
 ## Pages
 
@@ -19,6 +22,7 @@
 - [Shooting log app](https://www.zeropointlog.com/shooting-log-app)
 - [Ammo inventory app](https://www.zeropointlog.com/ammo-inventory-app)
 - [Contact and support](https://www.zeropointlog.com/support)
+- [Export, backup and privacy](https://www.zeropointlog.com/your-data)
 - [Privacy](https://www.zeropointlog.com/privacy)
 
 ## Free tools

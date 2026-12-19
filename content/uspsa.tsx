@@ -117,7 +117,7 @@ export function uspsaFaq(matchesLive: boolean, lifetime = false): Faq[] {
     },
     {
       q: "Is it free?",
-      a: `Yes. Importing matches, your match page and head to head are free. Pro (${money(pricing.monthly)} a month or ${money(pricing.yearly)} a year in the US${lifetime ? `, or ${money(pricing.lifetime)} once for Founders Lifetime` : ""}) adds the deeper analysis, like the coach’s read, what-ifs and your stages against the stage winner, plus cloud backup and no ads.`,
+      a: `Yes. Importing matches, your match page and head to head are free. Pro (${money(pricing.monthly)} a month or ${money(pricing.yearly)} a year in the US${lifetime ? `, or ${money(pricing.lifetime)} once for Founders Lifetime` : ""}) adds the deeper analysis, like the coach’s read, what-ifs and your stages against the stage winner, plus your log on a computer and no ads.`,
     },
     {
       q: "How does classification work?",
