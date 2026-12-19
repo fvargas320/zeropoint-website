@@ -47,6 +47,8 @@ const guideLines: Record<string, string[]> = {
     show a short list on a white card instead. */
 const guideLists: Record<string, string[]> = {
   "uspsa-classification": ["Classes and percentages", "How classifiers are scored", "Best 6 of your last 8", "How to move up"],
+  "uspsa-target-dimensions": ["17.72 × 29.53 inches", "A zone: 5.91 × 11.02", "C zone: 11.81 × 17.72", "Free to-scale PDF"],
+  "idpa-target-dimensions": ["18 1/8 × 30 3/4 inches", "Body -0: 8 inch circle", "Head -0: 4 inch circle", "Free to-scale PDF"],
   "rifle-zero-target": ["25, 36, 50 and 100 yards", "Where to hit at 25", "Clicks per inch", "1 inch grid"],
   "silhouette-target": ["Full size at home", "Sizes compared", "B-27, B-29, FBI Q", "USPSA and IDPA"],
   "b27-target": ["24 × 45 inch sheet", "Every ring size", "Full size at home", "States that use it"],

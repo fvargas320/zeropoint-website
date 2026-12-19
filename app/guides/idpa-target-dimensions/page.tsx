@@ -1,16 +1,36 @@
-import { GuidePage, GuideSection, GuideTable, guideMetadata } from "@/components/guides/guide-page";
-import styles from "@/components/guides/guides.module.css";
+import { GuidePage, GuideSection, GuideTable, HeroDiagram, guideMetadata } from "@/components/guides/guide-page";
 import { idpaTargetGuide as guide } from "@/content/guides";
 import { idpaRules } from "@/content/rules";
 import { idpaTargetWebSvg } from "@/lib/diagrams";
-import local from "./diagram.module.css";
 
 export const metadata = guideMetadata(guide);
 
 export default function Page() {
   return (
-    <GuidePage guide={guide}>
-      <GuideSection title="IDPA target dimensions">
+    <GuidePage guide={guide} hero={<HeroDiagram svg={idpaTargetWebSvg()} />}>
+      <GuideSection title="IDPA zone sizes and points down">
+        <GuideTable
+          fit
+          caption="Size and points down per hit"
+          head={["Zone", "Size", "Points down"]}
+          rows={[
+            ["-0,\u00a0body", "8\" circle", "0"],
+            ["-0,\u00a0head", "4\" circle", "0"],
+            ["-1,\u00a0body", "12\" wide, around the circle", "1"],
+            ["-1,\u00a0head", "Rest of the 6\" ×\u00a06\" head", "1"],
+            ["-3", "Body outside the -1 zone", "3"],
+            ["Miss", "Off the scoring area, border included", String(idpaRules.missPointsDown)],
+          ]}
+          note="IDPA Rulebook 2026.2, page 20 and rule 4.12.1.1."
+        />
+        <ul>
+          <li>Each point down adds {idpaRules.secondsPerPointDown} second to your time.</li>
+          <li>A hit on a non-threat target adds {idpaRules.penaltySeconds.nonThreat} seconds.</li>
+          <li>A required head shot has to land above the neckline, or it&apos;s a miss. A required body shot has to land below it.</li>
+        </ul>
+      </GuideSection>
+
+      <GuideSection title="Full IDPA target dimensions">
         <GuideTable
           caption="Official IDPA target, printed dimensions"
           head={["Part", "Size"]}
@@ -29,33 +49,7 @@ export default function Page() {
           ]}
           note="From the “Official IDPA Target” figure, IDPA Rulebook 2026.2, page 20. The width of the bottom edge is drawn but not dimensioned in the rulebook."
         />
-      </GuideSection>
-
-      <GuideSection title="IDPA target diagram">
-        <figure className={`${styles.diagram} ${local.fig}`}>
-          <div className={local.art} dangerouslySetInnerHTML={{ __html: idpaTargetWebSvg() }} />
-          <figcaption>Drawn to scale. The <a href="/printables/idpa-target-dimensions.pdf" download>PDF</a> has a Letter page and a full-size page for a print shop.</figcaption>
-        </figure>
-      </GuideSection>
-
-      <GuideSection title="IDPA scoring zones">
-        <GuideTable
-          caption="Points down per zone"
-          head={["Zone", "Where", "Points down", "Time added"]}
-          rows={[
-            ["-0", "8\" body circle, 4\" head circle", "0", "0 s"],
-            ["-1", "Body octagon outside the circle; rest of the head", "1", `${idpaRules.secondsPerPointDown} s`],
-            ["-3", "Body outside the -1 zone", "3", "3 s"],
-            ["Miss", "Off the scoring area, border included", String(idpaRules.missPointsDown), "5 s"],
-            ["Hit on a non-threat", "Any hit on a non-threat target", "—", `${idpaRules.penaltySeconds.nonThreat} s each`],
-          ]}
-          note="IDPA Rulebook 2026.2, rules 4.12.1.1 and 4.11.2. Each point down adds 1 second."
-        />
-        <ul>
-          <li>The head has no -3 zone.</li>
-          <li>A required head shot has to land above the neckline, or it&apos;s a miss.</li>
-          <li>A required body shot has to land below it.</li>
-        </ul>
+        <p>The <a href="/printables/idpa-target-dimensions.pdf" download>free PDF</a> has a Letter page and a full-size page for a print shop.</p>
       </GuideSection>
 
       <GuideSection title="IDPA steel targets">
