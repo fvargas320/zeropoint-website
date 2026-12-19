@@ -67,19 +67,25 @@ export const idpaTarget = {
   minusOneW: 12,
 };
 
+/** IDPA shape, in inches. Scoring outline (perforation): head, shoulders
+    (2" × 3" bevel), sides, 5" bottom bevel. -1 zone: 12" wide, 10" straight
+    sides, 5" lower bevel, 6" bottom. */
+const idpaShape: Record<"outline" | "minusOne", [number, number][]> = {
+  outline: [
+    [5.6875, 0], [11.6875, 0], [11.6875, 6], [15.375, 6], [17.375, 9], [17.375, 25], [14.6875, 30], [2.6875, 30], [0, 25], [0, 9], [2, 6], [5.6875, 6],
+  ],
+  minusOne: [
+    [5.6875, 6], [11.6875, 6], [14.6875, 9], [14.6875, 19], [11.6875, 24], [5.6875, 24], [2.6875, 19], [2.6875, 9],
+  ],
+};
+
 export function idpaTargetSvg(o: Opts) {
   const W = idpaTarget.scoringW;
   const cx = W / 2;
   const hx0 = cx - 3;
   const hx1 = cx + 3;
-  // Scoring outline (perforation): head, shoulders (2" × 3" bevel), sides, 5" bottom bevel.
-  const outline: [number, number][] = [
-    [hx0, 0], [hx1, 0], [hx1, 6], [W - 2, 6], [W, 9], [W, 25], [cx + 6, 30], [cx - 6, 30], [0, 25], [0, 9], [2, 6], [hx0, 6],
-  ];
-  // -1 zone: 12" wide, 10" straight sides, 5" lower bevel, 6" bottom.
-  const minusOne: [number, number][] = [
-    [hx0, 6], [hx1, 6], [cx + 6, 9], [cx + 6, 19], [cx + 3, 24], [cx - 3, 24], [cx - 6, 19], [cx - 6, 9],
-  ];
+  const outline = idpaShape.outline;
+  const minusOne = idpaShape.minusOne;
   const b = idpaTarget.border;
   const pad = o.labels ? { l: 2.6, r: 7.4, t: 2.9, b: 1.8 } : { l: b, r: b, t: b, b: b };
   const vb: [number, number, number, number] = [-pad.l, -pad.t, W + pad.l + pad.r, 30 + pad.t + pad.b];
@@ -131,9 +137,15 @@ export const uspsaTarget = {
   heightIn: 29.53,
 };
 
+/** USPSA shape, in centimetres. */
+const uspsaShape: Record<"outline" | "cZone", [number, number][]> = {
+  outline: [[15, 0], [30, 0], [30, 15], [40, 15], [45, 20], [45, 60], [37.5, 75], [7.5, 75], [0, 60], [0, 20], [5, 15], [15, 15]],
+  cZone: [[15, 15], [7.5, 20], [7.5, 48], [12.5, 60], [32.5, 60], [37.5, 48], [37.5, 20], [30, 15]],
+};
+
 export function uspsaTargetSvg(o: Opts) {
-  const outline: [number, number][] = [[15, 0], [30, 0], [30, 15], [40, 15], [45, 20], [45, 60], [37.5, 75], [7.5, 75], [0, 60], [0, 20], [5, 15], [15, 15]];
-  const cZone: [number, number][] = [[15, 15], [7.5, 20], [7.5, 48], [12.5, 60], [32.5, 60], [37.5, 48], [37.5, 20], [30, 15]];
+  const outline = uspsaShape.outline;
+  const cZone = uspsaShape.cZone;
   const pad = o.labels ? { l: 15, r: 28, t: 6.5, b: 4 } : { l: 0, r: 0, t: 0, b: 0 };
   const vb: [number, number, number, number] = [-pad.l, -pad.t, 45 + pad.l + pad.r, 75 + pad.t + pad.b];
   const k = 2.54; // cm per inch, for the dimension helper's tick size
@@ -302,12 +314,8 @@ export function idpaTargetWebSvg() {
   const hx0 = cx - 3;
   const hx1 = cx + 3;
   const b = idpaTarget.border;
-  const outline: [number, number][] = [
-    [hx0, 0], [hx1, 0], [hx1, 6], [W - 2, 6], [W, 9], [W, 25], [cx + 6, 30], [cx - 6, 30], [0, 25], [0, 9], [2, 6], [hx0, 6],
-  ];
-  const minusOne: [number, number][] = [
-    [hx0, 6], [hx1, 6], [cx + 6, 9], [cx + 6, 19], [cx + 3, 24], [cx - 3, 24], [cx - 6, 19], [cx - 6, 9],
-  ];
+  const outline = idpaShape.outline;
+  const minusOne = idpaShape.minusOne;
   const d: WDim = { font: 0.95, tick: 0.35, sw: 0.09, gap: 0.5 };
   const zone = (label: string, x: number, y: number) =>
     `<text x="${f(x)}" y="${f(y)}" text-anchor="middle" dominant-baseline="central" font-size="1.4" font-weight="800">${label}</text>`;
@@ -329,8 +337,8 @@ export function idpaTargetWebSvg() {
 /** USPSA target for the web page. Centimetres, labelled in inches (inches
     govern). Six labels; the full set is in the table. */
 export function uspsaTargetWebSvg() {
-  const outline: [number, number][] = [[15, 0], [30, 0], [30, 15], [40, 15], [45, 20], [45, 60], [37.5, 75], [7.5, 75], [0, 60], [0, 20], [5, 15], [15, 15]];
-  const cZone: [number, number][] = [[15, 15], [7.5, 20], [7.5, 48], [12.5, 60], [32.5, 60], [37.5, 48], [37.5, 20], [30, 15]];
+  const outline = uspsaShape.outline;
+  const cZone = uspsaShape.cZone;
   const d: WDim = { font: 2.85, tick: 1, sw: 0.3, gap: 1.2 };
   const zone = (label: string, x: number, y: number) =>
     `<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" font-size="4.6" font-weight="800">${label}</text>`;
@@ -348,6 +356,37 @@ export function uspsaTargetWebSvg() {
     ${wdim(-3, 20, -3, 48, `11.02"`, "left", d)}
     ${wdim(7.5, 63, 37.5, 63, `11.81"`, "below", d)}`;
   return webSvg([-12.5, -9, 45 + 12.5 + 14, 75 + 9 + 1.5], body, "USPSA target with A, C and D zones: 17.72 inches wide, 29.53 tall, 5.91 inch head, 5.91 by 11.02 inch body A zone, 11.81 inch C zone", 2.85);
+}
+
+/** Both targets side by side at one scale, standing on the same line, for
+    the IDPA vs USPSA guide. Inches; the USPSA shape is scaled from cm. */
+export function idpaVsUspsaWebSvg() {
+  const b = idpaTarget.border;
+  const cx = idpaTarget.scoringW / 2;
+  const right = idpaTarget.widthIn + 3.5;
+  const foot = idpaTarget.heightIn;
+  const zone = (label: string, x: number, y: number) =>
+    `<text x="${f(x)}" y="${f(y)}" text-anchor="middle" dominant-baseline="central" font-size="2" font-weight="800">${label}</text>`;
+  const name = (label: string, size: string, x: number) =>
+    `<g text-anchor="middle"><text x="${f(x)}" y="-2" font-size="2.6" font-weight="800">${label}</text><text x="${f(x)}" y="${f(foot + 2.7)}" font-size="1.6" fill="${W_MUTED}">${size}</text></g>`;
+  const idpa = `<g transform="translate(${b} ${b})">
+    <polygon points="${pts(idpaShape.outline)}" fill="${W_LINE}" stroke="${W_LINE}" stroke-width="${b * 2}" stroke-linejoin="miter"/>
+    <polygon points="${pts(idpaShape.outline)}" fill="${W_PAPER}"/>
+    <g fill="none" stroke="${W_MUTED}" stroke-width="0.12" stroke-dasharray="0.4 0.28"><polygon points="${pts(idpaShape.minusOne)}"/><line x1="${f(cx - 3)}" y1="6" x2="${f(cx + 3)}" y2="6"/></g>
+    <g fill="none" stroke="${W_ORANGE}" stroke-width="0.24"><circle cx="${f(cx)}" cy="3" r="2"/><circle cx="${f(cx)}" cy="13" r="4"/></g>
+    ${zone("-0", cx, 3)}${zone("-0", cx, 13)}${zone("-1", cx, 20.4)}${zone("-3", cx, 27.1)}
+  </g>`;
+  const uspsa = `<g transform="translate(${f(right)} ${f(foot - uspsaTarget.heightIn)})"><g transform="scale(${f(1 / 2.54)})">
+    <polygon points="${pts(uspsaShape.outline)}" fill="${W_PAPER}" stroke="${W_LINE}" stroke-width="1.2" stroke-linejoin="miter"/>
+    <g fill="none" stroke="${W_MUTED}" stroke-width="0.3" stroke-dasharray="1 0.7"><polygon points="${pts(uspsaShape.cZone)}"/><line x1="15" y1="15" x2="30" y2="15"/></g>
+    <g fill="none" stroke="${W_ORANGE}" stroke-width="0.6"><rect x="15" y="20" width="15" height="28"/><rect x="17.5" y="2.5" width="10" height="5"/></g></g>
+    ${zone("A", 8.86, 1.97)}${zone("A", 8.86, 13.4)}${zone("C", 8.86, 21.3)}${zone("D", 8.86, 26.6)}
+  </g>`;
+  const w = right + uspsaTarget.widthIn;
+  return webSvg([-0.4, -4.6, w + 0.8, foot + 8], `${idpa}${uspsa}
+    ${name("IDPA", `${inch(idpaTarget.widthIn)} × ${inch(idpaTarget.heightIn)}`, idpaTarget.widthIn / 2)}
+    ${name("USPSA", `${uspsaTarget.widthIn}" × ${uspsaTarget.heightIn}"`, right + uspsaTarget.widthIn / 2)}`,
+    "The IDPA target, 18 1/8 by 30 3/4 inches with -0, -1 and -3 zones, beside the USPSA target, 17.72 by 29.53 inches with A, C and D zones, at the same scale", 1.6);
 }
 
 /** Dot Torture dot grid only, at the exact positions of the printed target.
