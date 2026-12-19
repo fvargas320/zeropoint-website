@@ -17,7 +17,7 @@ export function GET() {
 
   out.push("## Guides", "");
   for (const g of guides) {
-    out.push(`### ${g.h1}`, `URL: ${site.url}/guides/${g.slug}`, `Rules as of: ${g.rules}. Updated ${g.updated}.`, "", g.answer, "");
+    out.push(`### ${g.h1}`, `URL: ${site.url}/guides/${g.slug}`, `Rules as of: ${g.rules}. Updated ${g.updated}.`, "", g.answer, "", ...g.points.map((x) => `- ${x}`), "");
     for (const f of g.faq) out.push(`- Q: ${f.q}`, `  A: ${text(f.a)}`);
     if (g.download) out.push(`- Printable: ${site.url}${g.download.href}`);
     out.push("");
@@ -25,7 +25,7 @@ export function GET() {
 
   out.push("## Pistol drills", "");
   for (const g of [drillsHub, ...drills]) {
-    out.push(`### ${g.h1}`, `URL: ${site.url}${guidePath(g)}`, `Sources as of: ${g.rules}. Updated ${g.updated}.`, "", g.answer, "");
+    out.push(`### ${g.h1}`, `URL: ${site.url}${guidePath(g)}`, `Sources as of: ${g.rules}. Updated ${g.updated}.`, "", g.answer, "", ...g.points.map((x) => `- ${x}`), "");
     for (const f of g.faq) out.push(`- Q: ${f.q}`, `  A: ${text(f.a)}`);
     if (g.download) out.push(`- Printable: ${site.url}${g.download.href}`);
     out.push("");

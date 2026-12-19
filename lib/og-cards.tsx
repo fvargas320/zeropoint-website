@@ -13,6 +13,10 @@ import { shareCard, type Art } from "./share-card";
 const guideLines: Record<string, string[]> = {
   "uspsa-target-dimensions": ["USPSA target", "dimensions."],
   "idpa-target-dimensions": ["IDPA target", "dimensions."],
+  "b27-target": ["B-27 target,", "free to print."],
+  "fbi-q-target": ["FBI Q target,", "free to print."],
+  "b8-target": ["B-8 target,", "free to print."],
+  "zero-a-pistol-red-dot": ["Zero your", "pistol red dot."],
   "practiscore-results": ["Read your", "match results."],
   "idpa-vs-uspsa": ["IDPA vs", "USPSA."],
   "uspsa-divisions": ["USPSA divisions,", "explained."],
@@ -39,6 +43,10 @@ const guideLines: Record<string, string[]> = {
     show a short list on a white card instead. */
 const guideLists: Record<string, string[]> = {
   "uspsa-classification": ["Classes and percentages", "How classifiers are scored", "Best 6 of your last 8", "How to move up"],
+  "b27-target": ["24 × 45 inch sheet", "Every ring size", "Full size at home", "States that use it"],
+  "fbi-q-target": ["26 × 12 inch bottle", "In or out, no rings", "Full size at home", "States that use it"],
+  "b8-target": ["Full size on one sheet", "10 ring: 3.36 inches", "Three drills"],
+  "zero-a-pistol-red-dot": ["Six steps", "Clicks per inch", "Which distance", "Free grid target"],
   "dominant-eye": ["Triangle test", "Pointing test", "Cross-dominant shooting"],
   "california-firearm-safety-certificate": ["30 questions, 23 to pass", "$25 for two tries", "Valid for 5 years", "Free practice test"],
   "carry-permit-shooting-test": ["Rounds and distances", "Passing scores", "Which target", "State by state"],

@@ -28,32 +28,31 @@ export default function Page() {
       <GuideSection title="El Presidente diagram">
         <figure className={`${styles.diagram} ${local.fig}`}>
           <div className={local.art} dangerouslySetInnerHTML={{ __html: elPresidenteWebSvg() }} />
-          <figcaption>Seen from above, turned so the 10 yards run left to right. On the beep: turn, draw, 2 on each target, reload, 2 more on each. The <a href="/printables/el-presidente-setup.pdf" download>setup sheet PDF</a> has this diagram, the steps and a log for your runs.</figcaption>
+          <figcaption>Seen from above. The <a href="/printables/el-presidente-setup.pdf" download>setup sheet (PDF)</a> has this, the steps and a log.</figcaption>
         </figure>
       </GuideSection>
 
       <GuideSection title="How to run El Presidente">
         <ol>
-          <li>Set three targets 1 yard apart. Stand 10 yards back, facing away from them.</li>
-          <li>Gun holstered, a spare magazine on your belt, hands above your shoulders.</li>
-          <li>On the beep, turn, draw, and fire two shots on each target.</li>
-          <li>Reload, then fire two more on each target.</li>
-          <li>Stop the clock on the 12th shot and check every hit.</li>
+          <li><b>Set up.</b> Three targets, 1 yard apart, 10 yards away.</li>
+          <li><b>Face away.</b> Gun holstered, hands above your shoulders.</li>
+          <li><b>Turn, then draw.</b> Two shots on each target.</li>
+          <li><b>Reload.</b> Two more on each.</li>
+          <li><b>Check every hit.</b> 12 A hits under 10 seconds is the goal.</li>
         </ol>
-        <p>A clean run is 12 A hits under 10 seconds. Log your time and hits every run, clean or not.</p>
       </GuideSection>
 
       <GuideSection title="Common mistakes">
         <ul>
-          <li>Turning and drawing at the same time before you&apos;re facing the targets. Turn, then draw, safely.</li>
-          <li>Fumbling the reload. Practice it on its own until it&apos;s smooth.</li>
-          <li>Snapping between targets and missing the first shot on each.</li>
-          <li>Racing the clock with C hits. The standard is all A hits.</li>
+          <li><b>Drawing while you turn.</b> Turn first, then draw.</li>
+          <li><b>Fumbling the reload.</b> Practice it on its own.</li>
+          <li><b>Missing the first shot on each target.</b> Let the sights settle.</li>
+          <li><b>Racing with C hits.</b> The standard is all A.</li>
         </ul>
       </GuideSection>
 
       <GuideSection title="Where El Presidente comes from">
-        <p>Jeff Cooper built it, by most accounts to test the bodyguards of a Latin American president, which gave it the name. Shooting Illustrated and Handguns both give the 10-second par.</p>
+        <p>Jeff Cooper built it. Most accounts say it was to test a Latin American president&apos;s bodyguards.</p>
       </GuideSection>
     </GuidePage>
   );

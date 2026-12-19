@@ -42,31 +42,30 @@ export default function Page() {
               ))}
             </ol>
           </div>
-          <figcaption>Ten 2-inch dots, laid out as on the original target. <a href="/printables/dot-torture-target.pdf" download>Download the PDF</a> and print at 100% (actual size), not “fit to page”, or the dots shrink.</figcaption>
+          <figcaption>Fits one Letter page. <a href="/printables/dot-torture-target.pdf" download>Download the PDF</a> and print at 100%.</figcaption>
         </figure>
       </GuideSection>
 
       <GuideSection title="How to run and score Dot Torture">
         <ol>
-          <li>Print the target at actual size and hang it at 3 yards.</li>
-          <li>Shoot the dots in order, 1 to 10, as the table says.</li>
-          <li>Take as long as you need. There&apos;s no time limit.</li>
-          <li>Count the hits in the dots. Your score is hits out of 50.</li>
+          <li><b>Print it at 100%.</b> Hang it at 3 yards.</li>
+          <li><b>Shoot dots 1 to 10 in order.</b> Follow the table above.</li>
+          <li><b>Take your time.</b> There&apos;s no clock.</li>
+          <li><b>Count your hits.</b> 50 of 50 passes. One miss and you shoot it again.</li>
         </ol>
-        <p>You pass only with 50 of 50. A single miss anywhere means you shoot it again. Log the score and the distance each time.</p>
       </GuideSection>
 
       <GuideSection title="Common mistakes">
         <ul>
-          <li>Printing with “fit to page”, which makes the dots smaller than 2 inches.</li>
-          <li>Rushing the draws. Speed isn&apos;t scored here; hits are.</li>
-          <li>Losing count on the pairs (dots 3 and 4, 6 and 7). Say the count out loud.</li>
-          <li>Moving the target back before you&apos;ve shot it clean.</li>
+          <li><b>Printing &ldquo;fit to page&rdquo;.</b> The dots come out too small.</li>
+          <li><b>Rushing the draw.</b> Only hits count here.</li>
+          <li><b>Losing count on the pairs.</b> Say it out loud.</li>
+          <li><b>Moving back too soon.</b> Shoot it clean at 3 yards first.</li>
         </ul>
       </GuideSection>
 
       <GuideSection title="Who made Dot Torture?">
-        <p>David Blinder made the drill. Todd Louis Green of pistol-training.com drew the target most people print and made the drill widely known. A version for double-action/single-action pistols, by Sean Leffler, is also 50 rounds.</p>
+        <p>David Blinder made the drill. Todd Louis Green of pistol-training.com drew the target most people print.</p>
       </GuideSection>
     </GuidePage>
   );

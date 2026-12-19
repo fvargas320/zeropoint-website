@@ -43,6 +43,10 @@ Hub: https://www.zeropointlog.com/guides. Full facts: https://www.zeropointlog.c
 
 - [USPSA target dimensions](https://www.zeropointlog.com/guides/uspsa-target-dimensions): 45 × 75 cm (17.72" × 29.53"); lower A 15 × 28 cm; head A 10 × 5 cm. Free to-scale PDF.
 - [IDPA target dimensions](https://www.zeropointlog.com/guides/idpa-target-dimensions): 18 1/8" × 30 3/4"; 8" body -0 circle; 4" head -0 circle. Free to-scale PDF.
+- [B-27 target](https://www.zeropointlog.com/guides/b27-target): 24" × 45" sheet (B-27E about 22.5" × 35"); oval rings measured at about X 2.2" × 3.1", 10 4" × 6", 9 7.9" × 11.8", 8 11.8" × 17.7", 7 15.7" × 23.6"; used for Illinois, Missouri and Arkansas carry tests. Free full-size PDFs.
+- [FBI Q target](https://www.zeropointlog.com/guides/fbi-q-target): bottle about 26" tall × 12" wide with a 6" head, on a sheet about 23" × 35"; inside the line counts; used for New Jersey and Nebraska carry tests. Free full-size PDFs.
+- [B-8 target](https://www.zeropointlog.com/guides/b8-target): NRA ring diameters X 1.695", 10 3.36", 9 5.54", 8 8.00", 7 11.00", 6 14.80", 5 19.68"; black to the 9 ring. Free full-size PDF on one Letter sheet.
+- [How to zero a pistol red dot](https://www.zeropointlog.com/guides/zero-a-pistol-red-dot): five shots from a rest, measure, adjust, confirm; at 1 MOA a click about 10 clicks per inch at 10 yards, 6 at 15, 4 at 25. Free 1-inch grid target.
 - [How to find and read PractiScore results](https://www.zeropointlog.com/guides/practiscore-results)
 - [IDPA vs USPSA](https://www.zeropointlog.com/guides/idpa-vs-uspsa)
 - [USPSA divisions explained](https://www.zeropointlog.com/guides/uspsa-divisions): Carry Optics, Limited Optics, Production, PCC and the rest.
@@ -72,6 +76,10 @@ Hub: https://www.zeropointlog.com/drills (5x5, Blake Drill and doubles are secti
 
 - USPSA target, to scale: https://www.zeropointlog.com/printables/uspsa-target-dimensions.pdf
 - IDPA target, to scale: https://www.zeropointlog.com/printables/idpa-target-dimensions.pdf
+- B-27 target: https://www.zeropointlog.com/printables/b27-target-six-sheets.pdf (six Letter sheets, full size), b27-target-poster.pdf (24" × 36"), b27-target-one-sheet.pdf (one third size)
+- FBI Q target: https://www.zeropointlog.com/printables/fbi-q-target-six-sheets.pdf (six Letter sheets, full size), fbi-q-target-poster.pdf (24" × 36"), fbi-q-target-one-sheet.pdf (one third size)
+- B-8 target, full size on one Letter sheet: https://www.zeropointlog.com/printables/b8-target.pdf
+- Red dot zeroing target: https://www.zeropointlog.com/printables/red-dot-zero-target.pdf
 - USPSA classification chart: https://www.zeropointlog.com/printables/uspsa-classification-chart.pdf
 - Steel Challenge classification chart: https://www.zeropointlog.com/printables/steel-challenge-classification-chart.pdf
 - Dot Torture target: https://www.zeropointlog.com/printables/dot-torture-target.pdf

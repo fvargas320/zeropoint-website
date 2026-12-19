@@ -38,7 +38,11 @@ export default function Page() {
       </GuideSection>
 
       <GuideSection title="Results apps vs the scoring app">
-        <p>PractiScore 2 is the app match staff score with. The apps above are for competitors: they read the results once they&apos;re posted. To read a results page yourself, see <a href="/guides/practiscore-results">how to read your PractiScore results</a>.</p>
+        <ul>
+          <li><b>PractiScore 2</b> is what match staff score with.</li>
+          <li><b>The apps above</b> are for you, once results are posted.</li>
+        </ul>
+        <p>Reading a results page yourself? See <a href="/guides/practiscore-results">how to read PractiScore results</a>.</p>
       </GuideSection>
     </GuidePage>
   );

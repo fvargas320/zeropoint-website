@@ -18,6 +18,7 @@ export default function Page() {
           ]}
           note="Every string starts from a secure, concealed holster. You can reload when you need to."
         />
+        <p>Need the target? <a href="/guides/fbi-q-target">Print the FBI Q at full size</a>, on six sheets of paper.</p>
       </GuideSection>
 
       <GuideSection id="score" title="Did you pass?">
@@ -34,8 +35,12 @@ export default function Page() {
       </GuideSection>
 
       <GuideSection title="What else do you need for the permit?">
-        <p>The shooting test is one part of the training. New Jersey also requires an online part and an in-person class, which covers when the law lets you use force.</p>
-        <p>A certified instructor runs the test at an approved range and fills in the state form. You upload it with your application.</p>
+        <ol>
+          <li><b>Do the online part.</b> New Jersey requires it.</li>
+          <li><b>Take the in-person class.</b> It covers when the law lets you use force.</li>
+          <li><b>Shoot the test.</b> A certified instructor runs it and fills in the state form.</li>
+          <li><b>Upload the form.</b> It goes in with your application.</li>
+        </ol>
       </GuideSection>
     </GuidePage>
   );

@@ -9,10 +9,16 @@
 .intro { max-width: 46rem; }
 .intro h1 { margin-top: 4px; font-size: clamp(34px, 4.2vw, 60px); line-height: 1.05; }
 .answer { margin-top: 18px; font-size: var(--fs-lede); line-height: 1.5; }
-.rules { margin-top: 14px; color: var(--muted); font-size: var(--fs-small); }
+.points { display: grid; gap: 10px; margin-top: 18px; padding: 0; list-style: none; }
+.points li { position: relative; padding-left: 22px; line-height: 1.45; }
+.points li::before { content: ""; position: absolute; left: 2px; top: 0.55em; width: 8px; height: 8px; border-radius: 50%; background: var(--orange-large); }
+.rules { margin-top: 24px; color: var(--muted); font-size: var(--fs-small); }
 .art { justify-self: center; width: min(70%, 300px); }
 @media (min-width: 960px) { .art { width: min(100%, 420px); } }
 .art img { width: 100%; height: auto; }
+.hero { min-width: 0; }
+.heroDiagram { display: grid; justify-items: center; padding: clamp(16px, 3vw, 28px); border-radius: var(--radius-lg); background: var(--surface); box-shadow: var(--shadow-card); }
+.heroDiagram svg { width: 100%; height: auto; max-height: 440px; }
 
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 24px; }
 .download {
@@ -28,7 +34,13 @@
 .section h2 { font-size: clamp(26px, 2.4vw + 12px, 40px); letter-spacing: -0.02em; line-height: 1.15; }
 .section h3 { margin-top: 24px; font-size: var(--fs-h3); letter-spacing: -0.015em; }
 .section p, .section li { margin-top: 12px; max-width: 62ch; line-height: 1.6; }
-.section ul, .section ol { padding-left: 1.2em; }
+.section ul { padding-left: 1.2em; }
+/* Steps: a number, a bold title, one line. On one white card. */
+.section > ol { display: grid; gap: 20px; margin: 20px 0 0; padding: clamp(20px, 3vw, 32px); border-radius: var(--radius-lg); background: var(--surface); box-shadow: var(--shadow-card); list-style: none; counter-reset: step; }
+.section > ol > li { position: relative; min-height: 34px; margin: 0; padding-left: 50px; line-height: 1.5; counter-increment: step; }
+.section > ol > li::before { content: counter(step); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--ink); color: var(--on-dark); font-size: var(--fs-small); font-weight: 800; }
+.section > ol > li:not(:last-child)::after { content: ""; position: absolute; left: 16px; top: 40px; bottom: -14px; width: 2px; background: var(--line); }
+.section > ol > li > b:first-child { display: block; padding-top: 4px; font-weight: 800; }
 .section a { color: var(--orange-text); font-weight: 700; }
 .section > figure, .section > form, .section > .tableWrap, .section > .diagram { margin-top: 20px; }
 
@@ -53,6 +65,7 @@
 
 .more { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 24px; font-size: var(--fs-small); }
 .more a { color: var(--orange-text); font-weight: 700; }
+.rules + .disclaimer { margin-top: 8px; }
 .disclaimer { margin-top: 20px; color: var(--muted); font-size: var(--fs-small); }
 
 .hub { display: grid; gap: 16px; margin-top: clamp(28px, 4vw, 48px); padding: 0; list-style: none; }

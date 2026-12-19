@@ -12,10 +12,10 @@ export default function Page() {
     <GuidePage guide={guide}>
       <GuideSection title="How do you get an FSC?">
         <ol>
-          <li><b>Read the study guide.</b> The <a href={fscGuideUrl}>California DOJ guide (PDF)</a> is free and covers everything on the test.</li>
+          <li><b>Read the study guide.</b> The <a href={fscGuideUrl}>California DOJ guide (PDF)</a> is free.</li>
           <li><b>Practice.</b> Take our <a href="/tools/fsc-practice-test">free FSC practice test</a> until you score well above 23.</li>
-          <li><b>Find an instructor.</b> DOJ Certified Instructors give the test, usually at gun shops. Call first to ask when.</li>
-          <li><b>Bring your ID and $25.</b> You need a California driver license or DMV ID card, and you must be at least 18.</li>
+          <li><b>Find an instructor.</b> Look for a DOJ Certified Instructor, usually at a gun shop. Call first.</li>
+          <li><b>Bring your ID and $25.</b> A California driver license or DMV ID card. You must be 18.</li>
           <li><b>Pass the test.</b> Get 23 of 30 right and the instructor issues your certificate.</li>
         </ol>
       </GuideSection>
@@ -38,18 +38,26 @@ export default function Page() {
       </GuideSection>
 
       <GuideSection title="What is on the FSC test?">
-        <p>Safe gun handling, children and guns, storage, and how guns and ammunition work. It also covers California law: buying and transfers, carrying, self-defense, restraining orders and who can't own a gun.</p>
-        <p>The safe handling demonstration is separate. It isn't on the written test.</p>
+        <ul>
+          <li>Safe gun handling</li>
+          <li>Children and guns</li>
+          <li>Storage</li>
+          <li>How guns and ammunition work</li>
+          <li>Buying, selling and carrying a gun in California</li>
+          <li>Self-defense and restraining orders</li>
+          <li>Who can&apos;t own a gun</li>
+        </ul>
+        <p>The safe handling demonstration is separate. You do it at the dealer.</p>
       </GuideSection>
 
       <GuideSection title="What happens after you pass?">
         <ol>
-          <li><b>Choose a gun at a licensed dealer.</b> For a handgun, bring proof that you live in California, such as a utility bill from the last three months.</li>
-          <li><b>Wait 10 days.</b> The state runs a background check during the wait.</li>
-          <li><b>Show you can handle it.</b> You do a safe handling demonstration with your gun before you take it home.</li>
-          <li><b>Lock it up.</b> At home, California requires a DOJ-approved safety device or safe whenever you aren't carrying the gun or close enough to keep others from getting it.</li>
+          <li><b>Choose a gun at a licensed dealer.</b> For a handgun, bring proof of address, like a recent utility bill.</li>
+          <li><b>Wait 10 days.</b> The state runs a background check.</li>
+          <li><b>Show you can handle it.</b> You do a short safe handling demonstration before you take it home.</li>
+          <li><b>Lock it up.</b> Use a DOJ-approved lock, and keep the gun in a locked box or safe.</li>
         </ol>
-        <p>An FSC doesn't let you carry a gun in public. Concealed carry needs its own license from a sheriff or city police chief.</p>
+        <p>An FSC doesn&apos;t let you carry in public. That takes a separate license from your sheriff or police chief.</p>
       </GuideSection>
 
       <GuideSection title="Who doesn't need an FSC?">
@@ -63,7 +71,11 @@ export default function Page() {
       </GuideSection>
 
       <GuideSection title="Is the FSC changing?">
-        <p>Yes, but not yet. A law signed in September 2026 (SB 948) adds a class of at least four hours for new certificates starting in 2029, <a href="https://calmatters.org/justice/2026/09/new-gun-laws-safety-class/">CalMatters reports</a>. Until then, the written test is all you need.</p>
+        <p>Yes, but not yet.</p>
+        <ul>
+          <li><b>Now:</b> the written test is all you need.</li>
+          <li><b>From 2029:</b> new certificates also need a class of at least four hours (SB 948), <a href="https://calmatters.org/justice/2026/09/new-gun-laws-safety-class/">CalMatters reports</a>.</li>
+        </ul>
       </GuideSection>
     </GuidePage>
   );

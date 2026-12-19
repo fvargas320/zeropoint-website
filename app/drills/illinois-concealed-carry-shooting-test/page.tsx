@@ -18,6 +18,7 @@ export default function Page() {
           ]}
           note="This is the state minimum. Your instructor can ask for more."
         />
+        <p>Need the target? <a href="/guides/b27-target">Print the B-27 rings at full size</a>, on six sheets of paper.</p>
       </GuideSection>
 
       <GuideSection id="score" title="Did you pass?">
@@ -42,7 +43,7 @@ export default function Page() {
             ["License lasts", "5 years", "5 years"],
           ]}
         />
-        <p>Active and retired military and honorably discharged veterans get 8 of the 16 hours as credit. They still take the law class and the shooting test.</p>
+        <p>Military and honorably discharged veterans get credit for 8 of the 16 hours. They still take the law class and the test.</p>
       </GuideSection>
     </GuidePage>
   );

@@ -11,8 +11,9 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import QRCode from "qrcode";
-import { idpaTargetSvg, uspsaTargetSvg, idpaTarget, uspsaTarget, dotTorture, dotTortureSvg, elPresidente, elPresidenteSvg } from "../lib/diagrams.ts";
+import { idpaTargetSvg, uspsaTargetSvg, idpaTarget, uspsaTarget, dotTorture, dotTortureSvg, elPresidente, elPresidenteSvg, b8Svg, bigTargets, posterSize, posterSvg, thirdSizeSvg, tile, tileSvg, zeroGridSvg, type BigTarget } from "../lib/diagrams.ts";
 import { scsaRules, uspsaRules } from "../content/rules.ts";
+import { clicksPerInch, zeroDistances } from "../content/red-dot.ts";
 import { hitsToPass, illinois, newJersey, totalRounds } from "../content/carry-tests.ts";
 
 const CHROME = process.env.CHROME ?? "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
@@ -243,3 +244,70 @@ for (const t of [newJersey, illinois]) {
     ),
   );
 }
+
+// B-27 and FBI Q: too big for one sheet, so three versions each. One third size
+// on one sheet, full size on six taped sheets, and full size on one 24" × 36".
+for (const key of Object.keys(bigTargets) as BigTarget[]) {
+  const t = bigTargets[key];
+  print(
+    `${key}-one-sheet`,
+    html(
+      [
+        `<section class="sheet" style="width:8.5in;height:11in;padding:0.4in 0.5in 1.1in;align-items:center">
+          <div style="align-self:stretch"><h1 style="font-size:18pt">${t.name} target, one third size</h1>
+          <p class="muted" style="margin-top:2pt">For dry practice, with an empty gun. Stand at feet instead of yards: 5 feet looks like 5 yards. ${t.note}</p></div>
+          <div style="flex:1;display:flex;align-items:center;justify-content:center">${thirdSizeSvg(key)}</div>
+          ${await foot(t.source, `${key}-one-sheet`, t.notice)}
+        </section>`,
+      ],
+      "8.5in 11in",
+    ),
+  );
+  const tiles = Array.from({ length: tile.rows * tile.cols }, (_, i) => {
+    const col = i % tile.cols;
+    const row = Math.floor(i / tile.cols);
+    return `<section class="sheet" style="width:8.5in;height:11in">
+      <div style="position:absolute;left:0.25in;top:0.5in;width:8in;height:10in;outline:0.75pt dashed #8a8880">${tileSvg(key, col, row)}</div>
+      <p class="muted" style="position:absolute;${col ? "right" : "left"}:0.35in;${row === 2 ? "bottom:0.58in" : "top:0.58in"};font-size:8pt;text-align:${col ? "right" : "left"}"><b>${t.name}, sheet ${i + 1} of 6</b><br>${["Top", "Middle", "Bottom"][row]} ${col ? "right" : "left"}${i === 0 ? `<br>Cut on the dashed line and tape.<span style="display:block;width:2in;margin-top:5pt;border-top:1.5pt solid #161614"></span>This line is 2 inches. If not,<br>print again at 100%.` : i === 5 ? `<br>Free from ${SITE}` : ""}</p>
+    </section>`;
+  });
+  print(`${key}-six-sheets`, html(tiles, "8.5in 11in"));
+  print(
+    `${key}-poster`,
+    html(
+      [`<section class="sheet" style="width:${posterSize.w}in;height:${posterSize.h}in">${posterSvg(key)}<p class="muted" style="position:absolute;left:0.4in;top:0.4in;width:6.2in;font-size:12pt">${t.name} target, full size. Print on 24 × 36 inch paper at 100%. ${t.source}. Free from ${SITE}.</p></section>`],
+      `${posterSize.w}in ${posterSize.h}in`,
+    ),
+  );
+}
+
+// B-8: the middle of the target, X to the 8 ring, fits one sheet at full size.
+print(
+  "b8-target",
+  html(
+    [
+      `<section class="sheet" style="width:8.5in;height:11in">${b8Svg()}
+        <p class="muted" style="position:absolute;left:0.5in;right:0.5in;top:9.02in;text-align:center;font-size:9pt">Date ____________ &nbsp; Distance ____________ &nbsp; Score ______ / 100</p>
+        ${await foot("Ring sizes: NRA Precision Pistol Rules 4.8. Print at 100%: the outer ring is 8 inches", "b8-target", "Not affiliated with the NRA")}
+      </section>`,
+    ],
+    "8.5in 11in",
+  ),
+);
+
+// Red dot zeroing: a 1" grid and the clicks to turn.
+print(
+  "red-dot-zero-target",
+  html(
+    [
+      `<section class="sheet" style="width:8.5in;height:11in;padding:0.4in 0.5in 1.15in;align-items:center">
+        <div style="align-self:stretch"><h1 style="font-size:18pt">Red dot zeroing target</h1>
+        <p class="muted" style="margin-top:2pt">Every square is 1 inch. Shoot 5, find the middle of the group, count squares to the center.</p></div>
+        <div style="margin-top:8pt">${zeroGridSvg()}</div>
+        <p style="margin-top:8pt"><b>Clicks per inch</b>, for a sight that moves 1 MOA a click: ${zeroDistances.map((y) => `<b>${clicksPerInch(y)}</b> at ${y} yd`).join(" &nbsp;·&nbsp; ")}</p>
+        ${await foot("Print at 100%", "red-dot-zero-target", "Check your sight's manual")}
+      </section>`,
+    ],
+    "8.5in 11in",
+  ),
+);

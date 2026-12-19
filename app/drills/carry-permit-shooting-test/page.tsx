@@ -1,12 +1,13 @@
 import { GuidePage, GuideSection, GuideTable, guideMetadata } from "@/components/guides/guide-page";
+import { StatePicker } from "@/components/tools/state-picker";
 import { carryTests as guide } from "@/content/drills";
 
 export const metadata = guideMetadata(guide);
 
 export default function Page() {
   return (
-    <GuidePage guide={guide}>
-      <GuideSection title="What each state makes you shoot">
+    <GuidePage guide={guide} hero={<StatePicker />}>
+      <GuideSection title="Compare the states">
         <GuideTable
           caption="States with a fixed shooting test"
           head={["State", "To pass", "Rounds", "Distance", "Target"]}
@@ -24,23 +25,12 @@ export default function Page() {
 
       <GuideSection title="How to practice for it">
         <ol>
-          <li><b>Shoot your state&apos;s distances.</b> Use the same target and round count as the test.</li>
+          <li><b>Shoot your state&apos;s distances.</b> Same target, same round count.</li>
           <li><b>Start close.</b> Move back only when nearly every shot lands.</li>
-          <li><b>Aim to beat the pass mark.</b> Nerves cost hits on the day, so practice for 90%.</li>
-          <li><b>Write down each score.</b> Note the hits at each distance to see where you miss.</li>
+          <li><b>Aim to beat the pass mark.</b> Nerves cost hits, so practice for 90%.</li>
+          <li><b>Write down each score.</b> Hits at each distance show where you miss.</li>
         </ol>
-        <p>If your range doesn&apos;t allow drawing from a holster, practice the shooting there and ask your instructor about the draw.</p>
-      </GuideSection>
-
-      <GuideSection title="My state isn't in the table">
-        <ul>
-          <li><b>Texas</b> has a fixed test. You need 70%, with three tries in 12 months. Ask your instructor for the current course.</li>
-          <li><b>Michigan</b> asks for at least 30 rounds and three hours on the range.</li>
-          <li><b>Ohio</b> asks for at least two hours of range time and live fire.</li>
-          <li><b>Minnesota</b> requires a shooting test, but its law doesn&apos;t set the course.</li>
-          <li><b>Florida</b> has no set course. An instructor has to see you handle and fire a gun safely.</li>
-        </ul>
-        <p>For any other state, ask an instructor or the agency that issues the permit.</p>
+        <p>Range doesn&apos;t allow drawing? Practice the shooting there, and ask your instructor about the draw.</p>
       </GuideSection>
     </GuidePage>
   );

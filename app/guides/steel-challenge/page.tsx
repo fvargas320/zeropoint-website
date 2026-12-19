@@ -41,11 +41,11 @@ export default function Page() {
 
       <GuideSection title="How Steel Challenge is scored">
         <ul>
-          <li>Your time is your score. Lowest total wins.</li>
-          <li>Hit every standard plate at least once, then the stop plate. Fire as many rounds as you need.</li>
-          <li>Each standard plate not hit before the stop plate adds {scsaRules.penalties.miss} seconds.</li>
-          <li>A string is capped at {scsaRules.penalties.maxString} seconds. Missing the stop plate scores the full 30.</li>
-          <li>Your worst string on each stage is thrown out. Your stage times add up to your match time.</li>
+          <li><b>Your time is your score.</b> Lowest total wins.</li>
+          <li><b>Stop plate last.</b> Hit every other plate first. Fire as many rounds as you need.</li>
+          <li><b>Missed a plate?</b> Add {scsaRules.penalties.miss} seconds.</li>
+          <li><b>Missed the stop plate?</b> The run scores {scsaRules.penalties.maxString} seconds, which is also the most any run can score.</li>
+          <li><b>Slowest run dropped</b> on every stage.</li>
         </ul>
       </GuideSection>
 
@@ -56,29 +56,38 @@ export default function Page() {
           rows={scsaRules.divisions.map((d) => [`${d.name} (${d.code})`, sights[d.code], start[d.code]])}
           note="Holster starts are with hands at surrender; low ready points the gun at an aiming point 10 ft ahead. Rimfire Revolver (RRO, RRI) is provisional in 2026."
         />
-        <p>There is no power factor in Steel Challenge. Centerfire handguns need 9×19 or .38 Special or larger. Rimfire is .22 LR only. PCC velocity tops out at 1,600 fps.</p>
+        <ul>
+          <li><b>Centerfire handguns:</b> 9×19, .38 Special or larger</li>
+          <li><b>Rimfire:</b> .22 LR only</li>
+          <li><b>PCC:</b> 1,600 fps at most</li>
+          <li><b>Power factor:</b> none</li>
+        </ul>
       </GuideSection>
 
       <GuideSection title="Steel Challenge classification">
-        <p>Your classification percent is the sum of the peak times for the stages you&apos;ve shot, divided by the sum of your best times on those stages, times 100. You need at least {scsaRules.classification.minStages} of the 8 stages in a division. Your best time on each stage counts, and your class never drops.</p>
+        <ul>
+          <li><b>Your percent:</b> the peak times for your stages ÷ your best times on them, × 100.</li>
+          <li><b>To get a class:</b> at least {scsaRules.classification.minStages} of the 8 stages in one division.</li>
+          <li><b>Your class never drops.</b></li>
+        </ul>
         <GuideTable
           caption="SCSA classes"
           head={["Class", "Classification %"]}
           rows={bands.map(([c, min], i) => [scsaRules.classNames[c], i === 0 ? `${min}% and up` : `${min}% to under ${bands[i - 1][1]}%`])}
         />
-        <p>Peak times for every division and stage are on the <a href="/tools/steel-challenge-calculator">Steel Challenge calculator</a> and in the printable chart.</p>
+        <p>See every peak time in the <a href="/tools/steel-challenge-calculator">Steel Challenge calculator</a>.</p>
       </GuideSection>
 
       <GuideSection title="Range commands">
         <ol>
-          <li>Make ready (up to one minute to get set)</li>
-          <li>Are you ready?</li>
-          <li>Stand by, then the start signal within 1 to 4 seconds</li>
-          <li>If you are finished, unload and show clear</li>
-          <li>If clear, hammer down, holster (flag for long guns)</li>
-          <li>Range is clear</li>
+          <li><b>&ldquo;Make ready.&rdquo;</b> You have up to a minute to get set.</li>
+          <li><b>&ldquo;Are you ready?&rdquo;</b> Speak up if you&apos;re not.</li>
+          <li><b>&ldquo;Stand by.&rdquo;</b> The beep comes 1 to 4 seconds later.</li>
+          <li><b>&ldquo;If you are finished, unload and show clear.&rdquo;</b> Show the range officer an empty gun.</li>
+          <li><b>&ldquo;If clear, hammer down, holster.&rdquo;</b> Long guns get a chamber flag.</li>
+          <li><b>&ldquo;Range is clear.&rdquo;</b> The run is over.</li>
         </ol>
-        <p>Eye and ear protection are required. It&apos;s a cold range: guns stay unloaded except on the firing line.</p>
+        <p>Wear eye and ear protection. Guns stay unloaded except on the firing line.</p>
       </GuideSection>
     </GuidePage>
   );

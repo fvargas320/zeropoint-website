@@ -26,10 +26,10 @@ export function guideMetadata(guide: Guide): Metadata {
 
 const dateLabel = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
 
-/** A guide: the answer in the first two sentences, the rules edition it was
-    checked against, the body (tables first), one calculator, one printable,
-    one hand-off to the app, then the FAQ. */
-export function GuidePage({ guide, children }: { guide: Guide; children: React.ReactNode }) {
+/** A guide: the answer in one sentence, three quick facts, one printable and
+    one calculator, the body (tables and steps first), one hand-off to the
+    app, the sources, then the FAQ. */
+export function GuidePage({ guide, hero, children }: { guide: Guide; /** Beside the title when the page has no photo: its diagram or tool. */ hero?: React.ReactNode; children: React.ReactNode }) {
   const art = guideArt[guide.art ?? guide.slug];
   const path = guidePath(guide);
   const drill = guide.section === "drills";
@@ -54,9 +54,7 @@ export function GuidePage({ guide, children }: { guide: Guide; children: React.R
               <p className="eyebrow">{guide.eyebrow}</p>
               <h1>{guide.h1}</h1>
               <p className={styles.answer}>{guide.answer}</p>
-              <p className={styles.rules}>
-                {guide.disclaimer ? "Sources:" : drill ? "Sources as of" : "Rules as of"} {guide.rules}. Updated <time dateTime={guide.updated}>{dateLabel(guide.updated)}</time>.
-              </p>
+              <ul className={styles.points}>{guide.points.map((p) => <li key={p}>{p}</li>)}</ul>
               {(guide.tool || guide.download) && (
                 <div className={styles.actions}>
                   {guide.download && (
@@ -68,7 +66,8 @@ export function GuidePage({ guide, children }: { guide: Guide; children: React.R
                 </div>
               )}
             </div>
-            {art && (
+            {hero && <div className={styles.hero}>{hero}</div>}
+            {art && !hero && (
               <div className={styles.art}>
                 <Image src={art.src} alt={art.alt} sizes="(min-width: 960px) 34vw, 80vw" priority />
               </div>
@@ -82,6 +81,9 @@ export function GuidePage({ guide, children }: { guide: Guide; children: React.R
               <a href="/tools">Free calculators</a>
             </nav>
           )}
+          <p className={styles.rules}>
+            {guide.disclaimer ? "Sources:" : drill ? "Sources as of" : "Rules as of"} {guide.rules}. Updated <time dateTime={guide.updated}>{dateLabel(guide.updated)}</time>.
+          </p>
           <p className={styles.disclaimer}>{guide.disclaimer ?? (drill ? "Not affiliated with USPSA, IDPA, SCSA or PractiScore. Follow your range's rules." : "Not affiliated with USPSA, IDPA, SCSA or PractiScore. Always check the current rulebook before a match.")}</p>
         </article>
         <FaqList items={guide.faq} title="Questions." eyebrow="" />
@@ -111,7 +113,8 @@ function DownloadIcon() {
   );
 }
 
-/** A section with a question heading, for the guide body. */
+/** A section with a question heading, for the guide body. Write an <ol> as
+    steps: each item opens with a short <b> title, then one line. */
 export function GuideSection({ id, title, children }: { id?: string; title: string; children: React.ReactNode }) {
   return (
     <section id={id} className={styles.section} data-track-view={`guide:${title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`}>
@@ -148,4 +151,9 @@ export function GuideFigure({ src, alt, caption }: { src: StaticImageData; alt: 
       <figcaption>{caption}</figcaption>
     </figure>
   );
+}
+
+/** A target drawing on a white card, for the hero slot. */
+export function HeroDiagram({ svg }: { svg: string }) {
+  return <div className={styles.heroDiagram} dangerouslySetInnerHTML={{ __html: svg }} />;
 }
