@@ -1,0 +1,89 @@
+/* The FSC practice test. Same card as the calculators: Bone page, white card,
+   an Ink panel for the score. Right and wrong also carry a mark, never color
+   alone. */
+.quiz { --right: #1d6b3f; --wrong: #a8281c; display: grid; gap: 16px; min-width: 0; }
+.card { scroll-margin-top: calc(var(--header) + 12px); display: grid; gap: 20px; padding: clamp(20px, 3vw, 32px); border-radius: var(--radius-lg); background: var(--surface); box-shadow: var(--shadow-card); }
+.main { display: grid; gap: 16px; align-content: start; min-width: 0; }
+.question { font-size: clamp(22px, 1.2vw + 17px, 32px); letter-spacing: -0.02em; line-height: 1.25; text-wrap: pretty; }
+.question:focus { outline: none; }
+.topic { color: var(--orange-text); font-size: var(--fs-small); font-weight: 700; }
+.note { color: var(--muted); }
+
+.primary { justify-self: start; min-height: 52px; padding: 12px 26px; border: 0; border-radius: var(--radius-pill); background: var(--ink); color: var(--on-dark); font-weight: 800; cursor: pointer; }
+.primary:hover { background: #000; }
+.text { min-height: 48px; padding: 0 4px; border: 0; background: none; color: var(--ink); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; }
+
+.topics { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.topics p { flex-basis: 100%; color: var(--muted); font-size: var(--fs-small); }
+.topics button { min-height: 48px; padding: 8px 16px; border: 0; border-radius: var(--radius-pill); background: var(--paper); color: inherit; font-size: var(--fs-small); font-weight: 700; cursor: pointer; }
+.topics button:hover { background: var(--line); }
+.topics span { color: var(--muted); font-weight: 400; }
+
+.options { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.options button {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  width: 100%; min-height: 56px; padding: 14px 18px; border: 0; border-radius: 14px;
+  background: var(--paper); box-shadow: inset 0 0 0 1.5px var(--line);
+  color: inherit; line-height: 1.35; text-align: left; cursor: pointer;
+}
+.options svg { flex: none; }
+.options button:not([aria-disabled]):hover { box-shadow: inset 0 0 0 2px var(--ink); }
+.options [aria-disabled] { cursor: default; }
+.options [data-state="right"] { background: #e8f3ec; box-shadow: inset 0 0 0 2px var(--right); font-weight: 700; }
+.options [data-state="right"] svg { color: var(--right); }
+.options [data-state="wrong"] { background: #fbecea; box-shadow: inset 0 0 0 2px var(--wrong); }
+.options [data-state="wrong"] svg { color: var(--wrong); }
+.options [data-state="rest"] { color: var(--muted); }
+
+.answer { display: grid; gap: 16px; scroll-margin-bottom: 20px; }
+.answer:empty { display: none; }
+.answer p { max-width: 60ch; }
+.answer p span { color: var(--muted); font-size: var(--fs-small); }
+
+.panel { order: -1; display: grid; align-content: start; gap: 8px; padding: 18px 20px; border-radius: var(--radius); background: var(--ink); color: var(--on-dark); font-variant-numeric: tabular-nums; }
+.panel p { color: var(--on-dark-2); font-size: var(--fs-small); }
+.figure { font-size: clamp(40px, 5vw, 64px); font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
+.figure small { color: var(--on-dark-2); font-size: 0.45em; letter-spacing: 0; }
+.bar { display: block; height: 6px; overflow: hidden; border-radius: 3px; background: #ffffff24; }
+.bar i { display: block; height: 100%; border-radius: 3px; background: var(--orange-on-dark); transition: width 0.3s var(--ease-out); }
+.scores { display: grid; gap: 6px; margin: 8px 0 0; padding: 0; list-style: none; font-size: var(--fs-small); }
+.scores li { display: flex; justify-content: space-between; gap: 12px; }
+.scores span { color: var(--on-dark-2); }
+
+.steps { display: grid; gap: 12px; margin: 0; padding-left: 1.3em; }
+.steps li { max-width: 56ch; }
+.steps li::marker { font-weight: 800; }
+.after[hidden] { display: none; }
+
+.missed { padding: clamp(18px, 3vw, 28px); border-radius: var(--radius-lg); background: var(--surface); box-shadow: var(--shadow-card); }
+.missed summary { min-height: 32px; font-weight: 800; cursor: pointer; }
+.missed ul { display: grid; gap: 20px; margin: 16px 0 0; padding: 0; list-style: none; }
+.missed li { display: grid; gap: 4px; max-width: 70ch; }
+.missed li p:first-child { font-weight: 700; }
+.missed li p + p { color: var(--muted); }
+.missed b { color: var(--ink); }
+.missed a { color: var(--orange-text); font-weight: 700; white-space: nowrap; }
+
+/* Phones: progress is one slim line above the question. */
+@media (max-width: 959px) {
+  .panel[data-live] { grid-template-columns: 1fr auto; gap: 8px 12px; padding: 12px 16px; }
+  .panel[data-live] .bar { grid-column: 1 / -1; order: 2; }
+  .answer .primary { justify-self: stretch; }
+}
+/* Desktop: the question on the left, the score panel on the right. */
+@media (min-width: 960px) {
+  .card { grid-template-columns: minmax(0, 1fr) minmax(260px, 0.42fr); gap: clamp(28px, 4vw, 56px); align-items: start; }
+  .panel { order: 0; padding: 24px; }
+}
+
+.samples { margin-top: clamp(40px, 6vw, 72px); padding: clamp(20px, 4vw, 40px); border-radius: var(--radius-lg); background: var(--surface); box-shadow: var(--shadow-card); }
+.samples h2 { font-size: clamp(24px, 2vw + 12px, 34px); letter-spacing: -0.02em; line-height: 1.2; }
+.samples ol { display: grid; gap: 22px 40px; margin: 20px 0 0; padding-left: 1.4em; }
+.samples li { padding-left: 4px; }
+.samples li p:first-child { font-weight: 700; }
+.samples li p + p { margin-top: 4px; color: var(--muted); }
+.samples b { color: var(--ink); }
+.samples > p { margin-top: 24px; color: var(--muted); font-size: var(--fs-small); }
+.samples > p a { color: var(--orange-text); font-weight: 700; }
+@media (min-width: 960px) { .samples ol { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

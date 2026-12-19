@@ -16,7 +16,8 @@ export type Tool = {
   lede: string;
   /** The hub card and the menu note. */
   card: string;
-  sport: "uspsa" | "idpa" | "scsa" | "all";
+  /** "safety" is for new gun owners, not match shooters. */
+  sport: "uspsa" | "idpa" | "scsa" | "all" | "safety";
   /** Short explainer under the tool: each heading is a question people ask. */
   explain: { q: string; a: string }[];
   faq: Faq[];
@@ -223,11 +224,39 @@ export const powerFactorTool: Tool = {
   updated: "2026-12-10",
 };
 
-export const tools: Tool[] = [hitFactor, uspsaClassification, powerFactorTool, idpaScore, idpaClassifier, steelChallenge];
+/** The California FSC practice test. Questions in content/fsc.ts. */
+export const fscPractice: Tool = {
+  slug: "fsc-practice-test",
+  title: "FSC practice test: California, 30 questions",
+  description:
+    "Free California FSC practice test: 30 questions in the real format, with the answer and why after each one. You need 23 to pass. No sign-up.",
+  eyebrow: "California gun safety test",
+  h1: "California FSC practice test",
+  lede: "30 questions, like the real one. Free, no sign-up.",
+  card: "30 questions in the real format, with the answer and why after each one.",
+  sport: "safety",
+  explain: [
+    { q: "How many questions are on the FSC test?", a: "30: 10 true or false and 20 multiple choice. You need 23 right to pass, which is at least 75%." },
+    { q: "What is on the FSC test?", a: "Safe handling, children and guns, storage, how guns and ammunition work, and California law on buying, carrying, self-defense and who can own a gun." },
+    { q: "What if you fail the FSC test?", a: "Your $25 covers two tries. After 24 hours you can take a different version with the same instructor." },
+  ],
+  faq: [
+    { q: "Are these the real FSC test questions?", a: "No. The real tests are confidential. We wrote these from the California DOJ study guide (2025), and every answer names the page it comes from." },
+    { q: "Can I take the real FSC test online?", a: "No. A DOJ Certified Instructor gives it in person, usually at a gun shop." },
+    { q: "What languages is the FSC test in?", a: "English, Spanish, Traditional and Simplified Chinese, Tagalog, Vietnamese, Korean, Dari and Armenian. This practice test is in English only." },
+    { q: "How old do I have to be?", a: "18 to take the test. You generally have to be 21 to buy a gun in California, with some exceptions." },
+    { q: "Is this an official test?", a: "No. It's a free study aid from ZeroPoint, a shooting log app. It isn't affiliated with the California DOJ, and it isn't legal advice." },
+  ],
+  handoff: { title: "New to shooting? ", accent: "Start a log.", line: "Every trip, round and dollar. Free to start.", screen: "home" },
+  guide: { href: "/guides/california-firearm-safety-certificate", label: "How to get your FSC" },
+  updated: "2026-12-18",
+};
+
+export const tools: Tool[] = [hitFactor, uspsaClassification, powerFactorTool, idpaScore, idpaClassifier, steelChallenge, fscPractice];
 
 export const toolsHub = {
   title: "Free IDPA and USPSA calculators",
-  description: "Free calculators for USPSA, IDPA and Steel Challenge shooters: hit factor, power factor, USPSA and SCSA classification, and IDPA final time.",
-  h1: "Free tools for match shooters.",
-  lede: "Quick answers for USPSA, IDPA and Steel Challenge. No sign-up.",
+  description: "Free calculators for USPSA, IDPA and Steel Challenge shooters: hit factor, power factor, classification and final time. Plus a California FSC practice test.",
+  h1: "Free tools for shooters.",
+  lede: "Match calculators and a California FSC practice test. No sign-up.",
 };

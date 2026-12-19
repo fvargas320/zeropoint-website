@@ -13,7 +13,8 @@ previews log to the console.
 | `$pageleave` | The page is closed, hidden or left | `$prev_pageview_duration` (s), `$prev_pageview_max_scroll_percentage` |
 | `scroll_depth` | 25, 50, 75, 100 % of the page, once each | `depth` |
 | `section_view` | A `[data-track-view]` block reaches mid-screen | `section`: home sections; `tool_result_card` (app card under a calculator result) and `tool_handoff` (end of the tool page); `guide_card` (app card mid-guide) and `guide_handoff` (end of the guide); `guide:<heading>`; `qr` |
-| `tool_used` | First input in a calculator | `tool` (slug) |
+| `tool_used` | First input in a calculator, or a practice test starts | `tool` (slug) |
+| `quiz_start`, `quiz_finish` | FSC practice test: a run starts; its last question is answered and the score opens | `quiz`, `mode` (`full`, `topic`, `missed`), `topic`; on finish also `right`, `total` and, for a full test, `passed` |
 | `printable_download` | A `/printables/*.pdf` link is clicked | `file`, `placement` |
 | `link_click` | Any other link | `placement` (header, menu, footer, body or a `data-placement`), `target`, `external`, `text` |
 | `store_click` | App Store / Google Play button | `store`, `placement` (`tool_result_card`, `guide_card`, `tool_<slug>`, `guide_<slug>`, `hero`, …), `campaign` |

@@ -39,6 +39,8 @@ export type Guide = {
   /** The App Store custom product page its store links open (content/site.ts
       appStorePpids); none for the default page. */
   productPage?: ProductPage;
+  /** Replaces the match-rules disclaimer on a page that isn't about a sport. */
+  disclaimer?: string;
   faq: Faq[];
   related?: string[];
 };
@@ -401,6 +403,34 @@ export const triggerActionGuide: Guide = {
 };
 
 // The hub's order: biggest searches first.
+export const fscGuide: Guide = {
+  slug: "california-firearm-safety-certificate",
+  title: "Firearm Safety Certificate (FSC) in California",
+  description: "How to get a California Firearm Safety Certificate: $25, 30 questions, 23 to pass, valid 5 years. What to bring, who is exempt and what's changing.",
+  eyebrow: "New gun owners",
+  h1: "How to get your California FSC",
+  crumb: "California FSC",
+  answer: "You need a Firearm Safety Certificate (FSC) to buy or receive a gun in California, unless you're exempt. You get it by passing a 30-question test with a DOJ Certified Instructor, usually at a gun shop. It costs $25 and lasts five years.",
+  rules: "the California DOJ's FSC study guide, manual and questions page, checked December 18, 2026",
+  about: "California Firearm Safety Certificate",
+  card: "Cost, age, what's on the test, who's exempt, and what happens after you pass.",
+  published: "2026-12-18",
+  updated: "2026-12-18",
+  tool: { href: "/tools/fsc-practice-test", label: "Take the free practice test" },
+  handoff: { title: "New to shooting? ", accent: "Start a log.", line: "Every trip, round and dollar. Free to start.", screen: "home" },
+  disclaimer: "Not affiliated with the California Department of Justice. This is general information, not legal advice. Laws change, so check with the DOJ or your dealer.",
+  faq: [
+    { q: "How much does an FSC cost?", a: "$25. That covers the certificate and a second try if you fail the first time." },
+    { q: "How long is an FSC good for?", a: "Five years from the day it's issued." },
+    { q: "Can I get an FSC online?", a: "No. A DOJ Certified Instructor gives the test in person, usually at a gun shop." },
+    { q: "Can I get an FSC at 18?", a: "Yes. You can take the test at 18, but you generally have to be 21 to buy a gun in California." },
+    { q: "Do I need an FSC if I move to California with my guns?", a: "Not under the rules today, the DOJ says. You do have to report your guns to the DOJ. A 2026 law (SB 948) changes the rules for new residents, so check the current deadline with the DOJ." },
+    { q: "Does a hunting license replace an FSC?", a: "Only for rifles and shotguns. You still need an FSC to buy a handgun." },
+    { q: "I lost my FSC. How do I replace it?", a: "Go back to the instructor who issued it. A replacement costs $5 and keeps the same expiration date." },
+  ],
+  related: ["dominant-eye", "single-action-vs-double-action", "how-often-to-clean-your-gun"],
+};
+
 export const guides: Guide[] = [
   uspsaTargetGuide,
   idpaTargetGuide,
@@ -415,7 +445,7 @@ export const guides: Guide[] = [
   resultsAppsGuide,
   dominantEyeGuide,
   triggerActionGuide,
-];
+ fscGuide];
 
 /** A guide's URL path: /guides/<slug>, /drills/<slug>, or /drills for a hub. */
 export const guidePath = (g: Guide) => `/${g.section ?? "guides"}${g.slug ? `/${g.slug}` : ""}`;

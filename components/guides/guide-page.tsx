@@ -55,7 +55,7 @@ export function GuidePage({ guide, children }: { guide: Guide; children: React.R
               <h1>{guide.h1}</h1>
               <p className={styles.answer}>{guide.answer}</p>
               <p className={styles.rules}>
-                {drill ? "Sources as of" : "Rules as of"} {guide.rules}. Updated <time dateTime={guide.updated}>{dateLabel(guide.updated)}</time>.
+                {guide.disclaimer ? "Sources:" : drill ? "Sources as of" : "Rules as of"} {guide.rules}. Updated <time dateTime={guide.updated}>{dateLabel(guide.updated)}</time>.
               </p>
               {(guide.tool || guide.download) && (
                 <div className={styles.actions}>
@@ -82,7 +82,7 @@ export function GuidePage({ guide, children }: { guide: Guide; children: React.R
               <a href="/tools">Free calculators</a>
             </nav>
           )}
-          <p className={styles.disclaimer}>{drill ? "Not affiliated with USPSA, IDPA, SCSA or PractiScore. Follow your range's rules." : "Not affiliated with USPSA, IDPA, SCSA or PractiScore. Always check the current rulebook before a match."}</p>
+          <p className={styles.disclaimer}>{guide.disclaimer ?? (drill ? "Not affiliated with USPSA, IDPA, SCSA or PractiScore. Follow your range's rules." : "Not affiliated with USPSA, IDPA, SCSA or PractiScore. Always check the current rulebook before a match.")}</p>
         </article>
         <FaqList items={guide.faq} title="Questions." eyebrow="" />
       </main>
