@@ -67,8 +67,8 @@ export const billDrill: Guide = {
 export const mozambiqueDrill: Guide = {
   slug: "mozambique-drill",
   section: "drills",
-  title: "Mozambique drill (failure drill) explained",
-  description: "The Mozambique drill, or failure drill, is two shots to the body and one to the head. Where it came from, how to set it up and the mistakes to avoid.",
+  title: "Mozambique drill: how to run it, zones, history",
+  description: "The Mozambique or failure drill is two shots to the body and one to the head: zone sizes, how to run it, common mistakes and where it came from.",
   eyebrow: "Mozambique drill",
   h1: "The Mozambique drill (failure drill)",
   crumb: "Mozambique drill",
