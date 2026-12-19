@@ -24,6 +24,7 @@ const guideLines: Record<string, string[]> = {
   "match-results-apps": ["Match results", "apps, compared."],
   "dominant-eye": ["Find your", "dominant eye."],
   "single-action-vs-double-action": ["Single vs", "double action."],
+  "california-firearm-safety-certificate": ["Get your", "California FSC."],
   "drills-hub": ["Pistol drills,", "with par times."],
   "bill-drill": ["The Bill", "Drill."],
   "mozambique-drill": ["The Mozambique", "drill."],
@@ -36,6 +37,7 @@ const guideLines: Record<string, string[]> = {
 const guideLists: Record<string, string[]> = {
   "uspsa-classification": ["Classes and percentages", "How classifiers are scored", "Best 6 of your last 8", "How to move up"],
   "dominant-eye": ["Triangle test", "Pointing test", "Cross-dominant shooting"],
+  "california-firearm-safety-certificate": ["30 questions, 23 to pass", "$25 for two tries", "Valid for 5 years", "Free practice test"],
   "single-action-vs-double-action": ["Single action (SA)", "Double action (DA)", "DA/SA", "Double action only"],
 };
 
@@ -66,6 +68,10 @@ const toolCards: Record<string, { lines: string[]; example: Example }> = {
     lines: ["Steel Challenge", "classification."],
     example: { rows: [["Stages", "4 of 8"], ["Percent of peak", "78.20%"]], result: ["Class", "A"], says: "78.20% of peak time is A class" },
   },
+  "fsc-practice-test": {
+    lines: ["FSC practice", "test."],
+    example: { rows: [["Questions", "30"], ["To pass", "23"]], result: ["Your score", "27"], says: "27 of 30 right is a pass, and 23 is the pass mark" },
+  },
 };
 
 /** A guide or drill by its art key (its slug, or "drills-hub" for /drills). */
@@ -87,7 +93,7 @@ export function toolOg(slug: string) {
 export const guideOgAlt = (key: string) => {
   const g = byKey(key);
   const shown = guideLists[key] ? `a list: ${guideLists[key].join(", ")}` : lowerFirst(art[key]);
-  return `${g.h1}: a ZeroPoint ${g.section === "drills" ? "drill guide" : "guide for match shooters"}, shown with ${shown}.`;
+  return `${g.h1}: a ZeroPoint ${g.section === "drills" ? "drill guide" : g.disclaimer ? "guide" : "guide for match shooters"}, shown with ${shown}.`;
 };
 export const toolOgAlt = (slug: string) =>
   `${tools.find((x) => x.slug === slug)!.h1}: a free tool from ZeroPoint, with a worked example: ${toolCards[slug].example.says}.`;

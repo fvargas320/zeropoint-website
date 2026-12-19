@@ -27,7 +27,7 @@ export default function ToolsHub() {
             {tools.map((t) => (
               <li key={t.slug}>
                 <a href={`/tools/${t.slug}`}>
-                  <small>{t.sport === "all" ? "USPSA · IDPA" : t.sport.toUpperCase()}</small>
+                  <small>{t.sport === "all" ? "USPSA · IDPA" : t.sport === "safety" ? "New gun owners" : t.sport.toUpperCase()}</small>
                   <h2>{t.h1}</h2>
                   <span>{t.card}</span>
                 </a>

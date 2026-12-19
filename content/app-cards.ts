@@ -17,6 +17,9 @@ export const toolCards: Record<string, AppCardContent> = {
   "power-factor-calculator": { screen: "inventory", title: "Never run out of ammo.", line: "Rounds come off your stock as you log, with a low-stock alert." },
 };
 
+// Under the FSC practice test's result: someone about to buy a first gun.
+export const quizCard: AppCardContent = { screen: "session", title: "Log your first range trip.", line: "Rounds, cost and your gun, saved in seconds. Free to start." };
+
 // Drill pages are keyed "drills/<slug>" ("drills/hub" for /drills).
 export const guideCards: Record<string, AppCardContent & { after: number }> = {
   "drills/hub": { screen: "train", title: "Your drill times, tracked.", line: "Log Bill Drill, El Presidente and Dot Torture runs and keep your personal bests.", after: 1 },
@@ -36,5 +39,6 @@ export const guideCards: Record<string, AppCardContent & { after: number }> = {
   "best-shooting-log-apps": { screen: "session", title: "Log a session in seconds.", line: "Rounds, cost, firearm and target photos, even with no signal.", after: 0 },
   "match-results-apps": { screen: "uspsaMatch", ...everyStage, after: 0 },
   "dominant-eye": { screen: "train", title: "Track every run.", line: "Log your drills in ZeroPoint and keep your personal bests.", after: 1 },
+  "california-firearm-safety-certificate": { screen: "session", title: "Log your first range trip.", line: "Rounds, cost and your gun, saved in seconds. Free to start.", after: 3 },
   "single-action-vs-double-action": { screen: "session", title: "Log a session in seconds.", line: "Rounds, cost, firearm and target photos, even with no signal.", after: 1 },
 };

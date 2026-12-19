@@ -25,15 +25,23 @@ const sportPage: Record<Tool["sport"], { href: string; label: string }> = {
   idpa: { href: "/idpa", label: "ZeroPoint for IDPA" },
   scsa: { href: "/guides/steel-challenge", label: "Steel Challenge guide" },
   all: { href: "/guides", label: "Guides for match shooters" },
+  safety: { href: "/shooting-log-app", label: "The shooting log app" },
 };
+
+/** What a tool's store links carry: the tool as their campaign and its custom
+    product page: IDPA for IDPA tools, Competition for the other match tools,
+    and the default page for new gun owners. */
+export const toolStore = (tool: Tool) => ({
+  campaign: `tool-${tool.slug}`,
+  medium: "tool",
+  ppid: tool.sport === "safety" ? undefined : appStorePpids[tool.sport === "idpa" ? "idpa" : "competition"],
+});
 
 /** A free calculator: the tool first, a short explainer beside it, a
     worked example, an optional reference table, one hand-off to the app, then the FAQ. */
 export function ToolPage({ tool, children, table }: { tool: Tool; children: React.ReactNode; table?: React.ReactNode }) {
   const others = tools.filter((t) => t.slug !== tool.slug);
-  // Store links carry the tool as their campaign and open the IDPA custom
-  // product page on IDPA tools, the Competition one on the rest.
-  const store = { campaign: `tool-${tool.slug}`, medium: "tool", ppid: appStorePpids[tool.sport === "idpa" ? "idpa" : "competition"] };
+  const store = toolStore(tool);
   return (
     <>
       <SiteHeader />
