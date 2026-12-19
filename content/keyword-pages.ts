@@ -60,7 +60,7 @@ export const shootingLog: KeywordPage = {
   faq: [
     {
       q: "Is there a free shooting log app?",
-      a: "Yes. Logging sessions, up to 3 firearms, your ammo inventory, cleaning reminders, drills and the calendar are free. Pro adds unlimited firearms, cloud backup, spending stats, custom drills and more.",
+      a: "Yes. Logging sessions, up to 3 firearms, your ammo inventory, cleaning reminders, drills and the calendar are free. So is exporting your log. Pro adds unlimited firearms, your log on a computer, spending stats, custom drills and more.",
     },
     {
       q: "Does it work at a range with no signal?",

@@ -5,7 +5,7 @@ export function TermsBody() {
       <div className="page-header">
       <p className="eyebrow">Legal</p>
       <h1>Terms of Service</h1>
-      <p className="updated">Last updated: January 2, 2026</p>
+      <p className="updated">Last updated: December 18, 2026</p>
       </div>
       <article className="prose">
       <h2>Agreement to Terms</h2>
@@ -32,14 +32,14 @@ export function TermsBody() {
       <h2>Subscription and Payments</h2>
       <h3>Free tier</h3>
       <ul>
-      <li>Basic session logging</li>
-      <li>Local data storage only</li>
-      <li>Limited features</li>
+      <li>Session logging, with limits such as the number of firearms</li>
+      <li>Export of your data</li>
+      <li>On iPhone, cloud backup of your range log and up to 1 GB of photos</li>
       </ul>
       <h3>Pro subscription</h3>
       <ul>
-      <li>Cloud backup and sync</li>
-      <li>Expanded storage</li>
+      <li>Cloud backup and sync of your range log, photos and videos</li>
+      <li>Your log on the web</li>
       <li>Advanced statistics</li>
       <li>Custom profile features</li>
       <li>Future Pro features</li>
@@ -55,7 +55,7 @@ export function TermsBody() {
       <li>Cancel anytime through your App Store or Google Play account</li>
       <li>Refunds are handled by Apple / Google under their policies</li>
       <li>Pro features remain active until the end of the billing period</li>
-      <li>Cloud data is retained for 30 days after the subscription ends</li>
+      <li>Cloud photos and videos are retained for at least 12 months after the subscription ends</li>
       </ul>
       <h2>User Content</h2>
       <h3>Your content</h3>
@@ -85,7 +85,7 @@ export function TermsBody() {
       <h3>Accuracy</h3>
       <p>We do not guarantee that statistics, counts, or other data derived from your logs are error-free.</p>
       <h3>Data loss</h3>
-      <p>We are not responsible for loss of locally stored data due to device failure, app deletion, or other causes. Pro cloud backups help but cannot guarantee against all loss scenarios.</p>
+      <p>We are not responsible for loss of locally stored data due to device failure, app deletion, or other causes. Cloud backups help but cannot guarantee against all loss scenarios.</p>
       <h2>Limitation of Liability</h2>
       <p className="legal-caps">TO THE MAXIMUM EXTENT PERMITTED BY LAW:</p>
       <ul>

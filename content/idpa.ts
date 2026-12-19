@@ -132,7 +132,7 @@ export const idpaPlans = {
   pro: [
     "What if: replay a stage, see your new place",
     "Each stage against its winner",
-    "Backup, computer sync, no ads",
+    "Your log on a computer, no ads",
   ],
 };
 
@@ -177,7 +177,7 @@ export function idpaFaq(matchesLive: boolean): Faq[] {
     },
     {
       q: "Is ZeroPoint free?",
-      a: `Yes. Importing matches, your match page and head to head are free. Pro (${money(pricing.monthly)} a month or ${money(pricing.yearly)} a year in the US, with a ${pricing.trialDays}-day free trial) adds what-ifs, your stages against the stage winner, cloud backup and no ads.`,
+      a: `Yes. Importing matches, your match page and head to head are free. Pro (${money(pricing.monthly)} a month or ${money(pricing.yearly)} a year in the US, with a ${pricing.trialDays}-day free trial) adds what-ifs, your stages against the stage winner, your log on a computer and no ads.`,
     },
   ];
 }

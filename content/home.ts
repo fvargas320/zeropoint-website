@@ -18,7 +18,7 @@ export const compareRows = [
 
 export const privacyPoints = [
   { title: "We don’t sell it. Ever.", body: "Your firearms, ammo and sessions are never sold." },
-  { title: "Your log lives on your phone.", body: "Logging works with no signal. Cloud backup is a Pro option." },
+  { title: "Your log lives on your phone.", body: "Logging works with no signal. Export it free, any time." },
   { title: "Delete it whenever you like.", body: "Delete your account in Settings and its cloud data goes too." },
 ];
 

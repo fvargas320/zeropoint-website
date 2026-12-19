@@ -9,7 +9,7 @@ export function homeFaq(matchesLive: boolean, lifetime = false): Faq[] {
   return [
     {
       q: "Is ZeroPoint free?",
-      a: `Yes. Sessions, up to 3 firearms, your ammo inventory, reminders, the calendar, drills and crews are free. Pro (${money(pricing.monthly)} a month or ${money(pricing.yearly)} a year in the US${lifetime ? `, or ${money(pricing.lifetime)} once for Founders Lifetime` : ""}) adds unlimited firearms, cloud backup and sync to your computer, spending and cost-per-round stats, custom drills, goals and no ads.`,
+      a: `Yes. Sessions, up to 3 firearms, your ammo inventory, reminders, the calendar, drills and crews are free. Pro (${money(pricing.monthly)} a month or ${money(pricing.yearly)} a year in the US${lifetime ? `, or ${money(pricing.lifetime)} once for Founders Lifetime` : ""}) adds unlimited firearms, your log on a computer, video backup, spending and cost-per-round stats, custom drills, goals and no ads.`,
     },
     {
       q: "Can I bring in my match results?",
@@ -31,16 +31,15 @@ export function homeFaq(matchesLive: boolean, lifetime = false): Faq[] {
     },
     {
       q: "Does it work without signal at the range?",
-      a: "Yes. Sessions are saved on your phone. With Pro, they back up to the cloud once you’re back online.",
+      a: "Yes. Sessions are saved on your phone. On iPhone, your log and up to 1 GB of photos back up free once you’re back online. Videos need Pro. On Android, backup is part of Pro for now.",
     },
     {
       q: "Can I get a copy of my data, or delete it?",
       a: (
         <>
-          Pro members can download their sessions as a spreadsheet from the{" "}
-          <a href="https://app.zeropointlog.com">web app</a>, and anyone can email {email} for a copy. You can
-          delete your account and its cloud data from Settings in the app.
-          See <a href="/your-data">your data</a> for saving photos first.
+          Yes, both, and both are free. In the app, open Settings, Your data, then Export my data: you get
+          spreadsheets, a JSON copy and the photos and videos on your phone. You can delete your account and its
+          cloud data from Settings too. See <a href="/your-data">your data</a>.
         </>
       ),
     },

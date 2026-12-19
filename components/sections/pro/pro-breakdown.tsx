@@ -58,7 +58,7 @@ export function ProBreakdown({ matchScreen, lifetime, phase, placement, swipe = 
       <div className="wrap">
         <p className={`eyebrow ${styles.eyebrow}`}>ZeroPoint Pro</p>
         <h2 id="pro-title" className={styles.title}>What Pro gets you.</h2>
-        <p className={styles.lede}>Pro adds the numbers behind every range day, and keeps them safe.</p>
+        <p className={styles.lede}>Pro adds the numbers behind every range day.</p>
 
         {swipe ? <SwipeRow labels={[matches.title, analytics.title, sync.title]} className={styles.run} dotsClassName={styles.runDots}>{tiles}</SwipeRow> : tiles}
 

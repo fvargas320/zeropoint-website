@@ -11,12 +11,12 @@ export const proBenefits: { matches: BigBenefit; analytics: BigBenefit; sync: Bi
   analytics: {
     label: "Stats",
     title: "Spending and training stats",
-    line: "Cost per round, ammo spend, low-ammo alerts.",
+    line: "Cost per round, ammo spend, sessions of ammo left.",
   },
   sync: {
     label: "Sync",
     title: "Your log on phone and computer",
-    line: "On the web too, with auto backup.",
+    line: "On the web too, with your videos backed up.",
   },
   more: [
     { label: "Armory", title: "Unlimited armory", body: "Every gun, past the 3-firearm cap, with usage and service stats." },
