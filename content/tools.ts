@@ -26,6 +26,8 @@ export type Tool = {
   /** One worked example in plain sentences, so a reader (or an AI answer)
       can follow the sum without running the calculator. */
   example?: { title: string; steps: string[]; result: string };
+  /** The guide that explains this tool's topic, linked at the foot of the page. */
+  guide?: { href: string; label: string };
   /** Sitemap lastmod when the page changed after launch. */
   updated?: string;
 };
@@ -166,7 +168,8 @@ export const uspsaClassification: Tool = {
     result: "73.78% is B class (60% to under 75%). A is 75%, so 1.22 points away.",
   },
   handoff: { title: "Run a classifier, ", accent: "see your class.", line: "Start one from the Compete tab.", screen: "uspsaCompete" },
-  updated: "2026-12-11",
+  guide: { href: "/guides/uspsa-classification", label: "USPSA classification explained" },
+  updated: "2026-12-18",
 };
 
 export const steelChallenge: Tool = {

@@ -162,7 +162,7 @@ export const uspsaTargetGuide: Guide = {
     { q: "Does a hit on the line count?", a: "Yes. A hit touching a scoring line gets the higher value." },
     { q: "Can a match use the octagon IPSC target?", a: "Yes. USPSA approves both the USPSA target and the IPSC target, plus half-size versions, but the two types can't be mixed in one stage." },
   ],
-  related: ["idpa-target-dimensions", "uspsa-divisions", "practiscore-results"],
+  related: ["idpa-target-dimensions", "uspsa-divisions", "uspsa-classification", "practiscore-results"],
 };
 
 export const practiscoreGuide: Guide = {
@@ -189,7 +189,7 @@ export const practiscoreGuide: Guide = {
     { q: "What is match percent?", a: "Your total stage points as a percent of the division winner's total. It's how PractiScore shows it; the rulebook ranks by total stage points." },
     { q: "How are IDPA results ranked?", a: "By final time: raw time plus 1 second per point down plus penalties. Lowest wins." },
   ],
-  related: ["idpa-vs-uspsa", "match-results-apps", "uspsa-target-dimensions"],
+  related: ["uspsa-classification", "idpa-vs-uspsa", "match-results-apps", "uspsa-target-dimensions"],
 };
 
 export const idpaVsUspsaGuide: Guide = {
@@ -215,7 +215,7 @@ export const idpaVsUspsaGuide: Guide = {
     { q: "What does IPSC vs USPSA change for major?", a: "USPSA major is 165 in every major division. IPSC Open major is 160 and IPSC Standard is 170. Minor is 125 in both." },
     { q: "Do I need a cover garment in USPSA?", a: "No. IDPA requires one unless the stage says otherwise; USPSA doesn't." },
   ],
-  related: ["idpa-divisions-and-classes", "uspsa-divisions", "practiscore-results"],
+  related: ["idpa-divisions-and-classes", "uspsa-divisions", "uspsa-classification", "practiscore-results"],
 };
 
 export const uspsaDivisionsGuide: Guide = {
@@ -242,7 +242,35 @@ export const uspsaDivisionsGuide: Guide = {
     { q: "Can I shoot 9mm major?", a: "Only in Open (bullet at least 112 grains) or Revolver. Limited, Limited-10 and Single-Stack need .40, 10mm or .357 SIG for major." },
     { q: "What happens if my ammo fails the chronograph?", a: "Under major but at least 125, you're scored minor for the whole match. Under 125, you can keep shooting but not for score." },
   ],
-  related: ["idpa-vs-uspsa", "uspsa-target-dimensions", "steel-challenge", "single-action-vs-double-action"],
+  related: ["uspsa-classification", "idpa-vs-uspsa", "uspsa-target-dimensions", "steel-challenge", "single-action-vs-double-action"],
+};
+
+export const uspsaClassificationGuide: Guide = {
+  slug: "uspsa-classification",
+  title: "USPSA classification: classes and percentages",
+  description: "USPSA classes from D to Grandmaster, the percentage for each, how classifiers are scored, and what it takes to move up. With a worked example.",
+  eyebrow: "USPSA",
+  h1: "USPSA classification explained",
+  crumb: "USPSA classification",
+  answer: "USPSA has six classes: Grandmaster (95% and up), Master (85%), A (75%), B (60%), C (40%) and D (under 40%). Your class is the average of your best 6 of your last 8 classifier scores, each a percent of that stage's high hit factor.",
+  rules: "USPSA's classification page, read December 18, 2026",
+  about: "USPSA classification",
+  card: "Every class and percentage, how classifiers are scored, and how to move up.",
+  published: "2026-12-18",
+  updated: "2026-12-18",
+  tool: { href: "/tools/uspsa-classification-calculator", label: "USPSA classifier calculator" },
+  download: { href: "/printables/uspsa-classification-chart.pdf", label: "Printable chart (PDF)" },
+  handoff: { title: "Run a classifier, ", accent: "see your class.", line: "Start one from the Compete tab.", screen: "uspsaCompete" },
+  productPage: "competition",
+  faq: [
+    { q: "What percentage is each USPSA class?", a: "Grandmaster is 95% and up, Master 85%, A 75%, B 60%, C 40% and D under 40%." },
+    { q: "How many classifiers do I need to get a USPSA class?", a: "At least 4 different classifiers in the same division. Your first class uses the best 4 of your most recent 6." },
+    { q: "What is C class in USPSA?", a: "An average of 40% to 59.9% of the high hit factor. It sits above D and below B." },
+    { q: "Can your USPSA class go down?", a: "Not on its own. If your average falls, you keep your class. You can ask USPSA for a lower one, and it reviews your last 1 to 2 years of results." },
+    { q: "How often does USPSA update classifications?", a: "Once a week, usually Tuesday night, for scores clubs have uploaded and paid for." },
+    { q: "Is my class the same in every division?", a: "No, you earn one per division. But none can be more than one class below your highest." },
+  ],
+  related: ["uspsa-divisions", "uspsa-target-dimensions", "practiscore-results", "idpa-vs-uspsa"],
 };
 
 export const cleaningGuide: Guide = {
@@ -379,6 +407,7 @@ export const guides: Guide[] = [
   practiscoreGuide,
   idpaVsUspsaGuide,
   uspsaDivisionsGuide,
+  uspsaClassificationGuide,
   steelChallengeGuide,
   idpaDivisionsGuide,
   cleaningGuide,

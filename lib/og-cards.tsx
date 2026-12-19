@@ -16,6 +16,7 @@ const guideLines: Record<string, string[]> = {
   "practiscore-results": ["Read your", "match results."],
   "idpa-vs-uspsa": ["IDPA vs", "USPSA."],
   "uspsa-divisions": ["USPSA divisions,", "explained."],
+  "uspsa-classification": ["USPSA classes,", "explained."],
   "steel-challenge": ["Steel Challenge,", "explained."],
   "idpa-divisions-and-classes": ["IDPA divisions", "and classes."],
   "how-often-to-clean-your-gun": ["How often to", "clean your gun."],
@@ -33,6 +34,7 @@ const guideLines: Record<string, string[]> = {
 /** Guides with no hero art (their graphic is a tall infographic in the body)
     show a short list on a white card instead. */
 const guideLists: Record<string, string[]> = {
+  "uspsa-classification": ["Classes and percentages", "How classifiers are scored", "Best 6 of your last 8", "How to move up"],
   "dominant-eye": ["Triangle test", "Pointing test", "Cross-dominant shooting"],
   "single-action-vs-double-action": ["Single action (SA)", "Double action (DA)", "DA/SA", "Double action only"],
 };

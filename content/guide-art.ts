@@ -16,6 +16,7 @@ import mozambiqueDrill from "@/assets/images/guides/mozambique-drill.webp";
 import elPresidente from "@/assets/images/guides/el-presidente.webp";
 import dotTorture from "@/assets/images/guides/dot-torture.webp";
 import dominantEye from "@/assets/images/guides/dominant-eye.webp";
+import uspsaClassification from "@/assets/images/guides/uspsa-classification.webp";
 import singleActionVsDoubleAction from "@/assets/images/guides/single-action-vs-double-action.webp";
 
 // Hero art for each guide (fal.ai GPT Image 2.5 flare, picked from three
@@ -43,6 +44,11 @@ export const guideArt: Record<string, { src: StaticImageData; alt: string }> = {
 // in the hero slot, where a phone would shrink them past reading. The page
 // repeats their text in HTML. Also the Article image for a guide with no hero art.
 export const guideFigures: Record<string, { src: StaticImageData; alt: string; caption: string }> = {
+  "uspsa-classification": {
+    src: uspsaClassification,
+    alt: "How a USPSA class is worked out. 1: a 5.80 hit factor divided by an 8.00 high hit factor is 72.5%. 2: of the last 8 scores, the two lowest, 65.0 and 59.8, drop out and the other six average 73.78%. 3: Grandmaster is 95% and up, Master 85 to 94.9%, A 75 to 84.9%, B 60 to 74.9% (73.78% is here), C 40 to 59.9%, D under 40%. 4: the next score pushes out the oldest, 77.6%, so this shooter needs 84.9% to make A.",
+    caption: "One shooter's scores, from hit factor to class.",
+  },
   "dominant-eye": {
     src: dominantEye,
     alt: "Find your dominant eye: with both eyes open, center a distant object in a small triangle made by your hands. Close your left eye: if the object stays centered, your right eye is dominant; if it jumps out, your left eye is. Then: if eye and hand match, aim as usual; cross-dominant with a handgun, keep your strong hand and move the gun toward your dominant eye; with a rifle or shotgun, shoulder it on your dominant eye's side or tape your dominant eye's lens.",

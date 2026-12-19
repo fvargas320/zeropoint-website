@@ -76,6 +76,7 @@ export function ToolPage({ tool, children, table }: { tool: Tool; children: Reac
           <HandoffCard content={tool.handoff} placement={`tool_${tool.slug}`} track="tool_handoff" {...store} />
           <nav className={styles.more} aria-label="More tools">
             {others.map((t) => <a key={t.slug} href={`/tools/${t.slug}`}>{t.h1}</a>)}
+            {tool.guide && <a href={tool.guide.href}>{tool.guide.label}</a>}
             <a href={sportPage[tool.sport].href}>{sportPage[tool.sport].label}</a>
           </nav>
         </div>

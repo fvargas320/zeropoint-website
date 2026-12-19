@@ -29,6 +29,7 @@ export const guideCards: Record<string, AppCardContent & { after: number }> = {
   "practiscore-results": { screen: "uspsaImport", title: "Your results, in three taps.", line: "Share from PractiScore to ZeroPoint for the full breakdown.", after: 1 },
   "idpa-vs-uspsa": { screen: "idpaMatch", title: "Shoot both? Keep both.", line: "USPSA and IDPA results, classes and history in one app.", after: 1 },
   "uspsa-divisions": { screen: "uspsaClass", title: "Your class in every division.", line: "Projected from your classifier runs.", after: 0 },
+  "uspsa-classification": { screen: "uspsaClass", title: "Your class, kept up to date.", line: "Log classifiers and see the runs that get you to the next class.", after: 2 },
   "steel-challenge": { screen: "uspsaImport", ...stageTimes, after: 2 },
   "idpa-divisions-and-classes": { screen: "idpaClass", title: "Your IDPA class, projected.", line: "Log your 5x5 runs and see the time you need next.", after: 3 },
   "how-often-to-clean-your-gun": { screen: "lowstock", title: "Cleaning reminders by round count.", line: "Log range days and ZeroPoint counts the rounds per gun.", after: 0 },
